@@ -68,7 +68,9 @@ const Footer = () => {
             </div>
 
             <StatusMarker />
-            <LanguageSelector />
+            <div className="mt-8">
+              <LanguageSelector />
+            </div>
           </div>
 
           <div className="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">

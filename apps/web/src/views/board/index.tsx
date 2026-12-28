@@ -705,15 +705,16 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                               type="CARD"
                             >
                               {(provided, dropSnapshot) => (
-                                <div
-                                  ref={provided.innerRef}
-                                  {...provided.droppableProps}
-                                  className={`scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] z-10 h-full max-h-[calc(100vh-225px)] min-h-[2rem] overflow-y-auto rounded-[var(--radius-md)] pr-1 transition-colors scrollbar scrollbar-track-transparent scrollbar-thumb-[var(--border-strong)] ${
-                                    dropSnapshot.isDraggingOver
-                                      ? "bg-accent-soft/60 ring-1 ring-inset ring-[var(--accent-ring)]"
-                                      : ""
-                                  }`}
-                                >
+                                <div className="relative">
+                                  <div
+                                    ref={provided.innerRef}
+                                    {...provided.droppableProps}
+                                    className={`z-10 h-full max-h-[calc(100vh-225px)] min-h-[2rem] overflow-y-auto rounded-[var(--radius-md)] pb-6 transition-colors [scrollbar-gutter:stable] ${
+                                      dropSnapshot.isDraggingOver
+                                        ? "bg-accent-soft/60 ring-1 ring-inset ring-[var(--accent-ring)]"
+                                        : ""
+                                    }`}
+                                  >
                                   {list.cards.map((card, index) => (
                                     <Draggable
                                       key={card.publicId}
@@ -790,6 +791,11 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                                     </Draggable>
                                   ))}
                                   {provided.placeholder}
+                                  </div>
+                                  <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 rounded-b-[var(--radius-md)] bg-gradient-to-t from-[var(--surface-muted)] to-transparent"
+                                  />
                                 </div>
                               )}
                             </Droppable>

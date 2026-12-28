@@ -194,14 +194,15 @@ export default function PublicBoardView() {
                 {data?.lists.map((list) => (
                   <div
                     key={list.publicId}
-                    className="mr-5 h-fit min-w-[18rem] max-w-[18rem] snap-start rounded-card border border-default bg-surface-muted py-2 pl-2 pr-1 text-primary md:snap-align-none"
+                    className="mr-5 h-fit min-w-[18rem] max-w-[18rem] snap-start rounded-card border border-default bg-surface-muted py-2 pl-2 pr-0.5 text-primary md:snap-align-none"
                   >
                     <div className="flex justify-between">
                       <span className="mb-3 block px-3 pt-1 text-sm font-semibold text-primary">
                         {list.name}
                       </span>
                     </div>
-                    <div className="scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] z-10 h-full max-h-[calc(100vh-265px)] min-h-[2rem] overflow-y-auto pr-1 scrollbar scrollbar-track-[var(--surface-muted)] scrollbar-thumb-[var(--border-strong)]">
+                    <div className="relative">
+                      <div className="z-10 h-full max-h-[calc(100vh-265px)] min-h-[2rem] overflow-y-auto pb-6 [scrollbar-gutter:stable]">
                       {list.cards.map((card) => {
                         return (
                           <Link
@@ -233,6 +234,11 @@ export default function PublicBoardView() {
                           </Link>
                         );
                       })}
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 rounded-b-[var(--radius-md)] bg-gradient-to-t from-[var(--surface-muted)] to-transparent"
+                      />
                     </div>
                   </div>
                 ))}

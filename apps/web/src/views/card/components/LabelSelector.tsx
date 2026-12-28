@@ -112,11 +112,14 @@ export default function LabelSelector({
                   iconLeft={label.leftIcon}
                 />
               ))}
-              <Badge
-                size="sm"
-                value={t`Add label`}
-                iconLeft={<Plus className="h-3 w-3" />}
-              />
+              <button
+                type="button"
+                disabled={disabled}
+                className={`inline-flex h-6 items-center gap-1 rounded-[var(--radius-md)] border border-transparent px-2 text-xs font-medium text-secondary transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring ${disabled ? "cursor-not-allowed opacity-60" : "hover:border-default hover:bg-surface-hover hover:text-primary"}`}
+              >
+                <Plus className="h-3 w-3" aria-hidden="true" />
+                {t`Add label`}
+              </button>
             </div>
           ) : (
             <div className={`flex h-control-sm w-full items-center rounded-[var(--radius-md)] border border-transparent px-2 text-left text-xs font-medium text-secondary transition-colors ${disabled ? "cursor-not-allowed opacity-60" : "hover:border-default hover:bg-surface-hover hover:text-primary"}`}>

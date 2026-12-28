@@ -173,8 +173,19 @@ export default {
         danger: "var(--border-danger)",
       },
       ringColor: {
+        default: "var(--border-default)",
+        strong: "var(--border-strong)",
+        control: "var(--border-control)",
+        "control-hover": "var(--border-control-hover)",
+        danger: "var(--border-danger)",
         "accent-ring": "var(--accent-ring)",
         "danger-ring": "var(--status-danger-ring)",
+      },
+      transitionDuration: {
+        DEFAULT: "7ms",
+      },
+      transitionTimingFunction: {
+        DEFAULT: "ease-out",
       },
       screens: {
         "2xl": "1600px",

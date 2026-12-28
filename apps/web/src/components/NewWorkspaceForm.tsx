@@ -179,11 +179,6 @@ export function NewWorkspaceForm() {
             id="workspace-slug"
             placeholder={t`workspace-url`}
             {...register("slug")}
-            className={`${
-              isSlugAvailable
-                ? "focus:ring-green-500 dark:focus:ring-green-500"
-                : ""
-            }`}
             errorMessage={
               errors.slug?.message ??
               (isWorkspaceSlugAvailable?.isAvailable === false &&

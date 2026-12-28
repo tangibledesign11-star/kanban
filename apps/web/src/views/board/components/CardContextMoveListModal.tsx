@@ -79,7 +79,7 @@ export function CardContextMoveListModal() {
           ))}
         </div>
       ) : (
-        <div className="max-h-[60vh] overflow-y-auto pr-1 scrollbar scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] scrollbar-track-[var(--surface-overlay)] scrollbar-thumb-[var(--border-strong)]">
+        <div className="max-h-[60vh] overflow-y-auto">
           <ul className="space-y-1">
             {lists.map((list) => (
               <li key={list.publicId}>

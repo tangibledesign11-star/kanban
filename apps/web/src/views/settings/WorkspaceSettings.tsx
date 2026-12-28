@@ -1,8 +1,5 @@
 import { t } from "@lingui/core/macro";
 
-import type { Subscription } from "@kan/shared/utils";
-
-import { Alert } from "~/components/Alert";
 import Button from "~/components/Button";
 import FeedbackModal from "~/components/FeedbackModal";
 import Modal from "~/components/modal";
@@ -95,11 +92,16 @@ export default function WorkspaceSettings() {
           </div>
         </section>
 
-        <section className="space-y-4 rounded-card border border-[var(--border-danger)] bg-surface p-5">
-          <Alert tone="danger" title={t`Delete workspace`}>
-            {t`Once you delete your workspace, there is no going back. This action cannot be undone.`}
-          </Alert>
-          <div>
+        <section className="rounded-card border border-[var(--border-danger)] bg-surface p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-primary">
+                {t`Delete workspace`}
+              </h2>
+              <p className="mt-1 text-sm text-secondary">
+                {t`Once you delete your workspace, there is no going back. This action cannot be undone.`}
+              </p>
+            </div>
             <Button
               variant="danger"
               onClick={() => openModal("DELETE_WORKSPACE")}

@@ -15,6 +15,7 @@ import {
   Code2,
   Cpu,
   LayoutGrid,
+  Plug,
   ShieldCheck,
   User,
   Zap,
@@ -80,7 +81,7 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
     },
     {
       key: "integrations",
-      icon: <Code2 className="h-4 w-4" />,
+      icon: <Plug className="h-4 w-4" />,
       label: t`Integrations`,
       condition: canEditWorkspace,
     },

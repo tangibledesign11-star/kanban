@@ -7,9 +7,6 @@ import {
   ChevronDown,
   ChevronRight,
   Copy,
-  Key,
-  Terminal,
-  Wrench,
 } from "lucide-react";
 
 import { authClient } from "@kan/auth/client";
@@ -194,18 +191,21 @@ export default function McpSettings({ catalog }: McpSettingsProps) {
                   className="w-full border-0 bg-transparent p-0 font-mono text-xs tracking-mono text-primary focus:ring-0 sm:text-sm"
                 />
               </div>
-              <Button
-                variant="secondary"
-                className="flex shrink-0 items-center gap-1.5"
-                onClick={handleCopyEndpoint}
-              >
-                {endpointCopied ? (
-                  <Check className="h-4 w-4 text-status-success" />
-                ) : (
-                  <Copy className="h-4 w-4" />
-                )}
-                {endpointCopied ? t`Copied` : t`Copy`}
-              </Button>
+              <div className="shrink-0">
+                <Button
+                  variant="secondary"
+                  iconLeft={
+                    endpointCopied ? (
+                      <Check className="h-4 w-4 text-status-success" />
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )
+                  }
+                  onClick={handleCopyEndpoint}
+                >
+                  {endpointCopied ? t`Copied` : t`Copy`}
+                </Button>
+              </div>
             </div>
             <p className="mt-2 text-xs text-secondary">
               {t`Accepts POST requests using the MCP Streamable HTTP transport with Bearer token authentication.`}
@@ -217,12 +217,9 @@ export default function McpSettings({ catalog }: McpSettingsProps) {
         <section className="rounded-card border border-default bg-surface p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="flex items-center gap-2">
-                <Key className="h-4 w-4 text-secondary" />
-                <h2 className="text-sm font-semibold text-primary">
-                  {t`Authentication`}
-                </h2>
-              </div>
+              <h2 className="text-sm font-semibold text-primary">
+                {t`Authentication`}
+              </h2>
               <p className="mt-1 text-sm text-secondary">
                 {t`MCP requests require a Kan API key provided as an Authorization Bearer header.`}
               </p>
@@ -262,7 +259,11 @@ export default function McpSettings({ catalog }: McpSettingsProps) {
                         {key.start && <CodeChip>{key.start}...</CodeChip>}
                       </div>
                       <span className="text-subtle">
-                        {new Date(key.createdAt).toLocaleDateString()}
+                        {new Date(key.createdAt).toLocaleDateString("en-US", {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                        })}
                       </span>
                     </li>
                   ))}
@@ -288,21 +289,19 @@ export default function McpSettings({ catalog }: McpSettingsProps) {
 
         {/* Section 3: Client Configuration */}
         <section className="rounded-card border border-default bg-surface p-5">
-          <div className="flex items-center gap-2">
-            <Terminal className="h-4 w-4 text-secondary" />
-            <h2 className="text-sm font-semibold text-primary">
-              {t`Client Configuration`}
-            </h2>
-          </div>
+          <h2 className="text-sm font-semibold text-primary">
+            {t`Client Configuration`}
+          </h2>
           <p className="mt-1 text-sm text-secondary">
             {t`Add Kan to your AI workspace configuration file.`}
           </p>
 
           <div className="mt-4 overflow-hidden rounded-card border border-default bg-code-bg">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-default bg-code-header px-3 py-2">
-              <div className="flex gap-1">
+            <div className="flex items-center justify-between gap-2 border-b border-default bg-code-header px-3 py-2">
+              <div className="flex items-center gap-1">
                 <button
                   type="button"
+                  title="~/.cursor/mcp.json"
                   onClick={() => setSelectedClient("cursor")}
                   className={`rounded-[var(--radius-md)] px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring ${
                     selectedClient === "cursor"
@@ -310,10 +309,11 @@ export default function McpSettings({ catalog }: McpSettingsProps) {
                       : "text-secondary hover:bg-surface-hover hover:text-primary"
                   }`}
                 >
-                  {t`Cursor (~/.cursor/mcp.json)`}
+                  {t`Cursor`}
                 </button>
                 <button
                   type="button"
+                  title="claude_desktop_config.json"
                   onClick={() => setSelectedClient("claude")}
                   className={`rounded-[var(--radius-md)] px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring ${
                     selectedClient === "claude"
@@ -321,23 +321,25 @@ export default function McpSettings({ catalog }: McpSettingsProps) {
                       : "text-secondary hover:bg-surface-hover hover:text-primary"
                   }`}
                 >
-                  {t`Claude Desktop (claude_desktop_config.json)`}
+                  {t`Claude Desktop`}
                 </button>
               </div>
-              <Button
-                variant="ghost"
-                size="xs"
-                iconLeft={
-                  snippetCopied ? (
-                    <Check className="h-3.5 w-3.5 text-status-success" />
-                  ) : (
-                    <Copy className="h-3.5 w-3.5" />
-                  )
-                }
-                onClick={handleCopySnippet}
-              >
-                {snippetCopied ? t`Copied` : t`Copy Config`}
-              </Button>
+              <div className="shrink-0">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  iconLeft={
+                    snippetCopied ? (
+                      <Check className="h-3.5 w-3.5 text-status-success" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )
+                  }
+                  onClick={handleCopySnippet}
+                >
+                  {snippetCopied ? t`Copied` : t`Copy config`}
+                </Button>
+              </div>
             </div>
             <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed tracking-mono text-code-text">
               <code>{activeSnippet}</code>
@@ -349,7 +351,6 @@ export default function McpSettings({ catalog }: McpSettingsProps) {
         <section className="rounded-card border border-default bg-surface p-5">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2">
-              <Wrench className="h-4 w-4 text-secondary" />
               <h2 className="text-sm font-semibold text-primary">
                 {t`Available Tools`}
               </h2>

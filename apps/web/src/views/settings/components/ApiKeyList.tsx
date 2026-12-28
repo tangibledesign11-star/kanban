@@ -126,7 +126,7 @@ export default function ApiKeyList() {
   return (
     <div className="mt-6 flow-root">
       <div className="overflow-x-auto overflow-y-visible">
-        <div className="inline-block min-w-full py-2 pb-12 align-middle">
+        <div className="inline-block min-w-full align-middle">
           <div className="relative h-full rounded-card border border-default bg-surface shadow-flat">
             <table className="min-w-[600px] divide-y divide-[var(--border-default)]">
               <thead className="rounded-t-card bg-surface-muted">

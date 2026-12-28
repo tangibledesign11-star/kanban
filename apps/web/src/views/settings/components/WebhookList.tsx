@@ -73,7 +73,7 @@ function TableRow({
           <div className="h-3 w-[180px] animate-pulse rounded-[var(--radius-sm)] bg-surface-hover" />
         ) : (
           <div className="flex items-center gap-1.5" title={url}>
-            <span className="shrink-0 rounded-[var(--radius-sm)] bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-mono text-accent">
+            <span className="shrink-0 rounded-[var(--radius-sm)] bg-accent-soft px-1.5 py-0.5 font-mono text-xs font-medium uppercase tracking-mono text-accent">
               POST
             </span>
             <span className="truncate font-mono text-xs tracking-mono text-secondary">
@@ -197,7 +197,7 @@ export default function WebhookList({ workspacePublicId }: WebhookListProps) {
   return (
     <div className="mt-6 flow-root">
       <div className="overflow-x-auto overflow-y-visible">
-        <div className="inline-block min-w-full py-2 pb-12 align-middle">
+        <div className="inline-block min-w-full align-middle">
           <div className="relative h-full rounded-card border border-default bg-surface shadow-flat">
             <table className="min-w-[700px] divide-y divide-[var(--border-default)]">
               <thead className="rounded-t-card bg-surface-muted">

@@ -57,11 +57,18 @@ const UpdateBoardSlugButton = ({
     <Tooltip
       content={!canEdit ? t`You don't have permission` : undefined}
     >
-      <button
-        type="button"
-        onClick={canEdit ? handleOnClick : undefined}
-        disabled={!canEdit || isLoading}
-        className="hidden h-control-md cursor-pointer items-center gap-2 rounded-full border border-control bg-surface pl-3.5 pr-1 font-mono text-xs text-secondary shadow-flat transition-colors hover:border-control-hover hover:bg-surface-muted hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring disabled:cursor-not-allowed disabled:opacity-[0.45] xl:flex"
+      <div
+        role="button"
+        tabIndex={canEdit && !isLoading ? 0 : -1}
+        onClick={canEdit && !isLoading ? handleOnClick : undefined}
+        onKeyDown={(e) => {
+          if (canEdit && !isLoading && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            handleOnClick();
+          }
+        }}
+        aria-disabled={!canEdit || isLoading}
+        className="hidden h-control-md cursor-pointer items-center gap-2 rounded-full border border-control bg-surface pl-3.5 pr-1 font-mono text-xs text-secondary shadow-flat transition-colors hover:border-control-hover hover:bg-surface-muted hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring aria-disabled:cursor-not-allowed aria-disabled:opacity-[0.45] xl:flex"
       >
         <div className="flex items-center">
           {pathSegments.map((segment, i) => (
@@ -89,7 +96,7 @@ const UpdateBoardSlugButton = ({
         >
           <Link2 className="h-[13px] w-[13px]" aria-hidden="true" />
         </button>
-      </button>
+      </div>
     </Tooltip>
   );
 };

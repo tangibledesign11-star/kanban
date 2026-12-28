@@ -75,7 +75,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           {prefix && (
             <div
               className={twMerge(
-                "flex shrink-0 items-center rounded-l-[var(--radius-md)] border border-r-0 bg-surface-muted px-3 text-sm text-secondary",
+                "flex h-control-md shrink-0 items-center rounded-l-[var(--radius-md)] border border-r-0 bg-surface-muted px-3 text-sm text-secondary",
                 hasError ? "border-danger" : "border-control",
                 isDisabled && "opacity-70",
               )}
@@ -90,7 +90,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             type={type === "password" && showPassword ? "text" : type}
             aria-invalid={hasError ? true : undefined}
             className={twMerge(
-              "block h-control-md w-full rounded-[var(--radius-md)] border px-3 py-1.5 text-base text-primary shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.04)] transition-colors placeholder:text-placeholder focus:outline-none",
+              "block h-control-md w-full rounded-[var(--radius-md)] border px-3 py-1.5 text-sm text-primary shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.04)] transition-colors placeholder:text-placeholder focus:outline-none",
               hasError
                 ? "border-danger bg-status-danger-soft hover:border-status-danger focus:border-status-danger focus:bg-input-bg-focus focus:ring-[3px] focus:ring-danger-ring"
                 : "border-control bg-input-bg hover:border-control-hover hover:bg-input-bg-hover focus:border-accent focus:bg-input-bg-focus focus:ring-[3px] focus:ring-accent-ring",

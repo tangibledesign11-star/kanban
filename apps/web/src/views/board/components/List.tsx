@@ -95,13 +95,13 @@ export default function List({
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
-          className={`mr-5 h-fit min-w-[18.5rem] max-w-[18.5rem] snap-start rounded-card border bg-surface-muted p-3 text-primary transition-shadow md:snap-align-none ${
+          className={`mr-5 h-fit min-w-[18.5rem] max-w-[18.5rem] snap-start rounded-card border bg-surface-muted py-3 pl-3 pr-1.5 text-primary transition-shadow md:snap-align-none ${
             snapshot.isDragging
               ? "border-strong shadow-overlay"
               : "border-default"
           }`}
         >
-          <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="mb-3 flex items-center justify-between gap-2 pr-1.5">
             <form
               onSubmit={handleSubmit(onSubmit)}
               className="w-full focus-visible:outline-none"
