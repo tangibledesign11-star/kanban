@@ -154,21 +154,21 @@ export function EditMemberPermissionsModal() {
   };
 
   return (
-    <div className="w-full rounded-md bg-light-50 text-light-1000 dark:bg-dark-100 dark:text-dark-1000">
+    <div className="w-full rounded-card bg-surface text-primary">
       <div className="px-5 pt-5">
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
-            <h2 className="mb-1 text-sm font-medium">
+            <h2 className="mb-1 text-sm font-semibold text-primary">
               {t`Edit permissions`}
             </h2>
-            <p className="min-h-[16px] text-xs text-light-900 dark:text-dark-900">
+            <p className="min-h-[16px] text-xs text-secondary">
               {entityLabel}
             </p>
           </div>
           <button
             type="button"
             onClick={closeModal}
-            className="ml-2 inline-flex h-6 w-6 items-center justify-center rounded-md text-light-900 hover:bg-light-200 focus:outline-none dark:text-dark-900 dark:hover:bg-dark-200"
+            className="ml-2 inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-md)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             aria-label={t`Close`}
           >
             <X className="h-3.5 w-3.5" />
@@ -176,21 +176,19 @@ export function EditMemberPermissionsModal() {
         </div>
 
         {isLoading ? (
-          <p className="text-xs text-light-900 dark:text-dark-900">
+          <p className="text-xs text-secondary">
             {t`Loading permissions...`}
           </p>
         ) : (
-          <div className="max-h-80 pb-4 space-y-3 overflow-y-auto pr-1">
+          <div className="max-h-80 space-y-3 overflow-y-auto pb-4 pr-1">
             {Object.values(permissionCategories).map((category, index) => (
               <div
                 key={category.label}
                 className={`py-2 ${
-                  index > 0
-                    ? "border-t border-light-300 dark:border-dark-300"
-                    : ""
+                  index > 0 ? "border-t border-default" : ""
                 }`}
               >
-                <div className="my-2 text-[12px] font-medium text-light-900 dark:text-dark-950">
+                <div className="my-2 text-xs font-semibold text-primary">
                   {category.label}
                 </div>
                 <div className="space-y-1.5">
@@ -203,7 +201,7 @@ export function EditMemberPermissionsModal() {
                         key={permission}
                         className="flex items-center justify-between gap-3 py-0.5"
                       >
-                        <span className="text-xs text-light-900 dark:text-dark-900">
+                        <span className="text-xs text-secondary">
                           {label}
                         </span>
                         <Toggle
@@ -227,7 +225,7 @@ export function EditMemberPermissionsModal() {
           </div>
         )}
       </div>
-      <div className="flex items-center justify-end border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="flex items-center justify-end border-t border-default px-5 pb-5 pt-4">
         <div>
           <Button
             variant="secondary"

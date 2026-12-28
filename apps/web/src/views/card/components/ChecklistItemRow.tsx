@@ -4,6 +4,7 @@ import { useState } from "react";
 import { GripVertical, X } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
+import { checkboxClasses } from "~/components/CheckboxDropdown";
 import PlainTextEditor from "~/components/PlainTextEditor";
 import { usePopup } from "~/providers/popup";
 import { api } from "~/utils/api";
@@ -125,8 +126,8 @@ export default function ChecklistItemRow({
   return (
     <div
       className={twMerge(
-        "group relative flex items-start gap-3 rounded-md py-2 pl-4 hover:bg-light-100 dark:hover:bg-dark-100",
-        isDragging && "opacity-80",
+        "group relative flex items-start gap-3 rounded-[var(--radius-md)] py-2 pl-4 transition-colors hover:bg-surface-hover",
+        isDragging && "bg-surface shadow-floating ring-2 ring-[var(--accent-ring)]",
       )}
     >
       {!viewOnly && (
@@ -134,14 +135,14 @@ export default function ChecklistItemRow({
           {...dragHandleProps}
           className="absolute left-0 top-1/2 flex h-[20px] w-[20px] -translate-x-full -translate-y-1/2 cursor-grab items-center justify-center pr-1 opacity-0 transition-opacity group-hover:opacity-75 hover:opacity-100 active:cursor-grabbing"
         >
-          <GripVertical className="h-4 w-4 text-light-700 dark:text-dark-700" />
+          <GripVertical className="h-4 w-4 text-subtle" />
         </div>
       )}
 
       {viewOnly && <div className="w-[20px] flex-shrink-0" />}
 
       <label
-        className={`relative mt-[2px] inline-flex h-[16px] w-[16px] flex-shrink-0 items-center justify-center`}
+        className="relative mt-[2px] inline-flex h-4 w-4 flex-shrink-0 items-center justify-center"
       >
         <input
           type="checkbox"
@@ -154,8 +155,8 @@ export default function ChecklistItemRow({
             handleToggleCompleted();
           }}
           className={twMerge(
-            "h-[16px] w-[16px] appearance-none rounded-md border border-light-500 bg-transparent outline-none ring-0 checked:bg-blue-600 focus:shadow-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none dark:border-dark-500 dark:hover:border-dark-500",
-            viewOnly ? "cursor-default" : "cursor-pointer",
+            checkboxClasses,
+            viewOnly && "cursor-default",
           )}
         />
       </label>
@@ -173,7 +174,8 @@ export default function ChecklistItemRow({
           }}
           onEscape={() => undefined}
           className={twMerge(
-            "m-0 min-h-[20px] w-full p-0 text-sm leading-[20px] text-light-950 dark:text-dark-950",
+            "m-0 min-h-[20px] w-full p-0 text-sm leading-[20px] text-primary",
+            completed && "text-subtle line-through",
             viewOnly && "cursor-default",
           )}
         />
@@ -183,7 +185,8 @@ export default function ChecklistItemRow({
         <button
           type="button"
           onClick={handleDelete}
-          className="absolute right-1 top-1/2 hidden -translate-y-1/2 rounded-md p-1 text-light-900 group-hover:block hover:bg-light-200 dark:text-dark-700 dark:hover:bg-dark-200"
+          aria-label={t`Delete item`}
+          className="absolute right-1 top-1/2 hidden -translate-y-1/2 rounded-[var(--radius-md)] p-1 text-subtle transition-colors group-hover:block hover:bg-surface-pressed hover:text-status-danger focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
         >
           <X size={16} />
         </button>

@@ -239,17 +239,18 @@ export function InviteMemberForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="px-5 pt-5">
-        <div className="text-neutral-9000 flex w-full items-center justify-between pb-4 dark:text-dark-1000">
-          <h2 className="text-sm font-medium">{t`Add member`}</h2>
+        <div className="flex w-full items-center justify-between pb-4 text-primary">
+          <h2 className="text-sm font-semibold">{t`Add member`}</h2>
           <button
             type="button"
-            className="hover:bg-li ght-300 rounded p-1 focus:outline-none dark:hover:bg-dark-300"
+            aria-label={t`Close`}
+            className="rounded-[var(--radius-md)] p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             onClick={(e) => {
               e.preventDefault();
               closeModal();
             }}
           >
-            <X size={18} className="dark:text-dark-9000 text-light-900" />
+            <X size={18} />
           </button>
         </div>
         {isEmailEnabled && (
@@ -273,24 +274,25 @@ export function InviteMemberForm({
               <div className="relative">
                 <Input
                   value={inviteLink}
-                  className="pr-10 text-sm text-light-900 dark:text-dark-900"
+                  className="pr-10 font-mono text-xs text-secondary"
                   readOnly
                 />
                 <button
                   type="button"
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-light-900 hover:text-light-950 dark:text-dark-900 dark:hover:text-dark-950"
+                  aria-label={t`Copy invite link`}
+                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-secondary transition-colors hover:text-primary"
                   onClick={copyToClipboard}
                 >
                   {copied ? (
-                    <Check className="h-5 w-5 text-green-600" />
+                    <Check className="h-4 w-4 text-status-success" />
                   ) : (
-                    <Copy className="h-5 w-5" />
+                    <Copy className="h-4 w-4" />
                   )}
                 </button>
               </div>
-              <div className="mt-2 flex items-start gap-1">
-                <Info className="mt-0.5 h-4 w-4 text-dark-900" />
-                <p className="text-xs text-gray-500 dark:text-dark-900">
+              <div className="mt-2 flex items-start gap-1.5">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-subtle" />
+                <p className="text-xs text-secondary">
                   {t`Anyone with this link can join your workspace`}
                 </p>
               </div>
@@ -299,21 +301,21 @@ export function InviteMemberForm({
 
         {env("NEXT_PUBLIC_KAN_ENV") === "cloud" &&
           (isPartnerTier && seatLimit !== null ? (
-            <div className="mt-3 rounded-md bg-light-100 p-3 text-xs text-light-900 dark:bg-dark-200 dark:text-dark-900">
+            <div className="mt-3 rounded-card border border-default bg-surface-muted p-3 text-xs text-secondary">
               <div className="flex items-center justify-between">
-                <span className="font-medium text-emerald-500 dark:text-emerald-400">
+                <span className="font-medium text-status-success">
                   {hasTeamSubscription ? t`Team Plan` : t`Pro Plan`}
                 </span>
-                <span className="text-light-900 dark:text-dark-900">
+                <span className="font-mono text-secondary">
                   {memberCount} / {seatLimit} {t`seats`}
                 </span>
               </div>
             </div>
           ) : !unlimitedSeats ? (
-            <div className="mt-3 rounded-md bg-light-100 p-3 text-xs text-light-900 dark:bg-dark-200 dark:text-dark-900">
+            <div className="mt-3 rounded-card border border-default bg-surface-muted p-3 text-xs text-secondary">
               {hasTeamSubscription || hasProSubscription ? (
                 <div>
-                  <span className="font-medium text-emerald-500 dark:text-emerald-400">
+                  <span className="font-medium text-status-success">
                     {hasTeamSubscription ? t`Team Plan` : t`Pro Plan ∞`}
                   </span>
                   <p className="mt-1">
@@ -322,7 +324,7 @@ export function InviteMemberForm({
                 </div>
               ) : (
                 <div>
-                  <span className="font-medium text-light-950 dark:text-dark-950">
+                  <span className="font-medium text-primary">
                     {t`Free Plan`}
                   </span>
                   <p className="mt-1">
@@ -334,7 +336,7 @@ export function InviteMemberForm({
           ) : null)}
       </div>
 
-      <div className="mt-12 flex items-center justify-end space-x-4 border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="mt-8 flex items-center justify-end space-x-4 border-t border-default px-5 pb-5 pt-4">
         {!isFreePlan && (
           <Toggle
             label={

@@ -1,24 +1,16 @@
 import Link from "next/link";
 import { t } from "@lingui/core/macro";
-import { useState } from "react";
-
-import activityLogsIconDark from "~/assets/activity-logs-dark.json";
-import activityLogsIconLight from "~/assets/activity-logs-light.json";
-import boardVisibilityIconDark from "~/assets/board-visibility-dark.json";
-import boardVisibilityIconLight from "~/assets/board-visibility-light.json";
-import commentsIconDark from "~/assets/comments-dark.json";
-import commentsIconLight from "~/assets/comments-light.json";
-import importsIconDark from "~/assets/imports-dark.json";
-import importsIconLight from "~/assets/imports-light.json";
-import integrationsIconDark from "~/assets/integrations-dark.json";
-import integrationsIconLight from "~/assets/integrations-light.json";
-import labelsIconDark from "~/assets/labels-dark.json";
-import labelsIconLight from "~/assets/labels-light.json";
-import membersIconDark from "~/assets/members-dark.json";
-import membersIconLight from "~/assets/members-light.json";
-import templatesIconDark from "~/assets/templates-dark.json";
-import templatesIconLight from "~/assets/templates-light.json";
-import LottieIcon from "~/components/LottieIcon";
+import type { LucideIcon } from "lucide-react";
+import {
+  Activity,
+  Download,
+  Eye,
+  LayoutTemplate,
+  MessageSquare,
+  Plug,
+  Tag,
+  Users,
+} from "lucide-react";
 
 const FeatureItem = ({
   feature,
@@ -26,31 +18,22 @@ const FeatureItem = ({
   feature: {
     title: string;
     description: string;
-    icon: Record<string, unknown>;
+    icon: LucideIcon;
     comingSoon?: boolean;
     new?: boolean;
   };
 }) => {
-  const [isHovered, setIsHovered] = useState(false);
-  const [index, setIndex] = useState(0);
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-    setIndex((index) => index + 1);
-  };
+  const Icon = feature.icon;
 
   return (
-    <div
-      onMouseEnter={handleMouseEnter}
-      className="group relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-3xl border border-light-200 bg-light-50 p-2 dark:border-dark-200 dark:bg-dark-50"
-    >
+    <div className="group relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-3xl border border-light-200 bg-light-50 p-2 dark:border-dark-200 dark:bg-dark-50">
       <div className="absolute left-8 top-8 h-2 w-2 rounded-full bg-light-200 dark:bg-dark-200" />
       <div className="absolute right-8 top-8 h-2 w-2 rounded-full bg-light-200 dark:bg-dark-200" />
       <div className="absolute bottom-8 left-8 h-2 w-2 rounded-full bg-light-200 dark:bg-dark-200" />
       <div className="absolute bottom-8 right-8 h-2 w-2 rounded-full bg-light-200 dark:bg-dark-200" />
 
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-light-300 bg-light-200 dark:border-dark-600 dark:bg-dark-200">
-        <LottieIcon index={index} json={feature.icon} isPlaying={isHovered} />
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-light-300 bg-light-200 text-light-1000 dark:border-dark-600 dark:bg-dark-200 dark:text-dark-1000">
+        <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
 
       <div className="relative mt-2 w-full px-4 text-center">
@@ -77,50 +60,48 @@ const FeatureItem = ({
   );
 };
 
-const Features = ({ theme }: { theme: "light" | "dark" }) => {
-  const isDark = theme === "dark";
-
+const Features = ({ theme: _theme }: { theme: "light" | "dark" }) => {
   const features = [
     {
       title: t`Board visibility`,
       description: t`Control who can view and edit your boards.`,
-      icon: isDark ? boardVisibilityIconDark : boardVisibilityIconLight,
+      icon: Eye,
     },
     {
       title: t`Workspace members`,
       description: t`Collaborate seamlessly with your team.`,
-      icon: isDark ? membersIconDark : membersIconLight,
+      icon: Users,
     },
     {
       title: t`Trello imports`,
       description: t`Import your Trello boards and hit the ground running.`,
-      icon: isDark ? importsIconDark : importsIconLight,
+      icon: Download,
     },
     {
       title: t`Labels & Filters`,
       description: t`Organize and find cards quickly with powerful filtering tools.`,
-      icon: isDark ? labelsIconDark : labelsIconLight,
+      icon: Tag,
     },
     {
       title: t`Comments`,
       description: t`Discuss and collaborate on cards.`,
-      icon: isDark ? commentsIconDark : commentsIconLight,
+      icon: MessageSquare,
     },
     {
       title: t`Activity logs`,
       description: t`Track all card changes with detailed activity history.`,
-      icon: isDark ? activityLogsIconDark : activityLogsIconLight,
+      icon: Activity,
     },
     {
       title: t`Templates`,
       description: t`Save time with reusable board templates.`,
-      icon: isDark ? templatesIconDark : templatesIconLight,
+      icon: LayoutTemplate,
       new: true,
     },
     {
       title: t`Integrations`,
       description: t`Connect your favorite tools to streamline your workflow.`,
-      icon: isDark ? integrationsIconDark : integrationsIconLight,
+      icon: Plug,
       comingSoon: true,
     },
   ];

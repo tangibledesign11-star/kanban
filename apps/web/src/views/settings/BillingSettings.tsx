@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { env } from "next-runtime-env";
 import { ExternalLink } from "lucide-react";
 
+import Badge from "~/components/Badge";
 import Button from "~/components/Button";
 import FeedbackModal from "~/components/FeedbackModal";
 import Modal from "~/components/modal";
@@ -61,42 +62,54 @@ export default function BillingSettings() {
     <>
       <PageHead title={t`Settings | Billing`} />
 
-      <div className="border-t border-light-300 dark:border-dark-300">
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Plan`}
-        </h2>
-        <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-          {planLabel}
-        </p>
-        {!subscription && isCloud && (
-          <div className="mb-8">
+      <div className="mb-8 space-y-6">
+        <section className="rounded-card border border-default bg-surface p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-primary">
+                {t`Plan`}
+              </h2>
+              <div className="mt-2">
+                <Badge
+                  tone={subscription ? "success" : "neutral"}
+                  size="md"
+                  value={planLabel}
+                />
+              </div>
+            </div>
+            {!subscription && isCloud && (
+              <Button
+                onClick={() =>
+                  router.push(
+                    `/upgrade/select-plan?plan=pro&workspacePublicId=${workspace.publicId}&returnUrl=${encodeURIComponent("/settings/billing")}`,
+                  )
+                }
+              >
+                {t`Choose plan`}
+              </Button>
+            )}
+          </div>
+        </section>
+
+        <section className="rounded-card border border-default bg-surface p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-primary">
+                {t`Billing`}
+              </h2>
+              <p className="mt-1 text-sm text-secondary">
+                {t`View and manage your billing and subscription.`}
+              </p>
+            </div>
             <Button
-              onClick={() =>
-                router.push(
-                  `/upgrade/select-plan?plan=pro&workspacePublicId=${workspace.publicId}&returnUrl=${encodeURIComponent("/settings/billing")}`,
-                )
-              }
+              variant="primary"
+              iconRight={<ExternalLink className="h-4 w-4" />}
+              onClick={handleOpenBillingPortal}
             >
-              {t`Choose plan`}
+              {t`Billing portal`}
             </Button>
           </div>
-        )}
-      </div>
-
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Billing`}
-        </h2>
-        <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-          {t`View and manage your billing and subscription.`}
-        </p>
-        <Button
-          variant="primary"
-          iconRight={<ExternalLink className="h-4 w-4" />}
-          onClick={handleOpenBillingPortal}
-        >
-          {t`Billing portal`}
-        </Button>
+        </section>
       </div>
 
       {/* Global modals */}

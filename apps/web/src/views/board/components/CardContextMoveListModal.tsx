@@ -66,7 +66,7 @@ export function CardContextMoveListModal() {
 
   return (
     <div className="p-4">
-      <h2 className="mb-4 text-lg font-medium text-light-1000 dark:text-dark-1000">
+      <h2 className="mb-4 text-lg font-semibold text-primary">
         {t`Move to list`}
       </h2>
       {isLoading ? (
@@ -74,12 +74,12 @@ export function CardContextMoveListModal() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-10 w-full animate-pulse rounded bg-light-200 dark:bg-dark-300"
+              className="h-10 w-full animate-pulse rounded-[var(--radius-md)] bg-surface-hover"
             />
           ))}
         </div>
       ) : (
-        <div className="max-h-[60vh] overflow-y-auto pr-1 scrollbar scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] scrollbar-track-light-200 scrollbar-thumb-light-400 dark:scrollbar-track-dark-100 dark:scrollbar-thumb-dark-600">
+        <div className="max-h-[60vh] overflow-y-auto pr-1 scrollbar scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] scrollbar-track-[var(--surface-overlay)] scrollbar-thumb-[var(--border-strong)]">
           <ul className="space-y-1">
             {lists.map((list) => (
               <li key={list.publicId}>
@@ -87,7 +87,7 @@ export function CardContextMoveListModal() {
                   type="button"
                   onClick={() => handleSelectList(list.publicId)}
                   disabled={list.publicId === currentListPublicId}
-                  className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-light-200 disabled:opacity-50 dark:hover:bg-dark-400"
+                  className="w-full rounded-[var(--radius-md)] px-3 py-2 text-left text-sm text-primary transition-colors hover:bg-surface-hover disabled:opacity-50"
                 >
                   {list.name}
                 </button>

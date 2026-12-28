@@ -14,7 +14,7 @@ const displayBaseUrl =
 const linkBaseUrl = env("NEXT_PUBLIC_BASE_URL");
 
 const pathSeparator = (
-  <div className="mx-1.5 h-4 w-px rotate-[20deg] bg-gray-300 dark:bg-dark-600" />
+  <div className="mx-1.5 h-3.5 w-px rotate-[20deg] bg-[var(--border-strong)]" />
 );
 
 const UpdateBoardSlugButton = ({
@@ -38,7 +38,7 @@ const UpdateBoardSlugButton = ({
 
   if (isLoading) {
     return (
-      <div className="hidden h-[36px] w-[225px] animate-pulse rounded-full bg-light-200 dark:bg-dark-100 xl:flex" />
+      <div className="hidden h-control-md w-[225px] animate-pulse rounded-full bg-surface-hover xl:flex" />
     );
   }
 
@@ -58,9 +58,10 @@ const UpdateBoardSlugButton = ({
       content={!canEdit ? t`You don't have permission` : undefined}
     >
       <button
+        type="button"
         onClick={canEdit ? handleOnClick : undefined}
         disabled={!canEdit || isLoading}
-        className="hidden cursor-pointer items-center gap-2 rounded-full border-[1px] bg-light-50 p-1 pl-4 pr-1 text-sm text-light-950 hover:bg-light-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-dark-600 dark:bg-dark-50 dark:text-dark-900 dark:hover:bg-dark-100 xl:flex"
+        className="hidden h-control-md cursor-pointer items-center gap-2 rounded-full border border-control bg-surface pl-3.5 pr-1 font-mono text-xs text-secondary shadow-flat transition-colors hover:border-control-hover hover:bg-surface-muted hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring disabled:cursor-not-allowed disabled:opacity-[0.45] xl:flex"
       >
         <div className="flex items-center">
           {pathSegments.map((segment, i) => (
@@ -83,10 +84,10 @@ const UpdateBoardSlugButton = ({
                 }),
             ).catch(() => undefined);
           }}
-          className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-light-200 dark:hover:bg-dark-200"
+          className="flex h-7 w-7 items-center justify-center rounded-full text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
           aria-label={t`Copy board link`}
         >
-          <Link2 className="h-[13px] w-[13px]" />
+          <Link2 className="h-[13px] w-[13px]" aria-hidden="true" />
         </button>
       </button>
     </Tooltip>

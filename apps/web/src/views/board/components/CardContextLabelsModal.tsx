@@ -27,11 +27,11 @@ export function CardContextLabelsModal() {
 
   return (
     <div className="p-4">
-      <h2 className="mb-4 text-lg font-medium text-light-1000 dark:text-dark-1000">
+      <h2 className="mb-4 text-lg font-semibold text-primary">
         {t`Labels`}
       </h2>
       {isLoading ? (
-        <div className="h-10 w-full animate-pulse rounded bg-light-200 dark:bg-dark-300" />
+        <div className="h-10 w-full animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
       ) : (
         <LabelSelector
           cardPublicId={cardPublicId}
@@ -43,7 +43,7 @@ export function CardContextLabelsModal() {
         <button
           type="button"
           onClick={closeModal}
-          className="rounded-md border border-light-300 bg-light-50 px-3 py-1.5 text-sm font-medium text-light-1000 hover:bg-light-200 dark:border-dark-400 dark:bg-dark-200 dark:text-dark-1000 dark:hover:bg-dark-300"
+          className="rounded-[var(--radius-md)] border border-control bg-surface px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
         >
           {t`Done`}
         </button>

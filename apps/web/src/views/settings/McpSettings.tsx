@@ -15,6 +15,7 @@ import {
 import { authClient } from "@kan/auth/client";
 import type { McpCatalog } from "@kan/mcp";
 
+import Badge, { CodeChip } from "~/components/Badge";
 import Button from "~/components/Button";
 import FeedbackModal from "~/components/FeedbackModal";
 import Input from "~/components/Input";
@@ -158,277 +159,292 @@ export default function McpSettings({ catalog }: McpSettingsProps) {
     <>
       <PageHead title={t`Settings | MCP`} />
 
-      {/* Section 1: Server Status & Endpoint */}
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <div className="mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-              {t`Model Context Protocol (MCP)`}
-            </h2>
-            <p className="mt-1 text-sm text-neutral-500 dark:text-dark-900">
-              {t`Connect AI assistants and coding agents to your Kan boards via standard Streamable HTTP MCP.`}
+      <div className="mb-8 space-y-6">
+        {/* Section 1: Server Status & Endpoint */}
+        <section className="rounded-card border border-default bg-surface p-5">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-sm font-semibold text-primary">
+                {t`Model Context Protocol (MCP)`}
+              </h2>
+              <p className="mt-1 text-sm text-secondary">
+                {t`Connect AI assistants and coding agents to your Kan boards via standard Streamable HTTP MCP.`}
+              </p>
+            </div>
+            <Badge
+              tone="success"
+              size="md"
+              value={t`Available · Streamable HTTP`}
+            />
+          </div>
+
+          <div className="mt-5 rounded-card border border-default bg-surface-muted p-4">
+            <label className="text-xs font-medium uppercase tracking-wider text-subtle">
+              {t`Hosted MCP Server Endpoint`}
+            </label>
+            <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
+              <div className="flex flex-1 items-center gap-2 rounded-[var(--radius-md)] border border-control bg-code-bg px-3 py-2 shadow-flat">
+                <span className="shrink-0 rounded-[var(--radius-sm)] bg-accent-soft px-1.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-mono text-accent">
+                  POST
+                </span>
+                <input
+                  type="text"
+                  readOnly
+                  value={endpointUrl}
+                  className="w-full border-0 bg-transparent p-0 font-mono text-xs tracking-mono text-primary focus:ring-0 sm:text-sm"
+                />
+              </div>
+              <Button
+                variant="secondary"
+                className="flex shrink-0 items-center gap-1.5"
+                onClick={handleCopyEndpoint}
+              >
+                {endpointCopied ? (
+                  <Check className="h-4 w-4 text-status-success" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+                {endpointCopied ? t`Copied` : t`Copy`}
+              </Button>
+            </div>
+            <p className="mt-2 text-xs text-secondary">
+              {t`Accepts POST requests using the MCP Streamable HTTP transport with Bearer token authentication.`}
             </p>
           </div>
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-600 ring-1 ring-inset ring-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {t`Available · Streamable HTTP`}
-            </span>
-          </div>
-        </div>
+        </section>
 
-        <div className="mt-6 rounded-lg border border-light-300 bg-light-50 p-4 dark:border-dark-300 dark:bg-dark-100">
-          <label className="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-dark-900">
-            {t`Hosted MCP Server Endpoint`}
-          </label>
-          <div className="mt-2 flex items-center gap-2">
-            <input
-              type="text"
-              readOnly
-              value={endpointUrl}
-              className="w-full rounded-md border-0 bg-light-100 py-2 pl-3 pr-4 font-mono text-xs text-neutral-900 shadow-sm ring-1 ring-inset ring-light-300 focus:ring-2 focus:ring-inset focus:ring-light-600 dark:bg-dark-200 dark:text-dark-1000 dark:ring-dark-300 sm:text-sm"
-            />
-            <Button
-              variant="secondary"
-              className="flex shrink-0 items-center gap-1.5"
-              onClick={handleCopyEndpoint}
-            >
-              {endpointCopied ? (
-                <Check className="h-4 w-4 text-emerald-500" />
-              ) : (
-                <Copy className="h-4 w-4" />
-              )}
-              {endpointCopied ? t`Copied` : t`Copy`}
-            </Button>
-          </div>
-          <p className="mt-2 text-xs text-neutral-500 dark:text-dark-900">
-            {t`Accepts POST requests using the MCP Streamable HTTP transport with Bearer token authentication.`}
-          </p>
-        </div>
-      </div>
-
-      {/* Section 2: API Keys & Authentication */}
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <div className="mt-8 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Key className="h-4 w-4 text-neutral-500 dark:text-dark-900" />
-            <h2 className="text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-              {t`Authentication`}
-            </h2>
-          </div>
-          <Button variant="primary" onClick={() => openModal("NEW_API_KEY")}>
-            {t`Create API key`}
-          </Button>
-        </div>
-        <p className="mt-1 text-sm text-neutral-500 dark:text-dark-900">
-          {t`MCP requests require a Kan API key provided as an Authorization Bearer header.`}
-        </p>
-
-        <div className="mt-4">
-          {apiKeys.length > 0 ? (
-            <div className="rounded-lg border border-light-300 bg-light-50 p-4 dark:border-dark-300 dark:bg-dark-100">
-              <div className="flex items-center justify-between text-xs text-neutral-600 dark:text-dark-900">
-                <span>
-                  {t`Active API keys:`}{" "}
-                  <strong className="font-medium text-neutral-900 dark:text-dark-1000">
-                    {apiKeys.length}
-                  </strong>
-                </span>
-                <Link
-                  href="/settings/api"
-                  className="font-medium text-blue-600 hover:underline dark:text-blue-400"
-                >
-                  {t`Manage API keys →`}
-                </Link>
+        {/* Section 2: API Keys & Authentication */}
+        <section className="rounded-card border border-default bg-surface p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <Key className="h-4 w-4 text-secondary" />
+                <h2 className="text-sm font-semibold text-primary">
+                  {t`Authentication`}
+                </h2>
               </div>
-              <ul className="mt-3 divide-y divide-light-200 border-t border-light-200 dark:divide-dark-300 dark:border-dark-300">
-                {apiKeys.slice(0, 3).map((key) => (
-                  <li
-                    key={key.id}
-                    className="flex items-center justify-between py-2 text-xs"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium text-neutral-900 dark:text-dark-1000">
-                        {key.name}
-                      </span>
-                      {key.start && (
-                        <span className="font-mono text-neutral-400 dark:text-dark-800">
-                          ({key.start}...)
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-neutral-400 dark:text-dark-800">
-                      {new Date(key.createdAt).toLocaleDateString()}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : (
-            <div className="rounded-lg border border-dashed border-light-400 p-6 text-center dark:border-dark-300">
-              <p className="text-sm text-neutral-500 dark:text-dark-900">
-                {t`You do not have any active API keys. Create one to authenticate your MCP client.`}
+              <p className="mt-1 text-sm text-secondary">
+                {t`MCP requests require a Kan API key provided as an Authorization Bearer header.`}
               </p>
-              <div className="mt-3">
-                <Button
-                  variant="secondary"
-                  onClick={() => openModal("NEW_API_KEY")}
-                >
-                  {t`Generate key`}
-                </Button>
-              </div>
             </div>
-          )}
-        </div>
-      </div>
-
-      {/* Section 3: Client Configuration */}
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <div className="mt-8 flex items-center gap-2">
-          <Terminal className="h-4 w-4 text-neutral-500 dark:text-dark-900" />
-          <h2 className="text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-            {t`Client Configuration`}
-          </h2>
-        </div>
-        <p className="mt-1 text-sm text-neutral-500 dark:text-dark-900">
-          {t`Add Kan to your AI workspace configuration file.`}
-        </p>
-
-        <div className="mt-4 flex gap-2 border-b border-light-300 pb-2 dark:border-dark-300">
-          <button
-            type="button"
-            onClick={() => setSelectedClient("cursor")}
-            className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
-              selectedClient === "cursor"
-                ? "bg-light-300 text-neutral-900 dark:bg-dark-300 dark:text-dark-1000"
-                : "text-neutral-500 hover:text-neutral-900 dark:text-dark-900 dark:hover:text-dark-1000"
-            }`}
-          >
-            {t`Cursor (~/.cursor/mcp.json)`}
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedClient("claude")}
-            className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
-              selectedClient === "claude"
-                ? "bg-light-300 text-neutral-900 dark:bg-dark-300 dark:text-dark-1000"
-                : "text-neutral-500 hover:text-neutral-900 dark:text-dark-900 dark:hover:text-dark-1000"
-            }`}
-          >
-            {t`Claude Desktop (claude_desktop_config.json)`}
-          </button>
-        </div>
-
-        <div className="relative mt-3">
-          <pre className="overflow-x-auto rounded-lg border border-light-300 bg-neutral-900 p-4 font-mono text-xs text-neutral-100 dark:border-dark-300 dark:bg-dark-50">
-            <code>{activeSnippet}</code>
-          </pre>
-          <div className="absolute right-3 top-3">
-            <Button
-              variant="secondary"
-              className="flex items-center gap-1.5 py-1 text-xs"
-              onClick={handleCopySnippet}
-            >
-              {snippetCopied ? (
-                <Check className="h-3.5 w-3.5 text-emerald-500" />
-              ) : (
-                <Copy className="h-3.5 w-3.5" />
-              )}
-              {snippetCopied ? t`Copied` : t`Copy Config`}
+            <Button variant="primary" onClick={() => openModal("NEW_API_KEY")}>
+              {t`Create API key`}
             </Button>
           </div>
-        </div>
-      </div>
 
-      {/* Section 4: Available Tools Catalog (Derived dynamically from canonical registry) */}
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <div className="mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2">
-            <Wrench className="h-4 w-4 text-neutral-500 dark:text-dark-900" />
-            <h2 className="text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-              {t`Available Tools`}
-            </h2>
-            <span className="rounded-full bg-light-300 px-2 py-0.5 text-xs font-medium text-neutral-700 dark:bg-dark-300 dark:text-dark-900">
-              {totalFilteredTools === catalog.totalTools
-                ? `${catalog.totalTools} tools`
-                : `${totalFilteredTools} of ${catalog.totalTools} tools`}
-            </span>
-          </div>
-
-          <div className="w-full sm:w-64">
-            <Input
-              type="text"
-              placeholder={t`Filter tools...`}
-              value={toolSearch}
-              onChange={(e) => setToolSearch(e.target.value)}
-              className="py-1.5 text-xs"
-            />
-          </div>
-        </div>
-
-        <p className="mt-1 text-sm text-neutral-500 dark:text-dark-900">
-          {t`These canonical tools are registered and available to AI models calling your Kan MCP endpoint.`}
-        </p>
-
-        {/* Categories accordion */}
-        <div className="mt-4 space-y-3">
-          {filteredCategories.length > 0 ? (
-            filteredCategories.map((category) => {
-              const isCollapsed = Boolean(collapsedCategories[category.key]);
-
-              return (
-                <div
-                  key={category.key}
-                  className="overflow-hidden rounded-lg border border-light-300 bg-light-50 dark:border-dark-300 dark:bg-dark-100"
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleCategory(category.key)}
-                    className="flex w-full items-center justify-between px-4 py-3 text-left transition hover:bg-light-100 dark:hover:bg-dark-200"
+          <div className="mt-4">
+            {apiKeys.length > 0 ? (
+              <div className="rounded-card border border-default bg-surface-muted p-4">
+                <div className="flex items-center justify-between text-xs text-secondary">
+                  <span>
+                    {t`Active API keys:`}{" "}
+                    <strong className="font-semibold text-primary">
+                      {apiKeys.length}
+                    </strong>
+                  </span>
+                  <Link
+                    href="/settings/api"
+                    className="font-medium text-accent hover:underline"
                   >
-                    <div className="flex items-center gap-2">
-                      {isCollapsed ? (
-                        <ChevronRight className="h-4 w-4 text-neutral-500" />
-                      ) : (
-                        <ChevronDown className="h-4 w-4 text-neutral-500" />
-                      )}
-                      <span className="text-sm font-medium text-neutral-900 dark:text-dark-1000">
-                        {category.name}
-                      </span>
-                      <span className="rounded-full bg-light-200 px-2 py-0.5 text-[11px] font-medium text-neutral-600 dark:bg-dark-300 dark:text-dark-900">
-                        {category.tools.length}
-                      </span>
-                    </div>
-                  </button>
-
-                  {!isCollapsed && (
-                    <div className="border-t border-light-300 dark:border-dark-300">
-                      <div className="divide-y divide-light-200 dark:divide-dark-300">
-                        {category.tools.map((tool) => (
-                          <div
-                            key={tool.name}
-                            className="flex flex-col gap-1 px-4 py-2.5 sm:flex-row sm:items-center sm:gap-4"
-                          >
-                            <span className="w-48 shrink-0 font-mono text-xs font-medium text-indigo-600 dark:text-indigo-400">
-                              {tool.name}
-                            </span>
-                            <span className="text-xs text-neutral-600 dark:text-dark-900">
-                              {tool.description}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                    {t`Manage API keys →`}
+                  </Link>
                 </div>
-              );
-            })
-          ) : (
-            <div className="rounded-lg border border-dashed border-light-300 p-6 text-center text-xs text-neutral-500 dark:border-dark-300 dark:text-dark-900">
-              {t`No tools matching "${toolSearch}"`}
+                <ul className="mt-3 divide-y divide-[var(--border-default)] border-t border-default">
+                  {apiKeys.slice(0, 3).map((key) => (
+                    <li
+                      key={key.id}
+                      className="flex items-center justify-between py-2 text-xs"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium text-primary">
+                          {key.name}
+                        </span>
+                        {key.start && <CodeChip>{key.start}...</CodeChip>}
+                      </div>
+                      <span className="text-subtle">
+                        {new Date(key.createdAt).toLocaleDateString()}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className="rounded-card border border-dashed border-strong bg-surface-muted p-6 text-center">
+                <p className="text-sm text-secondary">
+                  {t`You do not have any active API keys. Create one to authenticate your MCP client.`}
+                </p>
+                <div className="mt-3">
+                  <Button
+                    variant="secondary"
+                    onClick={() => openModal("NEW_API_KEY")}
+                  >
+                    {t`Generate key`}
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Section 3: Client Configuration */}
+        <section className="rounded-card border border-default bg-surface p-5">
+          <div className="flex items-center gap-2">
+            <Terminal className="h-4 w-4 text-secondary" />
+            <h2 className="text-sm font-semibold text-primary">
+              {t`Client Configuration`}
+            </h2>
+          </div>
+          <p className="mt-1 text-sm text-secondary">
+            {t`Add Kan to your AI workspace configuration file.`}
+          </p>
+
+          <div className="mt-4 overflow-hidden rounded-card border border-default bg-code-bg">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-default bg-code-header px-3 py-2">
+              <div className="flex gap-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedClient("cursor")}
+                  className={`rounded-[var(--radius-md)] px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring ${
+                    selectedClient === "cursor"
+                      ? "bg-surface text-primary shadow-flat ring-1 ring-inset ring-default"
+                      : "text-secondary hover:bg-surface-hover hover:text-primary"
+                  }`}
+                >
+                  {t`Cursor (~/.cursor/mcp.json)`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedClient("claude")}
+                  className={`rounded-[var(--radius-md)] px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring ${
+                    selectedClient === "claude"
+                      ? "bg-surface text-primary shadow-flat ring-1 ring-inset ring-default"
+                      : "text-secondary hover:bg-surface-hover hover:text-primary"
+                  }`}
+                >
+                  {t`Claude Desktop (claude_desktop_config.json)`}
+                </button>
+              </div>
+              <Button
+                variant="ghost"
+                size="xs"
+                iconLeft={
+                  snippetCopied ? (
+                    <Check className="h-3.5 w-3.5 text-status-success" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )
+                }
+                onClick={handleCopySnippet}
+              >
+                {snippetCopied ? t`Copied` : t`Copy Config`}
+              </Button>
             </div>
-          )}
-        </div>
+            <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed tracking-mono text-code-text">
+              <code>{activeSnippet}</code>
+            </pre>
+          </div>
+        </section>
+
+        {/* Section 4: Available Tools Catalog (Derived dynamically from canonical registry) */}
+        <section className="rounded-card border border-default bg-surface p-5">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2">
+              <Wrench className="h-4 w-4 text-secondary" />
+              <h2 className="text-sm font-semibold text-primary">
+                {t`Available Tools`}
+              </h2>
+              <Badge
+                tone="neutral"
+                size="sm"
+                plain
+                value={
+                  totalFilteredTools === catalog.totalTools
+                    ? `${catalog.totalTools} tools`
+                    : `${totalFilteredTools} of ${catalog.totalTools} tools`
+                }
+              />
+            </div>
+
+            <div className="w-full sm:w-64">
+              <Input
+                type="text"
+                placeholder={t`Filter tools...`}
+                value={toolSearch}
+                onChange={(e) => setToolSearch(e.target.value)}
+                className="py-1.5 text-xs"
+              />
+            </div>
+          </div>
+
+          <p className="mt-1 text-sm text-secondary">
+            {t`These canonical tools are registered and available to AI models calling your Kan MCP endpoint.`}
+          </p>
+
+          {/* Categories accordion */}
+          <div className="mt-4 space-y-3">
+            {filteredCategories.length > 0 ? (
+              filteredCategories.map((category) => {
+                const isCollapsed = Boolean(collapsedCategories[category.key]);
+
+                return (
+                  <div
+                    key={category.key}
+                    className="overflow-hidden rounded-card border border-default bg-surface-muted"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleCategory(category.key)}
+                      className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-accent-ring"
+                    >
+                      <div className="flex items-center gap-2">
+                        {isCollapsed ? (
+                          <ChevronRight className="h-4 w-4 text-subtle" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4 text-subtle" />
+                        )}
+                        <span className="text-sm font-medium text-primary">
+                          {category.name}
+                        </span>
+                        <Badge
+                          tone="neutral"
+                          size="sm"
+                          plain
+                          value={category.tools.length}
+                        />
+                      </div>
+                    </button>
+
+                    {!isCollapsed && (
+                      <div className="border-t border-default bg-surface">
+                        <div className="divide-y divide-[var(--border-default)]">
+                          {category.tools.map((tool) => (
+                            <div
+                              key={tool.name}
+                              className="flex flex-col gap-1.5 px-4 py-2.5 transition-colors hover:bg-surface-hover sm:flex-row sm:items-center sm:gap-4"
+                            >
+                              <div className="w-52 shrink-0">
+                                <CodeChip className="text-accent">
+                                  {tool.name}
+                                </CodeChip>
+                              </div>
+                              <span className="text-xs text-secondary">
+                                {tool.description}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })
+            ) : (
+              <div className="rounded-card border border-dashed border-strong bg-surface-muted p-6 text-center text-xs text-secondary">
+                {t`No tools matching "${toolSearch}"`}
+              </div>
+            )}
+          </div>
+        </section>
       </div>
 
       {/* API Key Modals */}

@@ -225,11 +225,11 @@ const Filters = ({
             type="button"
             onClick={clearFilters}
             aria-label={t`Clear filters`}
-            className="group absolute -right-[8px] -top-[8px] flex h-5 w-5 items-center justify-center rounded-full border-2 border-light-100 bg-light-1000 text-[8px] font-medium text-light-600 dark:border-dark-50 dark:bg-dark-1000 dark:text-dark-600"
+            className="group absolute -right-[8px] -top-[8px] flex h-5 w-5 items-center justify-center rounded-full border-2 border-[var(--surface)] bg-accent text-[10px] font-semibold text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
           >
             <span className="group-hover:hidden">{numOfFilters}</span>
-            <span className="hidden text-light-50 group-hover:inline dark:text-dark-50">
-              <X size={12} />
+            <span className="hidden group-hover:inline">
+              <X size={12} aria-hidden="true" />
             </span>
           </button>
         )}

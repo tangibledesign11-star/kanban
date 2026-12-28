@@ -110,9 +110,9 @@ export function AttachmentUpload({ cardPublicId }: { cardPublicId: string }) {
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className={twMerge(
-          "rounded-lg border-2 border-dashed transition-colors",
+          "rounded-card border-2 border-dashed transition-colors",
           isDragging
-            ? "border-light-300 bg-light-100 dark:border-dark-300 dark:bg-dark-100"
+            ? "border-accent bg-accent-soft/60"
             : "border-transparent",
         )}
       >
@@ -120,23 +120,21 @@ export function AttachmentUpload({ cardPublicId }: { cardPublicId: string }) {
           <Button
             type="button"
             variant="ghost"
-            iconLeft={
-              <BadgeCheck className="h-4 w-4 text-light-950 dark:text-dark-950" />
-            }
+            iconLeft={<BadgeCheck className="h-4 w-4 text-secondary" />}
             iconOnly
             size="sm"
+            aria-label={t`Add checklist`}
             onClick={() => openModal("ADD_CHECKLIST")}
           />
           <Button
             type="button"
             variant="ghost"
-            iconLeft={
-              <Paperclip className="h-4 w-4 text-light-950 dark:text-dark-950" />
-            }
+            iconLeft={<Paperclip className="h-4 w-4 text-secondary" />}
             isLoading={uploading}
             disabled={uploading}
             iconOnly
             size="sm"
+            aria-label={t`Upload attachment`}
             onClick={() => inputRef.current?.click()}
           />
         </div>

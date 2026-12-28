@@ -1,6 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { env } from "next-runtime-env";
 
+import { Alert } from "~/components/Alert";
 import Button from "~/components/Button";
 import FeedbackModal from "~/components/FeedbackModal";
 import { FontSizeSelector } from "~/components/FontSizeSelector";
@@ -25,74 +26,69 @@ export default function AccountSettings() {
     <>
       <PageHead title={t`Settings | Account`} />
 
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Profile picture`}
-        </h2>
-        <Avatar userId={data?.id} userImage={data?.image} />
-
-        <div className="mb-4">
-          <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-            {t`Display name`}
-          </h2>
-          <UpdateDisplayNameForm displayName={data?.name ?? ""} />
-        </div>
-
-        <div className="mb-4">
-          <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-            {t`Email`}
-          </h2>
-          <p className="text-sm text-neutral-700 dark:text-dark-900">{data?.email}</p>
-        </div>
-
-        <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-          <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-            {t`Language`}
-          </h2>
-          <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-            {t`Change your language preferences.`}
-          </p>
-          <LanguageSelector />
-        </div>
-
-        <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-          <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-            {t`Font size`}
-          </h2>
-          <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-            {t`Change the application font size.`}
-          </p>
-          <FontSizeSelector />
-        </div>
-
-        <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-          <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-            {t`Delete account`}
-          </h2>
-          <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-            {t`Once you delete your account, there is no going back. This action cannot be undone.`}
-          </p>
-          <div className="mt-4">
-            <Button
-              variant="secondary"
-              onClick={() => openModal("DELETE_ACCOUNT")}
-            >
-              {t`Delete account`}
-            </Button>
+      <div className="mb-8 space-y-6">
+        <section className="space-y-6 rounded-card border border-default bg-surface p-5">
+          <div>
+            <h2 className="mb-3 text-sm font-semibold text-primary">
+              {t`Profile picture`}
+            </h2>
+            <Avatar userId={data?.id} userImage={data?.image} />
           </div>
-        </div>
+
+          <div className="border-t border-default pt-5">
+            <h2 className="mb-3 text-sm font-semibold text-primary">
+              {t`Display name`}
+            </h2>
+            <UpdateDisplayNameForm displayName={data?.name ?? ""} />
+          </div>
+
+          <div className="border-t border-default pt-5">
+            <h2 className="mb-2 text-sm font-semibold text-primary">
+              {t`Email`}
+            </h2>
+            <p className="text-sm text-secondary">{data?.email}</p>
+          </div>
+        </section>
+
+        <section className="space-y-5 rounded-card border border-default bg-surface p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-primary">
+                {t`Language`}
+              </h2>
+              <p className="mt-1 text-sm text-secondary">
+                {t`Change your language preferences.`}
+              </p>
+            </div>
+            <LanguageSelector />
+          </div>
+
+          <div className="flex flex-col gap-3 border-t border-default pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-primary">
+                {t`Font size`}
+              </h2>
+              <p className="mt-1 text-sm text-secondary">
+                {t`Change the application font size.`}
+              </p>
+            </div>
+            <FontSizeSelector />
+          </div>
+        </section>
 
         {isCredentialsEnabled && (
-          <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-            <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-              {data?.hasPassword ? t`Change Password` : t`Set Password`}
-            </h2>
-            <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-              {data?.hasPassword
-                ? t`You are about to change your password.`
-                : t`Set a password to enable password-based login.`}
-            </p>
-            <div className="mt-4">
+          <section className="rounded-card border border-default bg-surface p-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-sm font-semibold text-primary">
+                  {data?.hasPassword ? t`Change Password` : t`Set Password`}
+                </h2>
+                <p className="mt-1 text-sm text-secondary">
+                  {data?.hasPassword
+                    ? t`You are about to change your password.`
+                    : t`Set a password to enable password-based login.`}
+                </p>
+              </div>
               <Button
                 variant="secondary"
                 onClick={() => openModal("CHANGE_PASSWORD")}
@@ -100,8 +96,22 @@ export default function AccountSettings() {
                 {data?.hasPassword ? t`Change Password` : t`Set Password`}
               </Button>
             </div>
-          </div>
+          </section>
         )}
+
+        <section className="space-y-4 rounded-card border border-[var(--border-danger)] bg-surface p-5">
+          <Alert tone="danger" title={t`Delete account`}>
+            {t`Once you delete your account, there is no going back. This action cannot be undone.`}
+          </Alert>
+          <div>
+            <Button
+              variant="danger"
+              onClick={() => openModal("DELETE_ACCOUNT")}
+            >
+              {t`Delete account`}
+            </Button>
+          </div>
+        </section>
       </div>
 
       {/* Account-specific modals */}

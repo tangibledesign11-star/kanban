@@ -110,16 +110,17 @@ const Comment = ({
           {
             label: t`Edit comment`,
             action: () => setIsEditing(true),
-            icon: <Pencil className="h-[16px] w-[16px] text-dark-900" />,
+            icon: <Pencil className="h-[16px] w-[16px] text-secondary" />,
           },
         ]
       : []),
-    ...((isAuthor || canDeleteComment)
+    ...(isAuthor || canDeleteComment
       ? [
           {
             label: t`Delete comment`,
             action: () => openModal("DELETE_COMMENT", publicId),
-            icon: <Trash2 className="h-[16px] w-[16px] text-dark-900" />,
+            icon: <Trash2 className="h-[16px] w-[16px]" />,
+            danger: true,
           },
         ]
       : []),
@@ -128,7 +129,7 @@ const Comment = ({
   return (
     <div
       key={publicId}
-      className="group relative flex w-full flex-col rounded-xl border border-light-600 bg-light-200 p-4 text-light-900 focus-visible:outline-none dark:border-dark-400 dark:bg-dark-100 dark:text-dark-1000 sm:text-sm sm:leading-6"
+      className="group relative flex w-full flex-col rounded-card border border-default bg-surface-muted p-4 text-primary focus-visible:outline-none sm:text-sm sm:leading-6"
     >
       <div className="flex justify-between">
         <div className="flex items-center space-x-2">
@@ -141,17 +142,15 @@ const Comment = ({
           />
 
           <p className="text-sm">
-            <span className="font-medium dark:text-dark-1000">{`${name} `}</span>
-            <span className="mx-1 text-light-900 dark:text-dark-800">·</span>
-            <span className="space-x-1 text-light-900 dark:text-dark-800">
+            <span className="font-medium text-primary">{`${name} `}</span>
+            <span className="mx-1 text-subtle">·</span>
+            <span className="space-x-1 text-subtle">
               {formatDistanceToNow(new Date(createdAt), {
                 addSuffix: true,
               })}
             </span>
             {isEdited && (
-              <span className="text-light-900 dark:text-dark-800">
-                {t` (edited)`}
-              </span>
+              <span className="text-subtle">{t` (edited)`}</span>
             )}
           </p>
         </div>
@@ -159,7 +158,7 @@ const Comment = ({
         {dropdownItems.length > 0 && !isViewOnly && (
           <div className="absolute right-4 top-4">
             <Dropdown items={dropdownItems}>
-              <MoreHorizontal className="h-5 w-5 text-light-900 dark:text-dark-800" />
+              <MoreHorizontal className="h-5 w-5 text-secondary hover:text-primary" />
             </Dropdown>
           </div>
         )}

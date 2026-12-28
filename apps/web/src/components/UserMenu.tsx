@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Menu, Transition } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
 import { useTheme } from "next-themes";
+import { User } from "lucide-react";
 import { Fragment } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -66,41 +67,35 @@ export default function UserMenu({
       <div>
         {isLoading ? (
           <div className={twMerge(!isCollapsed && "flex")}>
-            <div className="h-[30px] w-[30px] animate-pulse rounded-full bg-light-200 dark:bg-dark-200" />
+            <div className="h-[30px] w-[30px] animate-pulse rounded-full bg-surface-hover" />
             <div
               className={twMerge(
-                "mx-2 h-[30px] w-[175px] animate-pulse rounded-md bg-light-200 dark:bg-dark-200",
+                "mx-2 h-[30px] w-[175px] animate-pulse rounded-[var(--radius-sm)] bg-surface-hover",
                 isCollapsed && "md:hidden",
               )}
             />
           </div>
         ) : (
           <Menu.Button
-            className="flex w-full items-center rounded-md p-1.5 text-neutral-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200 dark:hover:text-dark-1000"
+            className="flex w-full items-center rounded-[var(--radius-md)] p-1.5 text-primary transition-colors hover:bg-surface-hover active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             title={isCollapsed ? (displayName || email) : undefined}
           >
             {avatarUrl ? (
               <Image
                 src={avatarUrl}
-                className="rounded-full bg-gray-50"
+                className="rounded-full bg-surface-muted ring-1 ring-inset ring-default"
                 width={24}
                 height={24}
                 alt=""
               />
             ) : (
-              <span className="inline-block h-6 w-6 overflow-hidden rounded-full bg-light-400 dark:bg-dark-400">
-                <svg
-                  className="h-full w-full text-dark-700"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent-soft text-accent ring-1 ring-inset ring-[var(--accent-ring)]">
+                <User className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             )}
             <span
               className={twMerge(
-                "mx-2 truncate text-sm",
+                "mx-2 truncate text-sm text-primary",
                 isCollapsed && "md:hidden",
               )}
             >
@@ -121,24 +116,25 @@ export default function UserMenu({
       >
         <Menu.Items
           className={twMerge(
-            "absolute bottom-[40px] z-10 mt-2 origin-top-left rounded-md border border-light-600 bg-light-50 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:border-dark-600 dark:bg-dark-300",
+            "absolute bottom-[40px] z-20 mt-2 origin-top-left rounded-[var(--radius-md)] border border-strong bg-surface shadow-floating focus:outline-none",
             isCollapsed ? "left-0 w-48" : "left-0 w-full",
           )}
         >
-          <div className="flex flex-col text-neutral-900 dark:text-dark-1000">
+          <div className="flex flex-col text-primary">
             <div className="p-1">
-              <div className="flex w-full items-center px-3 py-2 text-left text-xs">
+              <div className="flex w-full items-center px-2.5 py-1.5 text-left text-xs font-medium text-subtle">
                 <span>{t`Theme`}</span>
               </div>
               <Menu.Item>
                 <button
+                  type="button"
                   onClick={() => setTheme("system")}
-                  className="flex w-full items-center rounded-[5px] px-3 py-2 text-left text-xs hover:bg-light-200 dark:hover:bg-dark-400"
+                  className="flex w-full items-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs text-primary transition-colors hover:bg-surface-hover active:bg-surface-pressed"
                 >
                   <span
                     className={twMerge(
                       theme === "system" ? "visible" : "invisible",
-                      "mr-4 h-[6px] w-[6px] rounded-full bg-light-900 dark:bg-dark-900",
+                      "mr-3 h-1.5 w-1.5 rounded-full bg-accent",
                     )}
                   />
                   {t`System`}
@@ -146,13 +142,14 @@ export default function UserMenu({
               </Menu.Item>
               <Menu.Item>
                 <button
+                  type="button"
                   onClick={() => setTheme("dark")}
-                  className="flex w-full items-center rounded-[5px] px-3 py-2 text-left text-xs hover:bg-light-200 dark:hover:bg-dark-400"
+                  className="flex w-full items-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs text-primary transition-colors hover:bg-surface-hover active:bg-surface-pressed"
                 >
                   <span
                     className={twMerge(
                       theme === "dark" ? "visible" : "invisible",
-                      "mr-4 h-[6px] w-[6px] rounded-full bg-light-900 dark:bg-dark-900",
+                      "mr-3 h-1.5 w-1.5 rounded-full bg-accent",
                     )}
                   />
                   {t`Dark`}
@@ -160,29 +157,31 @@ export default function UserMenu({
               </Menu.Item>
               <Menu.Item>
                 <button
+                  type="button"
                   onClick={() => setTheme("light")}
-                  className="flex w-full items-center rounded-[5px] px-3 py-2 text-left text-xs hover:bg-light-200 dark:hover:bg-dark-400"
+                  className="flex w-full items-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs text-primary transition-colors hover:bg-surface-hover active:bg-surface-pressed"
                 >
                   <span
                     className={twMerge(
                       theme === "light" ? "visible" : "invisible",
-                      "mr-4 h-[6px] w-[6px] rounded-full bg-light-900 dark:bg-dark-900",
+                      "mr-3 h-1.5 w-1.5 rounded-full bg-accent",
                     )}
                   />
                   {t`Light`}
                 </button>
               </Menu.Item>
             </div>
-            <div className="light-border-600 border-t-[1px] p-1 dark:border-dark-600">
+            <div className="border-t border-default p-1">
               <Menu.Item>
                 <button
+                  type="button"
                   onClick={() => {
                     if (onCloseSideNav && isMobile) {
                       onCloseSideNav();
                     }
                     openLegend();
                   }}
-                  className="flex w-full items-center rounded-[5px] px-3 py-2 text-left text-xs hover:bg-light-200 dark:hover:bg-dark-400"
+                  className="flex w-full items-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs text-primary transition-colors hover:bg-surface-hover active:bg-surface-pressed"
                 >
                   {t`Shortcuts`}
                 </button>
@@ -193,7 +192,7 @@ export default function UserMenu({
                   target="_blank"
                   rel="noreferrer"
                   onClick={handleLinkClick}
-                  className="flex w-full items-center rounded-[5px] px-3 py-2 text-left text-xs hover:bg-light-200 dark:hover:bg-dark-400"
+                  className="flex w-full items-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs text-primary transition-colors hover:bg-surface-hover active:bg-surface-pressed"
                 >
                   {t`Support`}
                 </Link>
@@ -204,32 +203,34 @@ export default function UserMenu({
                   target="_blank"
                   rel="noreferrer"
                   onClick={handleLinkClick}
-                  className="flex w-full items-center rounded-[5px] px-3 py-2 text-left text-xs hover:bg-light-200 dark:hover:bg-dark-400"
+                  className="flex w-full items-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs text-primary transition-colors hover:bg-surface-hover active:bg-surface-pressed"
                 >
                   {t`Documentation`}
                 </Link>
               </Menu.Item>
               <Menu.Item>
                 <button
+                  type="button"
                   onClick={() => handleModalOpen("NEW_FEEDBACK")}
-                  className="flex w-full items-center rounded-[5px] px-3 py-2 text-left text-xs hover:bg-light-200 dark:hover:bg-dark-400"
+                  className="flex w-full items-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs text-primary transition-colors hover:bg-surface-hover active:bg-surface-pressed"
                 >
                   {t`Feedback`}
                 </button>
               </Menu.Item>
             </div>
-            <div className="light-border-600 border-t-[1px] p-1 dark:border-dark-600">
+            <div className="border-t border-default p-1">
               <Menu.Item>
                 <button
+                  type="button"
                   onClick={handleLogout}
-                  className="flex w-full items-center rounded-[5px] px-3 py-2 text-left text-xs hover:bg-light-200 dark:hover:bg-dark-400"
+                  className="flex w-full items-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-xs text-status-danger transition-colors hover:bg-status-danger-soft active:bg-status-danger-soft"
                 >
                   {t`Logout`}
                 </button>
               </Menu.Item>
             </div>
             {env.NEXT_PUBLIC_APP_VERSION && (
-              <div className="light-border-600 border-t-[1px] p-1 dark:border-dark-600">
+              <div className="border-t border-default p-1">
                 <Menu.Item>
                   <Link
                     href={
@@ -240,7 +241,7 @@ export default function UserMenu({
                     target="_blank"
                     rel="noreferrer"
                     onClick={handleLinkClick}
-                    className="flex w-full items-center justify-center rounded-[5px] px-3 py-2 text-center text-xs text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-400"
+                    className="flex w-full items-center justify-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-center text-xs text-subtle transition-colors hover:bg-surface-hover hover:text-primary"
                   >
                     Version: {env.NEXT_PUBLIC_APP_VERSION}
                   </Link>

@@ -17,21 +17,24 @@ export default function ApiSettings() {
     <>
       <PageHead title={t`Settings | API`} />
 
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`API keys`}
-        </h2>
-        <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-          {t`View and manage your API keys.`}
-        </p>
+      <div className="mb-8 space-y-6">
+        <section className="rounded-card border border-default bg-surface p-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-primary">
+                {t`API keys`}
+              </h2>
+              <p className="mt-1 text-sm text-secondary">
+                {t`View and manage your API keys.`}
+              </p>
+            </div>
+            <Button variant="primary" onClick={() => openModal("NEW_API_KEY")}>
+              {t`Create new key`}
+            </Button>
+          </div>
 
-        <div className="mb-4 flex items-center justify-between">
-          <Button variant="primary" onClick={() => openModal("NEW_API_KEY")}>
-            {t`Create new key`}
-          </Button>
-        </div>
-
-        <ApiKeyList />
+          <ApiKeyList />
+        </section>
       </div>
 
       {/* API-specific modals */}

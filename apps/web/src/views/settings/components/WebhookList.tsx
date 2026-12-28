@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import { MoreHorizontal } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
+import Badge, { CodeChip } from "~/components/Badge";
 import Dropdown from "~/components/Dropdown";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { useModal } from "~/providers/modal";
@@ -51,67 +52,60 @@ function TableRow({
   onDelete,
 }: TableRowProps) {
   return (
-    <tr className="rounded-b-lg">
-      <td className={twMerge("w-[25%]", isLastRow ? "rounded-bl-lg" : "")}>
+    <tr className="bg-surface transition-colors hover:bg-surface-hover active:bg-surface-pressed">
+      <td className={twMerge("w-[25%]", isLastRow ? "rounded-bl-card" : "")}>
         <div className="flex items-center p-4">
           <div className="ml-2 min-w-0 flex-1">
-            <div className="flex items-center">
-              <p
-                className={twMerge(
-                  "mr-2 text-sm font-medium text-light-900 dark:text-dark-900",
-                  showSkeleton &&
-                    "mb-2 h-3 w-[125px] animate-pulse rounded-sm bg-light-200 dark:bg-dark-200",
-                )}
-              >
-                {name}
-              </p>
-            </div>
+            <p
+              className={twMerge(
+                "mr-2 text-sm font-medium text-primary",
+                showSkeleton &&
+                  "h-3 w-[125px] animate-pulse rounded-[var(--radius-sm)] bg-surface-hover",
+              )}
+            >
+              {name}
+            </p>
           </div>
         </div>
       </td>
       <td className="w-[30%] px-3 py-4">
-        <p
-          className={twMerge(
-            "truncate text-sm text-light-900 dark:text-dark-900",
-            showSkeleton &&
-              "h-3 w-[180px] animate-pulse rounded-sm bg-light-200 dark:bg-dark-200",
-          )}
-          title={url}
-        >
-          {url}
-        </p>
+        {showSkeleton ? (
+          <div className="h-3 w-[180px] animate-pulse rounded-[var(--radius-sm)] bg-surface-hover" />
+        ) : (
+          <div className="flex items-center gap-1.5" title={url}>
+            <span className="shrink-0 rounded-[var(--radius-sm)] bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-mono text-accent">
+              POST
+            </span>
+            <span className="truncate font-mono text-xs tracking-mono text-secondary">
+              {url}
+            </span>
+          </div>
+        )}
       </td>
       <td className="w-[20%] px-3 py-4">
-        <p
-          className={twMerge(
-            "text-sm text-light-900 dark:text-dark-900",
-            showSkeleton &&
-              "h-3 w-[100px] animate-pulse rounded-sm bg-light-200 dark:bg-dark-200",
-          )}
-        >
-          {events && formatEvents(events)}
-        </p>
+        {showSkeleton ? (
+          <div className="h-3 w-[100px] animate-pulse rounded-[var(--radius-sm)] bg-surface-hover" />
+        ) : (
+          events && <CodeChip>{formatEvents(events)}</CodeChip>
+        )}
       </td>
       <td className="w-[10%] px-3 py-4">
-        <span
-          className={twMerge(
-            "inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset",
-            active
-              ? "bg-emerald-500/10 text-emerald-400 ring-emerald-500/20"
-              : "bg-gray-500/10 text-gray-400 ring-gray-500/20",
-            showSkeleton &&
-              "h-5 w-[50px] animate-pulse bg-light-200 ring-0 dark:bg-dark-200",
-          )}
-        >
-          {!showSkeleton && (active ? t`Active` : t`Inactive`)}
-        </span>
+        {showSkeleton ? (
+          <span className="inline-flex h-5 w-[56px] animate-pulse items-center rounded-full bg-surface-hover" />
+        ) : (
+          <Badge
+            size="sm"
+            tone={active ? "success" : "neutral"}
+            value={active ? t`Active` : t`Inactive`}
+          />
+        )}
       </td>
       <td className="w-[10%] px-3 py-4">
         <p
           className={twMerge(
-            "text-sm text-light-900 dark:text-dark-900",
+            "text-sm text-secondary",
             showSkeleton &&
-              "h-3 w-[80px] animate-pulse rounded-sm bg-light-200 dark:bg-dark-200",
+              "h-3 w-[80px] animate-pulse rounded-[var(--radius-sm)] bg-surface-hover",
           )}
         >
           {formatDate(createdAt, dateLocale)}
@@ -120,7 +114,7 @@ function TableRow({
       <td
         className={twMerge(
           "w-[5%] min-w-[50px]",
-          isLastRow && "rounded-br-lg",
+          isLastRow && "rounded-br-card",
         )}
       >
         {!showSkeleton && (
@@ -139,12 +133,13 @@ function TableRow({
                   {
                     label: t`Delete`,
                     action: () => onDelete?.(),
+                    danger: true,
                   },
                 ]}
               >
                 <MoreHorizontal
-                  size={25}
-                  className="text-light-900 dark:text-dark-900"
+                  size={20}
+                  className="text-secondary hover:text-primary"
                 />
               </Dropdown>
             </div>
@@ -191,8 +186,8 @@ export default function WebhookList({ workspacePublicId }: WebhookListProps) {
 
   if (!isLoading && (!webhooks || webhooks.length === 0)) {
     return (
-      <div className="rounded-lg border border-light-300 bg-light-50 p-8 text-center dark:border-dark-300 dark:bg-dark-100">
-        <p className="text-sm text-neutral-500 dark:text-dark-900">
+      <div className="mt-6 rounded-card border border-dashed border-strong bg-surface-muted p-8 text-center">
+        <p className="text-sm text-secondary">
           {t`No webhooks configured. Add a webhook to receive notifications.`}
         </p>
       </div>
@@ -200,52 +195,52 @@ export default function WebhookList({ workspacePublicId }: WebhookListProps) {
   }
 
   return (
-    <div className="mt-8 flow-root">
+    <div className="mt-6 flow-root">
       <div className="overflow-x-auto overflow-y-visible">
         <div className="inline-block min-w-full py-2 pb-12 align-middle">
-          <div className="relative h-full shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
-            <table className="min-w-[700px] divide-y divide-light-600 dark:divide-dark-600">
-              <thead className="rounded-t-lg bg-light-300 dark:bg-dark-200">
+          <div className="relative h-full rounded-card border border-default bg-surface shadow-flat">
+            <table className="min-w-[700px] divide-y divide-[var(--border-default)]">
+              <thead className="rounded-t-card bg-surface-muted">
                 <tr>
                   <th
                     scope="col"
-                    className="w-[25%] rounded-tl-lg py-3.5 pl-4 pr-3 text-left text-sm font-medium text-light-900 dark:text-dark-900 sm:pl-6"
+                    className="w-[25%] rounded-tl-card py-3 pl-4 pr-3 text-left text-xs font-medium text-secondary sm:pl-6"
                   >
                     {t`Name`}
                   </th>
                   <th
                     scope="col"
-                    className="w-[30%] px-3 py-3.5 text-left text-sm font-medium text-light-900 dark:text-dark-900"
+                    className="w-[30%] px-3 py-3 text-left text-xs font-medium text-secondary"
                   >
                     {t`URL`}
                   </th>
                   <th
                     scope="col"
-                    className="w-[20%] px-3 py-3.5 text-left text-sm font-medium text-light-900 dark:text-dark-900"
+                    className="w-[20%] px-3 py-3 text-left text-xs font-medium text-secondary"
                   >
                     {t`Events`}
                   </th>
                   <th
                     scope="col"
-                    className="w-[10%] px-3 py-3.5 text-left text-sm font-medium text-light-900 dark:text-dark-900"
+                    className="w-[10%] px-3 py-3 text-left text-xs font-medium text-secondary"
                   >
                     {t`Status`}
                   </th>
                   <th
                     scope="col"
-                    className="w-[10%] px-3 py-3.5 text-left text-sm font-medium text-light-900 dark:text-dark-900"
+                    className="w-[10%] px-3 py-3 text-left text-xs font-medium text-secondary"
                   >
                     {t`Created`}
                   </th>
                   <th
                     scope="col"
-                    className="w-[5%] rounded-tr-lg px-3 py-3.5 text-center text-sm font-medium text-light-900 dark:text-dark-900"
+                    className="w-[5%] rounded-tr-card px-3 py-3 text-center text-xs font-medium text-secondary"
                   >
                     {/* Actions column */}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-light-600 bg-light-50 dark:divide-dark-600 dark:bg-dark-100">
+              <tbody className="divide-y divide-[var(--border-default)] bg-surface">
                 {!isLoading &&
                   webhooks?.map((webhook, index) => (
                     <TableRow

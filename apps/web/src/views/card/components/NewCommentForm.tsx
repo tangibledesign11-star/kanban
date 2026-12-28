@@ -58,7 +58,7 @@ const NewCommentForm = ({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex w-full max-w-[800px] flex-col rounded-xl border border-light-600 bg-light-100 p-4 text-light-900 focus-visible:outline-none dark:border-dark-400 dark:bg-dark-100 dark:text-dark-1000 sm:text-sm sm:leading-6"
+      className="flex w-full max-w-[800px] flex-col rounded-card border border-default bg-surface p-4 text-primary transition-colors focus-within:border-accent focus-within:ring-[3px] focus-within:ring-accent-ring focus-visible:outline-none sm:text-sm sm:leading-6"
     >
       <Editor
         content={watch("comment")}
@@ -71,8 +71,9 @@ const NewCommentForm = ({
       <div className="flex justify-end">
         <button
           type="submit"
+          aria-label={t`Send comment`}
           disabled={addCommentMutation.isPending}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-light-600 bg-light-300 hover:bg-light-400 disabled:opacity-50 dark:border-dark-400 dark:bg-dark-200 dark:hover:bg-dark-400"
+          className="flex h-control-sm w-control-sm items-center justify-center rounded-full bg-accent text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring disabled:opacity-[0.45]"
         >
           {addCommentMutation.isPending ? (
             <LoadingSpinner size="sm" />

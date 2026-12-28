@@ -118,9 +118,9 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
     }) ?? [];
 
   return (
-    <div className="h-full w-[360px] border-l-[1px] border-light-300 bg-light-50 p-8 text-light-900 dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900">
-      <div className="mb-4 flex w-full flex-row pt-[18px]">
-        <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`List`}</p>
+    <div className="h-full w-[360px] border-l border-default bg-surface-muted p-6 text-primary">
+      <div className="mb-4 flex w-full flex-row items-center pt-2">
+        <p className="w-[100px] shrink-0 text-xs font-medium text-secondary">{t`List`}</p>
         <ListSelector
           cardPublicId={cardId ?? ""}
           lists={formattedLists}
@@ -128,8 +128,8 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
           disabled={!canEdit}
         />
       </div>
-      <div className="mb-4 flex w-full flex-row">
-        <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Labels`}</p>
+      <div className="mb-4 flex w-full flex-row items-start">
+        <p className="mt-1.5 w-[100px] shrink-0 text-xs font-medium text-secondary">{t`Labels`}</p>
         <LabelSelector
           cardPublicId={cardId ?? ""}
           labels={formattedLabels}
@@ -138,8 +138,8 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
         />
       </div>
       {!isTemplate && (
-        <div className="mb-4 flex w-full flex-row">
-          <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Members`}</p>
+        <div className="mb-4 flex w-full flex-row items-center">
+          <p className="w-[100px] shrink-0 text-xs font-medium text-secondary">{t`Members`}</p>
           <MemberSelector
             cardPublicId={cardId ?? ""}
             members={formattedMembers}
@@ -148,8 +148,8 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
           />
         </div>
       )}
-      <div className="mb-4 flex w-full flex-row">
-        <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Due date`}</p>
+      <div className="mb-4 flex w-full flex-row items-center">
+        <p className="w-[100px] shrink-0 text-xs font-medium text-secondary">{t`Due date`}</p>
         <DueDateSelector
           cardPublicId={cardId ?? ""}
           dueDate={card?.dueDate}
@@ -319,26 +319,26 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
       <PageHead
         title={t`${card?.title ?? t`Card`} | ${board?.name ?? t`Board`}`}
       />
-      <div className="flex h-full flex-1 flex-col overflow-hidden">
+      <div className="flex h-full flex-1 flex-col overflow-hidden bg-surface">
         {/* Full-width top strip with board link and dropdown */}
-        <div className="flex w-full items-center justify-between border-b-[1px] border-light-300 bg-light-50 px-8 py-2 dark:border-dark-300 dark:bg-dark-50">
+        <div className="flex w-full items-center justify-between border-b border-default bg-surface px-8 py-2.5">
           {!card && isLoading && (
             <div className="flex space-x-2">
-              <div className="h-[1.5rem] w-[150px] animate-pulse rounded-[5px] bg-light-300 dark:bg-dark-300" />
+              <div className="h-[1.5rem] w-[150px] animate-pulse rounded-[var(--radius-md)] bg-surface-muted" />
             </div>
           )}
           {card && (
             <>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5">
                 <Link
-                  className="whitespace-nowrapleading-[1.5rem] text-sm font-medium text-light-900 dark:text-dark-950"
+                  className="whitespace-nowrap text-sm font-medium leading-[1.5rem] text-secondary transition-colors hover:text-primary"
                   href={`${isTemplate ? "/templates" : "/boards"}`}
                 >
                   {workspace.name}
                 </Link>
-                <ChevronRight className="h-[10px] w-[10px] text-light-900 dark:text-dark-900" />
+                <ChevronRight className="h-3.5 w-3.5 text-subtle" />
                 <Link
-                  className="whitespace-nowrap text-sm font-medium leading-[1.5rem] text-light-900 dark:text-dark-950"
+                  className="whitespace-nowrap text-sm font-medium leading-[1.5rem] text-primary transition-colors hover:text-accent"
                   href={`${isTemplate ? "/templates" : "/boards"}/${board?.publicId}`}
                 >
                   {board?.name}
@@ -346,8 +346,8 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                 {card.cardNumber != null &&
                   card.list.board.workspace.cardPrefix && (
                     <>
-                      <ChevronRight className="h-[10px] w-[10px] text-light-900 dark:text-dark-900" />
-                      <span className="whitespace-nowrap text-sm font-medium leading-[1.5rem] text-light-700 dark:text-dark-800">
+                      <ChevronRight className="h-3.5 w-3.5 text-subtle" />
+                      <span className="whitespace-nowrap font-mono text-xs tracking-mono text-subtle">
                         {card.list.board.workspace.cardPrefix}-{card.cardNumber}
                       </span>
                     </>
@@ -370,7 +370,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                 />
                 <Link
                   href={`/${isTemplate ? "templates" : "boards"}/${boardId}`}
-                  className="flex h-7 w-7 items-center justify-center rounded-[5px] text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"
+                  className="flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-md)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
                   aria-label={t`Close`}
                 >
                   <X className="h-4 w-4" />
@@ -379,18 +379,18 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
             </>
           )}
           {!card && !isLoading && (
-            <p className="block p-0 py-0 font-medium leading-[1.5rem] tracking-tight text-light-900 dark:text-dark-900 sm:text-[1rem]">
+            <p className="block p-0 py-0 text-base font-medium leading-[1.5rem] tracking-tight text-primary">
               {t`Card not found`}
             </p>
           )}
         </div>
-        <div className="scrollbar-thumb-rounded-[4px] scrollbar-track-rounded-[4px] w-full flex-1 overflow-y-auto scrollbar scrollbar-track-light-200 scrollbar-thumb-light-400 hover:scrollbar-thumb-light-400 dark:scrollbar-track-dark-100 dark:scrollbar-thumb-dark-300 dark:hover:scrollbar-thumb-dark-300">
+        <div className="scrollbar-thumb-rounded-[4px] scrollbar-track-rounded-[4px] w-full flex-1 overflow-y-auto bg-surface scrollbar scrollbar-track-[var(--surface)] scrollbar-thumb-[var(--border-strong)]">
           <div className="p-auto mx-auto flex h-full w-full max-w-[800px] flex-col">
             <div className="p-6 md:p-8">
               <div className="mb-8 md:mt-4">
                 {!card && isLoading && (
                   <div className="flex space-x-2">
-                    <div className="h-[2.3rem] w-[300px] animate-pulse rounded-[5px] bg-light-300 dark:bg-dark-300" />
+                    <div className="h-[2.3rem] w-[300px] animate-pulse rounded-[var(--radius-md)] bg-surface-muted" />
                   </div>
                 )}
                 {card && (
@@ -405,7 +405,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                         onBlur={canEdit ? handleSubmit(onSubmit) : undefined}
                         rows={1}
                         disabled={!canEdit}
-                        className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 py-0 font-medium leading-relaxed text-neutral-900 focus:ring-0 dark:text-dark-1000 sm:text-[1.2rem] ${!canEdit ? "cursor-default" : ""}`}
+                        className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 py-0 text-xl font-semibold leading-snug tracking-tight text-primary focus:ring-0 ${!canEdit ? "cursor-default" : ""}`}
                         onInput={(e) => {
                           const target = e.target as HTMLTextAreaElement;
                           target.style.height = "auto";
@@ -416,7 +416,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                   </form>
                 )}
                 {!card && !isLoading && (
-                  <p className="block p-0 py-0 font-medium leading-[2.3rem] tracking-tight text-neutral-900 dark:text-dark-1000 sm:text-[1.2rem]">
+                  <p className="block p-0 py-0 text-xl font-semibold leading-snug tracking-tight text-primary">
                     {t`Card not found`}
                   </p>
                 )}
@@ -470,8 +470,8 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                       )}
                     </>
                   )}
-                  <div className="border-t-[1px] border-light-300 pt-12 dark:border-dark-300">
-                    <h2 className="text-md pb-4 font-medium text-light-1000 dark:text-dark-1000">
+                  <div className="border-t border-default pt-10">
+                    <h2 className="text-md pb-4 font-semibold text-primary">
                       {t`Activity`}
                     </h2>
                     <div>

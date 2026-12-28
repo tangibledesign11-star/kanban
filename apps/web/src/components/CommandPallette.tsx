@@ -12,6 +12,7 @@ import { t } from "@lingui/macro";
 import { useState } from "react";
 import { FileText, Folder, Search } from "lucide-react";
 
+import { CodeChip, Kbd } from "~/components/Badge";
 import { useDebounce } from "~/hooks/useDebounce";
 import { useWorkspace } from "~/providers/workspace";
 import { api } from "~/utils/api";
@@ -88,20 +89,20 @@ export default function CommandPallette({
     >
       <DialogBackdrop
         transition
-        className="data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in fixed inset-0 bg-light-50 bg-opacity-40 transition-opacity dark:bg-dark-50 dark:bg-opacity-40"
+        className="data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in fixed inset-0 bg-surface-overlay transition-opacity"
       />
 
       <div className="fixed inset-0 z-50 w-screen overflow-y-auto">
         <div className="flex min-h-full items-start justify-center p-4 text-center sm:items-start sm:p-0">
           <DialogPanel
             transition
-            className="data-closed:opacity-0 data-closed:translate-y-4 data-closed:sm:translate-y-0 data-closed:sm:scale-95 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in relative mt-[25vh] w-full max-w-[550px] transform divide-y divide-gray-100 overflow-hidden rounded-lg border border-light-600 bg-white/90 shadow-3xl-light backdrop-blur-[6px] transition-all dark:divide-white/10 dark:border-dark-600 dark:bg-dark-100/90 dark:shadow-3xl-dark"
+            className="data-closed:opacity-0 data-closed:translate-y-4 data-closed:sm:translate-y-0 data-closed:sm:scale-95 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in relative mt-[25vh] w-full max-w-[550px] transform divide-y divide-[var(--border-default)] overflow-hidden rounded-[var(--radius-lg)] border border-strong bg-surface text-primary shadow-overlay transition-all"
           >
             <Combobox>
               <div className="grid grid-cols-1">
                 <ComboboxInput
                   autoFocus
-                  className="col-start-1 row-start-1 h-12 w-full border-0 bg-transparent pl-11 pr-4 text-sm text-light-900 placeholder:text-light-700 focus:outline-none focus:ring-0 dark:text-dark-900 dark:placeholder:text-dark-700"
+                  className="col-start-1 row-start-1 h-12 w-full border-0 bg-transparent pl-11 pr-4 text-base text-primary placeholder:text-placeholder focus:outline-none focus:ring-0"
                   placeholder={t`Search boards and cards...`}
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
@@ -122,7 +123,7 @@ export default function CommandPallette({
                   }}
                 />
                 <Search
-                  className="pointer-events-none col-start-1 row-start-1 ml-4 size-5 self-center text-light-700 dark:text-dark-700"
+                  className="pointer-events-none col-start-1 row-start-1 ml-4 size-4 self-center text-secondary"
                   aria-hidden="true"
                 />
               </div>
@@ -130,7 +131,7 @@ export default function CommandPallette({
               {results.length > 0 && (
                 <ComboboxOptions
                   static
-                  className={`max-h-72 scroll-py-2 overflow-y-auto py-2 ${
+                  className={`max-h-72 scroll-py-2 overflow-y-auto p-1.5 ${
                     isPlaceholderData ? "opacity-75" : ""
                   }`}
                 >
@@ -144,36 +145,36 @@ export default function CommandPallette({
                       <ComboboxOption
                         key={`${result.type}-${result.publicId}`}
                         value={result}
-                        className="cursor-pointer select-none px-4 py-3 data-[focus]:bg-light-200 hover:bg-light-200 focus:outline-none dark:data-[focus]:bg-dark-200 dark:hover:bg-dark-200"
+                        className="cursor-pointer select-none rounded-[var(--radius-sm)] px-3 py-2.5 transition-colors hover:bg-surface-hover active:bg-surface-pressed data-[focus]:bg-surface-hover focus:outline-none"
                         onClick={() => {
                           void router.push(url);
                           onClose();
                           setQuery("");
                         }}
                       >
-                        <div className="flex items-start gap-3">
-                          <div className="mt-0.5 flex-shrink-0">
+                        <div className="flex items-start gap-2.5">
+                          <div className="mt-0.5 flex-shrink-0 text-secondary">
                             {result.type === "board" ? (
-                              <Folder className="h-4 w-4 text-light-600 dark:text-dark-600" />
+                              <Folder className="h-4 w-4" aria-hidden="true" />
                             ) : (
-                              <FileText className="h-4 w-4 text-light-600 dark:text-dark-600" />
+                              <FileText className="h-4 w-4" aria-hidden="true" />
                             )}
                           </div>
                           <div className="min-w-0 flex-1 text-left">
                             <div className="flex items-center gap-2">
-                              <div className="truncate text-sm font-medium text-light-900 dark:text-dark-900">
+                              <div className="truncate text-sm font-medium text-primary">
                                 {result.title}
                               </div>
                               {result.type === "card" &&
                                 result.cardNumber != null &&
                                 workspace.cardPrefix && (
-                                  <span className="flex-shrink-0 text-xs text-light-600 dark:text-dark-600">
+                                  <CodeChip className="flex-shrink-0">
                                     {workspace.cardPrefix}-{result.cardNumber}
-                                  </span>
+                                  </CodeChip>
                                 )}
                             </div>
                             {result.type === "card" && (
-                              <div className="truncate text-xs text-light-700 dark:text-dark-700">
+                              <div className="truncate text-xs text-secondary">
                                 {`${t`in`} ${result.boardName} → ${result.listName}`}
                               </div>
                             )}
@@ -189,10 +190,28 @@ export default function CommandPallette({
                 !isLoading &&
                 searchResults !== undefined &&
                 results.length === 0 && (
-                  <div className="p-4 text-sm text-light-950 dark:text-dark-950">
+                  <div className="p-4 text-sm text-secondary">
                     {t`No results found for "${debouncedQuery}".`}
                   </div>
                 )}
+
+              <div className="flex items-center justify-between bg-surface-muted px-3 py-2 text-xs text-subtle">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center gap-1">
+                    <Kbd size="sm">↑</Kbd>
+                    <Kbd size="sm">↓</Kbd>
+                    <span>{t`Navigate`}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Kbd size="sm">↵</Kbd>
+                    <span>{t`Open`}</span>
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1">
+                  <Kbd size="sm">Esc</Kbd>
+                  <span>{t`Close`}</span>
+                </span>
+              </div>
             </Combobox>
           </DialogPanel>
         </div>

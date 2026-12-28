@@ -105,7 +105,7 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
       <div className="h-full max-h-[calc(100vdh-3rem)] overflow-y-auto md:max-h-[calc(100vdh-4rem)]">
         <div className="m-auto max-w-[1100px] px-5 py-6 md:px-28 md:py-12">
           <div className="mb-8 flex w-full justify-between">
-            <h1 className="font-medium tracking-tight text-neutral-900 dark:text-dark-1000 sm:text-[1.2rem]">
+            <h1 className="text-xl font-semibold tracking-tight text-primary">
               {t`Settings`}
             </h1>
           </div>
@@ -123,19 +123,19 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
                 }}
               >
                 <div className="relative mb-4">
-                  <ListboxButton className="w-full appearance-none rounded-lg border-0 bg-light-50 py-2 pl-3 pr-10 text-left text-sm text-light-1000 shadow-sm ring-1 ring-inset ring-light-300 focus:ring-2 focus:ring-inset focus:ring-light-400 dark:bg-dark-50 dark:text-dark-1000 dark:ring-dark-300 dark:focus:ring-dark-500">
+                  <ListboxButton className="w-full appearance-none rounded-[var(--radius-md)] border border-control bg-input-bg py-2 pl-3 pr-10 text-left text-sm text-primary shadow-flat transition-colors focus:outline-none focus:ring-[3px] focus:ring-accent-ring">
                     {availableTabs[selectedTabIndex]?.label ?? "Select a tab"}
                     <ChevronDown
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-light-900 dark:text-dark-900"
+                      className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary"
                     />
                   </ListboxButton>
-                  <ListboxOptions className="absolute z-10 mt-1 w-full rounded-lg bg-light-50 py-1 text-sm shadow-lg ring-1 ring-inset ring-light-300 dark:bg-dark-50 dark:ring-dark-300">
+                  <ListboxOptions className="absolute z-10 mt-1 w-full rounded-card border border-strong bg-surface-overlay p-1 text-sm shadow-overlay focus:outline-none">
                     {availableTabs.map((tab) => (
                       <ListboxOption
                         key={tab.key}
                         value={availableTabs.indexOf(tab)}
-                        className="relative cursor-pointer select-none py-2 pl-3 pr-9 text-light-1000 dark:text-dark-1000"
+                        className="relative cursor-pointer select-none rounded-[var(--radius-md)] py-2 pl-3 pr-9 text-primary data-[focus]:bg-surface-hover data-[selected]:bg-accent-soft data-[selected]:text-accent"
                       >
                         {tab.label}
                       </ListboxOption>
@@ -145,19 +145,19 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
               </Listbox>
             </div>
             <div className="hidden sm:block">
-              <div className="border-b border-gray-200 dark:border-white/10">
+              <div className="border-b border-default">
                 <nav
                   aria-label="Tabs"
-                  className="-mb-px flex space-x-8 focus:outline-none"
+                  className="-mb-px flex space-x-6 focus:outline-none"
                 >
                   {availableTabs.map((tab) => (
                     <Link
                       key={tab.key}
                       href={`/settings/${tab.key}`}
-                      className={`whitespace-nowrap border-b-2 px-1 py-4 text-sm font-medium transition-colors focus:outline-none ${
+                      className={`whitespace-nowrap border-b-2 px-1 py-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring ${
                         isTabActive(tab.key)
-                          ? "border-light-1000 text-light-1000 dark:border-dark-1000 dark:text-dark-1000"
-                          : "border-transparent text-light-900 hover:border-light-950 hover:text-light-950 dark:text-dark-900 dark:hover:border-white/20 dark:hover:text-dark-950"
+                          ? "border-accent text-primary"
+                          : "border-transparent text-secondary hover:border-strong hover:text-primary"
                       }`}
                     >
                       {tab.label}
@@ -166,7 +166,7 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
                 </nav>
               </div>
             </div>
-            <div className="focus:outline-none">{children}</div>
+            <div className="pt-6 focus:outline-none">{children}</div>
           </div>
         </div>
       </div>

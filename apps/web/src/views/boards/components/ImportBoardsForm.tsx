@@ -4,15 +4,17 @@ import { t } from "@lingui/core/macro";
 import { Plural, Trans } from "@lingui/react/macro";
 import { Fragment, useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { FaGithub, FaTrello } from "react-icons/fa";
 import {
   ChevronsUpDown,
   ExternalLink,
+  GitBranch,
   HelpCircle,
+  Kanban,
   X,
 } from "lucide-react";
 
 import Button from "~/components/Button";
+import { checkboxClasses } from "~/components/CheckboxDropdown";
 import Toggle from "~/components/Toggle";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
@@ -25,11 +27,11 @@ const integrationProviders: Record<
 > = {
   trello: {
     name: "Trello",
-    icon: <FaTrello />,
+    icon: <Kanban className="h-4 w-4" aria-hidden="true" />,
   },
   github: {
     name: "GitHub",
-    icon: <FaGithub />,
+    icon: <GitBranch className="h-4 w-4" aria-hidden="true" />,
   },
 };
 
@@ -102,7 +104,7 @@ const SelectSource = ({
               {({ open }) => (
                 <>
                   <div className="relative">
-                    <Listbox.Button className="focus-ring-light-700 block w-full rounded-md border-0 bg-dark-300 bg-white/5 px-4 py-1.5 text-neutral-900 shadow-sm ring-1 ring-inset ring-light-600 focus:ring-2 focus:ring-inset dark:text-dark-1000 dark:ring-dark-700 dark:focus:ring-dark-700 sm:text-sm sm:leading-6">
+                    <Listbox.Button className="block h-control-md w-full rounded-[var(--radius-md)] border border-control bg-input-bg px-3 py-1.5 text-sm text-primary shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.04)] transition-colors hover:border-control-hover hover:bg-input-bg-hover focus:border-accent focus:outline-none focus:ring-[3px] focus:ring-accent-ring">
                       <span className="flex items-center">
                         {integrationProviders[field.value]?.icon}
                         <span className="ml-2 block truncate text-sm">
@@ -111,7 +113,7 @@ const SelectSource = ({
                       </span>
                       <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                         <ChevronsUpDown
-                          className="h-5 w-5 text-gray-400"
+                          className="h-4 w-4 text-secondary"
                           aria-hidden="true"
                         />
                       </span>
@@ -124,53 +126,77 @@ const SelectSource = ({
                       leaveFrom="opacity-100"
                       leaveTo="opacity-0"
                     >
-                      <Listbox.Options className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-light-50 py-1 text-base text-neutral-900 shadow-lg ring-1 ring-light-600 ring-opacity-5 focus:outline-none dark:bg-dark-300 dark:text-dark-1000 sm:text-sm">
+                      <Listbox.Options className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-[var(--radius-md)] border border-strong bg-surface p-1 text-sm text-primary shadow-floating focus:outline-none">
                         {hasIntegrations ? (
                           availableIntegrations.map((integration, index) => (
                             <Listbox.Option
                               key={`source_${index}`}
-                              className="relative cursor-default select-none px-1"
+                              className="relative cursor-pointer select-none"
                               value={integration.provider}
                             >
-                              <div className="flex items-center rounded-[5px] p-1 hover:bg-light-200 dark:hover:bg-dark-400">
-                                {
-                                  integrationProviders[integration.provider]
-                                    ?.icon
-                                }
-                                <span className="ml-2 block truncate text-sm font-normal">
+                              {({ active }) => (
+                                <div
+                                  className={`flex items-center rounded-[var(--radius-sm)] px-2.5 py-2 transition-colors ${
+                                    active
+                                      ? "bg-surface-hover"
+                                      : "hover:bg-surface-hover"
+                                  }`}
+                                >
                                   {
                                     integrationProviders[integration.provider]
-                                      ?.name
+                                      ?.icon
                                   }
-                                </span>
-                              </div>
+                                  <span className="ml-2 block truncate text-sm font-normal">
+                                    {
+                                      integrationProviders[integration.provider]
+                                        ?.name
+                                    }
+                                  </span>
+                                </div>
+                              )}
                             </Listbox.Option>
                           ))
                         ) : (
                           <>
                             <Listbox.Option
                               key="trello_placeholder"
-                              className="font-sm relative cursor-default select-none px-1"
+                              className="relative cursor-pointer select-none"
                               value="trello"
                             >
-                              <div className="flex items-center rounded-[5px] p-1 text-sm hover:bg-light-200 dark:hover:bg-dark-400">
-                                {integrationProviders.trello?.icon}
-                                <span className="ml-2 block truncate text-sm">
-                                  {integrationProviders.trello?.name}
-                                </span>
-                              </div>
+                              {({ active }) => (
+                                <div
+                                  className={`flex items-center rounded-[var(--radius-sm)] px-2.5 py-2 text-sm transition-colors ${
+                                    active
+                                      ? "bg-surface-hover"
+                                      : "hover:bg-surface-hover"
+                                  }`}
+                                >
+                                  {integrationProviders.trello?.icon}
+                                  <span className="ml-2 block truncate text-sm">
+                                    {integrationProviders.trello?.name}
+                                  </span>
+                                </div>
+                              )}
                             </Listbox.Option>
                             <Listbox.Option
                               key="github_placeholder"
-                              className="font-sm relative cursor-default select-none px-1"
+                              className="relative cursor-pointer select-none"
                               value="github"
                             >
-                              <div className="flex items-center rounded-[5px] p-1 text-sm hover:bg-light-200 dark:hover:bg-dark-400">
-                                {integrationProviders.github?.icon}
-                                <span className="ml-2 block truncate text-sm">
-                                  {integrationProviders.github?.name}
-                                </span>
-                              </div>
+                              {({ active }) => (
+                                <div
+                                  className={`flex items-center rounded-[var(--radius-sm)] px-2.5 py-2 text-sm transition-colors ${
+                                    active
+                                      ? "bg-surface-hover"
+                                      : "hover:bg-surface-hover"
+                                  }`}
+                                >
+                                  {integrationProviders.github?.icon}
+                                  <span className="ml-2 block truncate text-sm">
+                                    {integrationProviders.github?.name}
+                                  </span>
+                                </div>
+                              )}
                             </Listbox.Option>
                           </>
                         )}
@@ -184,7 +210,7 @@ const SelectSource = ({
         />
       </div>
 
-      <div className="mt-12 flex items-center justify-end space-x-4 border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="mt-8 flex items-center justify-end gap-4 rounded-b-[var(--radius-lg)] border-t border-default bg-surface-muted px-5 py-3">
         <div>
           <Button
             type="submit"
@@ -269,9 +295,9 @@ const ImportGithub: React.FC = () => {
     if (projectsLoading) {
       return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-1">
-          <div className="h-[30px] w-full animate-pulse rounded-[5px] bg-light-200 dark:bg-dark-300" />
-          <div className="h-[30px] w-full animate-pulse rounded-[5px] bg-light-200 dark:bg-dark-300" />
-          <div className="h-[30px] w-full animate-pulse rounded-[5px] bg-light-200 dark:bg-dark-300" />
+          <div className="h-[30px] w-full animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
+          <div className="h-[30px] w-full animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
+          <div className="h-[30px] w-full animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
         </div>
       );
     }
@@ -279,7 +305,7 @@ const ImportGithub: React.FC = () => {
     if (!projects?.length) {
       return (
         <div className="flex h-full w-full items-center justify-center">
-          <p className="text-sm text-neutral-500 dark:text-dark-900">
+          <p className="text-sm text-secondary">
             {t`No projects found`}
           </p>
         </div>
@@ -289,16 +315,16 @@ const ImportGithub: React.FC = () => {
     return projects.map((project) => (
       <div key={project.id}>
         <label
-          className="flex cursor-pointer items-center rounded-[5px] p-2 hover:bg-light-100 dark:hover:bg-dark-300"
+          className="flex cursor-pointer items-center rounded-[var(--radius-sm)] p-2 transition-colors hover:bg-surface-hover"
           htmlFor={project.id}
         >
           <input
             id={project.id}
             type="checkbox"
-            className="h-[14px] w-[14px] rounded bg-transparent ring-0 focus:outline-none focus:ring-0 focus:ring-offset-0"
+            className={checkboxClasses}
             {...registerProjects(project.id)}
           />
-          <span className="ml-3 text-sm text-neutral-900 dark:text-dark-1000">
+          <span className="ml-2.5 text-sm text-primary">
             {project.name}
           </span>
         </label>
@@ -310,7 +336,7 @@ const ImportGithub: React.FC = () => {
     <form onSubmit={handleSubmitProjects(onSubmitProjects)}>
       <div className="h-[105px] overflow-auto px-5">{renderContent()}</div>
 
-      <div className="mt-12 flex items-center justify-end space-x-4 border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="mt-8 flex items-center justify-end space-x-4 rounded-b-[var(--radius-lg)] border-t border-default bg-surface-muted px-5 py-3">
         <Toggle
           label={t`Select all`}
           isChecked={!!isSelectAllEnabled}
@@ -418,9 +444,9 @@ const ImportTrello: React.FC = () => {
     if (boardsLoading) {
       return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-1">
-          <div className="h-[30px] w-full animate-pulse rounded-[5px] bg-light-200 dark:bg-dark-300" />
-          <div className="h-[30px] w-full animate-pulse rounded-[5px] bg-light-200 dark:bg-dark-300" />
-          <div className="h-[30px] w-full animate-pulse rounded-[5px] bg-light-200 dark:bg-dark-300" />
+          <div className="h-[30px] w-full animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
+          <div className="h-[30px] w-full animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
+          <div className="h-[30px] w-full animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
         </div>
       );
     }
@@ -428,7 +454,7 @@ const ImportTrello: React.FC = () => {
     if (!boards?.length) {
       return (
         <div className="flex h-full w-full items-center justify-center">
-          <p className="text-sm text-neutral-500 dark:text-dark-900">
+          <p className="text-sm text-secondary">
             {t`No boards found`}
           </p>
         </div>
@@ -438,16 +464,16 @@ const ImportTrello: React.FC = () => {
     return boards.map((board) => (
       <div key={board.id}>
         <label
-          className="flex cursor-pointer items-center rounded-[5px] p-2 hover:bg-light-100 dark:hover:bg-dark-300"
+          className="flex cursor-pointer items-center rounded-[var(--radius-sm)] p-2 transition-colors hover:bg-surface-hover"
           htmlFor={board.id}
         >
           <input
             id={board.id}
             type="checkbox"
-            className="h-[14px] w-[14px] rounded bg-transparent ring-0 focus:outline-none focus:ring-0 focus:ring-offset-0"
+            className={checkboxClasses}
             {...registerBoards(board.id)}
           />
-          <span className="ml-3 text-sm text-neutral-900 dark:text-dark-1000">
+          <span className="ml-2.5 text-sm text-primary">
             {board.name}
           </span>
         </label>
@@ -459,7 +485,7 @@ const ImportTrello: React.FC = () => {
     <form onSubmit={handleSubmitBoards(onSubmitBoards)}>
       <div className="h-[105px] overflow-auto px-5">{renderContent()}</div>
 
-      <div className="mt-12 flex items-center justify-end space-x-4 border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="mt-8 flex items-center justify-end space-x-4 rounded-b-[var(--radius-lg)] border-t border-default bg-surface-muted px-5 py-3">
         <Toggle
           label={t`Select all`}
           isChecked={!!isSelectAllEnabled}
@@ -509,24 +535,25 @@ export function ImportBoardsForm() {
     <div>
       <div className="flex w-full items-center justify-between px-5 pb-4 pt-5">
         <div className="flex items-center">
-          <h2 className="text-sm font-medium text-neutral-900 dark:text-dark-1000">
+          <h2 className="text-md font-semibold text-primary">
             {t`New import`}
           </h2>
           <Link
             href="https://docs.kan.bn/imports/trello"
             target="_blank"
-            className="ml-2 text-neutral-500 hover:text-neutral-700 dark:text-dark-900 dark:hover:text-dark-700"
+            className="ml-2 text-secondary transition-colors hover:text-primary"
           >
-            <HelpCircle className="h-4.5 w-4.5" />
+            <HelpCircle className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
         <button
           type="button"
-          className="rounded p-1 hover:bg-light-200 dark:hover:bg-dark-300"
+          className="inline-flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
           onClick={() => closeModal()}
+          aria-label={t`Close`}
         >
-          <X size={18} className="text-dark-900" />
+          <X size={16} aria-hidden="true" />
         </button>
       </div>
 

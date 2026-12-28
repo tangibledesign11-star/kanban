@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { Layers, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import Button from "~/components/Button";
+import EmptyState from "~/components/EmptyState";
 import PatternedBackground from "~/components/PatternedBackground";
 import { Tooltip } from "~/components/Tooltip";
 import { usePermissions } from "~/hooks/usePermissions";
@@ -48,38 +49,44 @@ export function BoardsList({ isTemplate, archived = false }: { isTemplate?: bool
   if (isLoading)
     return (
       <div className="3xl:grid-cols-4 grid h-fit w-full grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-3">
-        <div className="mr-5 flex h-[150px] w-full animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-        <div className="mr-5 flex h-[150px] w-full animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-        <div className="mr-5 flex h-[150px] w-full animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+        <div className="flex h-[150px] w-full animate-pulse rounded-card border border-default bg-surface-hover" />
+        <div className="flex h-[150px] w-full animate-pulse rounded-card border border-default bg-surface-hover" />
+        <div className="flex h-[150px] w-full animate-pulse rounded-card border border-default bg-surface-hover" />
       </div>
     );
 
   if (data?.length === 0)
     return (
-      <div className="z-10 flex h-full w-full flex-col items-center justify-center space-y-8 pb-[150px]">
-        <div className="flex flex-col items-center">
-          <Layers className="h-10 w-10 text-light-800 dark:text-dark-800" />
-          <p className="mb-2 mt-4 text-[14px] font-medium text-light-1000 dark:text-dark-950">
-            {archived ? t`No archived boards` : t`No ${isTemplate ? "templates" : "boards"}`}
-          </p>
-          <p className="text-[14px] text-light-900 dark:text-dark-900">
-            {archived ? t`Boards you archive will appear here.` : t`Get started by creating a new ${isTemplate ? "template" : "board"}`}
-          </p>
-        </div>
-        <Tooltip
-          content={
-            !canCreateBoard ? t`You don't have permission` : undefined
+      <div className="z-10 flex h-full w-full items-center justify-center pb-24">
+        <EmptyState
+          icon={<Layers className="h-5 w-5" />}
+          title={
+            archived
+              ? t`No archived boards`
+              : t`No ${isTemplate ? "templates" : "boards"}`
           }
-        >
-          <Button
-            onClick={() => {
-              if (canCreateBoard) openModal("NEW_BOARD");
-            }}
-            disabled={!canCreateBoard}
-          >
-            {t`Create new ${isTemplate ? "template" : "board"}`}
-          </Button>
-        </Tooltip>
+          description={
+            archived
+              ? t`Boards you archive will appear here.`
+              : t`Get started by creating a new ${isTemplate ? "template" : "board"}`
+          }
+          primaryAction={
+            <Tooltip
+              content={
+                !canCreateBoard ? t`You don't have permission` : undefined
+              }
+            >
+              <Button
+                onClick={() => {
+                  if (canCreateBoard) openModal("NEW_BOARD");
+                }}
+                disabled={!canCreateBoard}
+              >
+                {t`Create new ${isTemplate ? "template" : "board"}`}
+              </Button>
+            </Tooltip>
+          }
+        />
       </div>
     );
 
@@ -107,22 +114,27 @@ export function BoardsList({ isTemplate, archived = false }: { isTemplate?: bool
         >
           <Link
             href={`${isTemplate ? "templates" : "boards"}/${board.publicId}`}
+            className="block rounded-card focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
           >
-            <div className="group relative mr-5 flex h-[150px] w-full items-center justify-center rounded-md border border-dashed border-light-400 bg-light-50 shadow-sm hover:bg-light-200 dark:border-dark-600 dark:bg-dark-50 dark:hover:bg-dark-100">
+            <div className="group relative flex h-[150px] w-full items-center justify-center overflow-hidden rounded-card border border-strong bg-surface shadow-flat transition-all hover:bg-surface-hover hover:shadow-raised active:bg-surface-pressed">
               <PatternedBackground />
               <button
+                type="button"
                 onClick={(e) => handleToggleFavorite(e, board.publicId, board.favorite)}
-                className={`absolute right-3 top-3 z-10 rounded p-1 transition-all hover:bg-light-300 dark:hover:bg-dark-200 ${board.favorite ? "" : "md:opacity-0 md:group-hover:opacity-100"
-                  }`}
+                className={`absolute right-3 top-3 z-10 inline-flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-sm)] transition-all hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring ${
+                  board.favorite
+                    ? "text-accent"
+                    : "text-secondary md:opacity-0 md:group-hover:opacity-100"
+                }`}
                 aria-label={board.favorite ? "Remove from favorites" : "Add to favorites"}
               >
                 {board.favorite ? (
-                  <Star className="h-5 w-5 text-neutral-700 dark:text-dark-1000 fill-current" />
+                  <Star className="h-4 w-4 fill-current" aria-hidden="true" />
                 ) : (
-                  <Star className="h-5 w-5 text-neutral-700 dark:text-dark-800" />
+                  <Star className="h-4 w-4" aria-hidden="true" />
                 )}
               </button>
-              <p className="px-4 text-[14px] font-medium text-neutral-700 dark:text-dark-1000">
+              <p className="relative z-10 px-4 text-center text-base font-medium text-primary">
                 {board.name}
               </p>
             </div>

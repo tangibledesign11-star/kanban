@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
+import { GitBranch } from "lucide-react";
 import { useTheme } from "next-themes";
-import { IoLogoGithub } from "react-icons/io";
 
 import Button from "~/components/Button";
 import { PageHead } from "~/components/PageHead";
@@ -35,7 +35,7 @@ export default function HomeView() {
                     className="flex items-center gap-2 px-4 py-1 text-center text-xs text-light-1000 dark:text-dark-1000 lg:text-sm"
                   >
                     {t`Star on Github`}
-                    <IoLogoGithub size={20} />
+                    <GitBranch className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
               </div>

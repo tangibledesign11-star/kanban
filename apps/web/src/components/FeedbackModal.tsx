@@ -54,18 +54,19 @@ export default function FeedbackModal() {
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="px-5 pt-5">
         <div className="flex w-full items-center justify-between pb-4">
-          <h2 className="text-sm font-medium text-neutral-900 dark:text-dark-1000">
+          <h2 className="text-sm font-semibold text-primary">
             {t`Feedback`}
           </h2>
           <button
             type="button"
-            className="rounded p-1 hover:bg-light-200 focus:outline-none dark:hover:bg-dark-300"
+            aria-label={t`Close`}
+            className="rounded-[var(--radius-md)] p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             onClick={(e) => {
               e.preventDefault();
               closeModal();
             }}
           >
-            <X size={18} className="text-light-900 dark:text-dark-900" />
+            <X size={18} />
           </button>
         </div>
 
@@ -88,13 +89,13 @@ export default function FeedbackModal() {
           }}
         />
       </div>
-      <div className="mt-6 flex items-center justify-between border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
-        <div className="text-xs text-neutral-600 dark:text-dark-800">
+      <div className="mt-6 flex items-center justify-between border-t border-default px-5 pb-5 pt-4">
+        <div className="text-xs text-secondary">
           <p>
             {t`Need help?`}{" "}
             <Link
               href="mailto:support@kan.bn"
-              className="text-blue-600 underline dark:text-blue-300"
+              className="text-accent underline hover:text-accent-hover"
             >
               {t`Contact us`}
             </Link>
@@ -103,7 +104,7 @@ export default function FeedbackModal() {
               href="https://docs.kan.bn"
               target="_blank"
               rel="noreferrer"
-              className="text-blue-600 underline dark:text-blue-300"
+              className="text-accent underline hover:text-accent-hover"
             >
               {t`docs`}
             </Link>

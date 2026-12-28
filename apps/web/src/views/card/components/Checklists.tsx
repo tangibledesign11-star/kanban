@@ -106,20 +106,26 @@ export default function Checklists({
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-      <div className="border-light-300 pb-4 dark:border-dark-300">
+      <div className="border-default pb-4">
         <div>
           {checklists.map((checklist) => {
             const completedItems = checklist.items.filter(
               (item) => item.completed,
             );
-            const progress =
-              checklist.items.length > 0 && completedItems.length > 0
+            const rawPercent =
+              checklist.items.length > 0
                 ? (completedItems.length / checklist.items.length) * 100
-                : 2;
+                : 0;
+            const isComplete =
+              checklist.items.length > 0 &&
+              completedItems.length === checklist.items.length;
 
             return (
-              <div key={checklist.publicId} className="mb-4">
-                <div className="mb-2 flex items-center font-medium text-light-1000 dark:text-dark-1000">
+              <div
+                key={checklist.publicId}
+                className="mb-4 rounded-card border border-default bg-surface p-3"
+              >
+                <div className="mb-2 flex items-center gap-2 font-semibold text-primary">
                   <div className="min-w-0 flex-1">
                     <ChecklistNameInput
                       checklistPublicId={checklist.publicId}
@@ -128,21 +134,23 @@ export default function Checklists({
                       viewOnly={viewOnly}
                     />
                   </div>
-                  {!viewOnly && (
-                    <div className="ml-2 flex flex-shrink-0 items-center gap-2">
-                      <div className="flex items-center gap-1 rounded-full border-[1px] border-light-300 px-2 py-1 dark:border-dark-300">
-                        <CircularProgress
-                          progress={progress}
-                          size="sm"
-                          className="flex-shrink-0"
-                        />
-                        <span className="text-[11px] text-light-900 dark:text-dark-700">
-                          {completedItems.length}/{checklist.items.length}
-                        </span>
-                      </div>
-                      <div>
+                  <div className="ml-2 flex flex-shrink-0 items-center gap-2">
+                    <div className="flex items-center gap-1.5 rounded-full border border-default bg-surface-muted px-2 py-0.5">
+                      <CircularProgress
+                        progress={rawPercent > 0 ? rawPercent : 2}
+                        size="sm"
+                        className="flex-shrink-0"
+                      />
+                      <span className="font-mono text-xs tracking-mono text-secondary">
+                        {completedItems.length}/{checklist.items.length}
+                      </span>
+                    </div>
+                    {!viewOnly && (
+                      <div className="flex items-center gap-0.5">
                         <button
-                          className="rounded-md p-1 text-light-900 hover:bg-light-100 dark:text-dark-700 dark:hover:bg-dark-100"
+                          type="button"
+                          aria-label={t`Delete checklist`}
+                          className="rounded-[var(--radius-md)] p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-status-danger focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
                           onClick={() =>
                             openModal("DELETE_CHECKLIST", checklist.publicId)
                           }
@@ -150,30 +158,34 @@ export default function Checklists({
                           <X size={16} />
                         </button>
                         <button
+                          type="button"
+                          aria-label={t`Add checklist item`}
                           onClick={() =>
                             setActiveChecklistForm?.(checklist.publicId)
                           }
-                          className="rounded-md p-1 text-light-900 hover:bg-light-100 dark:text-dark-700 dark:hover:bg-dark-100"
+                          className="rounded-[var(--radius-md)] p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
                         >
                           <Plus size={16} />
                         </button>
                       </div>
-                    </div>
-                  )}
-                  {viewOnly && (
-                    <div className="ml-2 flex flex-shrink-0 items-center gap-2">
-                      <div className="flex items-center gap-1 rounded-full border-[1px] border-light-300 px-2 py-1 dark:border-dark-300">
-                        <CircularProgress
-                          progress={progress}
-                          size="sm"
-                          className="flex-shrink-0"
-                        />
-                        <span className="text-[11px] text-light-900 dark:text-dark-700">
-                          {completedItems.length}/{checklist.items.length}
-                        </span>
-                      </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
+                </div>
+
+                {/* Pottr DS Meter */}
+                <div
+                  className="mb-3 h-1.5 w-full overflow-hidden rounded-full bg-switch-track"
+                  role="progressbar"
+                  aria-valuenow={Math.round(rawPercent)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ease-in-out ${
+                      isComplete ? "bg-status-success-dot" : "bg-accent"
+                    }`}
+                    style={{ width: `${rawPercent}%` }}
+                  />
                 </div>
 
                 <Droppable

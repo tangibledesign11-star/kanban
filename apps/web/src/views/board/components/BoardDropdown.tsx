@@ -93,7 +93,7 @@ export default function BoardDropdown({
           label: t`Make template`,
           action: () => openModal("CREATE_TEMPLATE"),
           icon: (
-            <Copy className="h-[16px] w-[16px] text-dark-900" />
+            <Copy className="h-4 w-4 text-secondary" aria-hidden="true" />
           ),
         },
       ]
@@ -103,7 +103,9 @@ export default function BoardDropdown({
         {
           label: t`Edit board URL`,
           action: () => openModal("UPDATE_BOARD_SLUG"),
-          icon: <Link2 className="h-[16px] w-[16px] text-dark-900" />,
+          icon: (
+            <Link2 className="h-4 w-4 text-secondary" aria-hidden="true" />
+          ),
         },
       ]
       : []),
@@ -113,7 +115,7 @@ export default function BoardDropdown({
           label: isArchived ? t`Unarchive board` : t`Archive board`,
           action: handleArchiveOrUnarchive,
           icon: (
-            <Archive className="h-[16px] w-[16px] text-dark-900" />
+            <Archive className="h-4 w-4 text-secondary" aria-hidden="true" />
           ),
         },
       ]
@@ -124,9 +126,12 @@ export default function BoardDropdown({
         : t`Add to favorites`,
       action: handleToggleFavorite,
       icon: isFavorite ? (
-        <Star className="h-[16px] w-[16px] text-dark-900 fill-current" />
+        <Star
+          className="h-4 w-4 fill-current text-accent"
+          aria-hidden="true"
+        />
       ) : (
-        <Star className="h-[16px] w-[16px] text-dark-900" />
+        <Star className="h-4 w-4 text-secondary" aria-hidden="true" />
       ),
     },
     ...(canDeleteBoard
@@ -134,9 +139,8 @@ export default function BoardDropdown({
         {
           label: isTemplate ? t`Delete template` : t`Delete board`,
           action: () => openModal("DELETE_BOARD"),
-          icon: (
-            <Trash2 className="h-[16px] w-[16px] text-dark-900" />
-          ),
+          danger: true,
+          icon: <Trash2 className="h-4 w-4" aria-hidden="true" />,
         },
       ]
       : []),
@@ -151,7 +155,7 @@ export default function BoardDropdown({
       disabled={isLoading || isArchiveActionPending}
       items={items}
     >
-      <MoreHorizontal className="h-5 w-5 text-dark-900" />
+      <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
     </Dropdown>
   );
 }

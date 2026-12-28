@@ -18,6 +18,8 @@ import {
 } from "@kan/shared/utils";
 
 import Avatar from "~/components/Avatar";
+import Badge from "~/components/Badge";
+import type { BadgeTone } from "~/components/Badge";
 import Button from "~/components/Button";
 import Dropdown from "~/components/Dropdown";
 import FeedbackModal from "~/components/FeedbackModal";
@@ -130,18 +132,32 @@ export default function MembersPage() {
       });
     };
 
+    const roleTone: BadgeTone =
+      memberRole === "admin"
+        ? "accent"
+        : memberRole === "member"
+          ? "success"
+          : "neutral";
+    const isCurrentUser = Boolean(memberId && session?.user.id === memberId);
+
     return (
-      <tr className="rounded-b-lg">
+      <tr
+        data-selected={isCurrentUser || undefined}
+        className={twMerge(
+          "bg-surface transition-colors hover:bg-surface-hover active:bg-surface-pressed",
+          isCurrentUser && "bg-surface-selected/50",
+        )}
+      >
         <td
           className={twMerge(
             "w-full sm:w-[65%]",
-            isLastRow ? "rounded-bl-lg" : "",
+            isLastRow ? "rounded-bl-card" : "",
           )}
         >
           <div className="flex items-center p-2 sm:p-4">
             <div className="flex-shrink-0">
               {showSkeleton ? (
-                <div className="h-8 w-8 animate-pulse rounded-full bg-light-200 dark:bg-dark-200 sm:h-9 sm:w-9" />
+                <div className="h-8 w-8 animate-pulse rounded-full bg-surface-hover sm:h-9 sm:w-9" />
               ) : (
                 <Avatar
                   name={memberName ?? ""}
@@ -155,11 +171,10 @@ export default function MembersPage() {
                 <div className="flex items-center">
                   <p
                     className={twMerge(
-                      "mr-2 truncate text-xs font-medium text-neutral-900 dark:text-dark-1000 sm:text-sm",
+                      "mr-2 truncate text-xs font-medium text-primary sm:text-sm",
                       showSkeleton &&
-                        "md mb-2 h-3 w-[125px] animate-pulse rounded-sm bg-light-200 dark:bg-dark-200",
-                      showPendingIcon &&
-                        "italic text-neutral-500 dark:text-dark-900",
+                        "mb-2 h-3 w-[125px] animate-pulse rounded-[var(--radius-sm)] bg-surface-hover",
+                      showPendingIcon && "italic text-subtle",
                     )}
                   >
                     {memberName}
@@ -170,9 +185,9 @@ export default function MembersPage() {
                   showSkeleton) && (
                   <p
                     className={twMerge(
-                      "truncate text-xs text-dark-900 sm:text-sm",
+                      "truncate text-xs text-secondary sm:text-sm",
                       showSkeleton &&
-                        "h-3 w-[175px] animate-pulse rounded-sm bg-light-200 dark:bg-dark-200",
+                        "h-3 w-[175px] animate-pulse rounded-[var(--radius-sm)] bg-surface-hover",
                     )}
                   >
                     {memberEmail}
@@ -185,30 +200,33 @@ export default function MembersPage() {
         <td
           className={twMerge(
             "w-auto min-w-[120px] overflow-visible sm:w-[35%] sm:min-w-[150px]",
-            isLastRow && "rounded-br-lg",
+            isLastRow && "rounded-br-card",
           )}
         >
           <div className="flex w-full items-center justify-between px-2 sm:px-3">
             <div className="flex items-center gap-2">
               {showSkeleton ? (
-                <span
-                  className={twMerge(
-                    "inline-flex items-center rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400 ring-1 ring-inset ring-emerald-500/20 sm:text-[11px]",
-                    "h-5 w-[50px] animate-pulse bg-light-200 ring-0 dark:bg-dark-200",
-                  )}
-                />
+                <span className="inline-flex h-5 w-[56px] animate-pulse items-center rounded-full bg-surface-hover" />
               ) : (
                 <div className="relative inline-flex items-center">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400 ring-1 ring-inset ring-emerald-500/20 sm:text-[11px]">
-                    {memberRole &&
-                      memberRole.charAt(0).toUpperCase() + memberRole.slice(1)}
-                    {canEditMember && session?.user.id !== memberId && (
-                      <ChevronDown className="h-3 w-3" />
-                    )}
-                  </span>
+                  <Badge
+                    tone={roleTone}
+                    size="sm"
+                    value={
+                      <span className="inline-flex items-center gap-1">
+                        {memberRole &&
+                          memberRole.charAt(0).toUpperCase() +
+                            memberRole.slice(1)}
+                        {canEditMember && session?.user.id !== memberId && (
+                          <ChevronDown className="h-3 w-3" />
+                        )}
+                      </span>
+                    }
+                  />
 
                   {canEditMember && session?.user.id !== memberId && (
                     <select
+                      aria-label={t`Change member role`}
                       value={memberRole}
                       onChange={(e) =>
                         handleRoleChange(
@@ -216,7 +234,7 @@ export default function MembersPage() {
                         )
                       }
                       disabled={updateRoleMutation.isPending}
-                      className="absolute inset-0 h-full w-full cursor-pointer appearance-none border-none bg-transparent p-0 text-[10px] leading-none opacity-0 focus:outline-none focus-visible:outline-none sm:text-[11px]"
+                      className="absolute inset-0 h-full w-full cursor-pointer appearance-none border-none bg-transparent p-0 text-xs leading-none opacity-0 focus:outline-none focus-visible:outline-none"
                     >
                       <option value="admin">{t`Admin`}</option>
                       <option value="member">{t`Member`}</option>
@@ -226,9 +244,11 @@ export default function MembersPage() {
                 </div>
               )}
               {(memberStatus === "invited" || memberStatus === "paused") && (
-                <span className="inline-flex items-center rounded-md bg-gray-500/10 px-1.5 py-0.5 text-[10px] font-medium text-gray-400 ring-1 ring-inset ring-gray-500/20 sm:text-[11px]">
-                  {memberStatus === "invited" ? t`Pending` : t`Paused`}
-                </span>
+                <Badge
+                  tone={memberStatus === "invited" ? "warning" : "neutral"}
+                  size="sm"
+                  value={memberStatus === "invited" ? t`Pending` : t`Paused`}
+                />
               )}
             </div>
             <div
@@ -257,12 +277,13 @@ export default function MembersPage() {
                           memberPublicId,
                           memberEmail ?? "",
                         ),
+                      danger: true,
                     },
                   ]}
                 >
                   <MoreHorizontal
                     size={20}
-                    className="text-light-900 dark:text-dark-900 sm:size-[20px]"
+                    className="text-secondary hover:text-primary sm:size-[20px]"
                   />
                 </Dropdown>
               )}
@@ -279,7 +300,7 @@ export default function MembersPage() {
       <div className="m-auto h-full max-w-[1100px] p-6 px-5 md:px-28 md:py-12">
         <div className="mb-8 flex w-full justify-between">
           <div className="flex items-center gap-3">
-            <h1 className="font-medium tracking-tight text-neutral-900 dark:text-dark-1000 sm:text-[1.2rem]">
+            <h1 className="text-xl font-semibold tracking-tight text-primary">
               {t`Members`}
             </h1>
           </div>
@@ -289,36 +310,39 @@ export default function MembersPage() {
                 {!isPaidPlan && (
                   <Link
                     href={`/upgrade/select-plan?plan=pro&workspacePublicId=${workspace.publicId}&returnUrl=${encodeURIComponent("/members")}`}
-                    className="hidden items-center rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-center text-xs text-emerald-400 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 lg:flex"
+                    className="hidden lg:flex"
                   >
-                    <Zap className="h-3 w-3" />
-                    <span className="ml-1 font-medium">{t`Upgrade`}</span>
+                    <Badge
+                      tone="success"
+                      size="md"
+                      iconLeft={<Zap className="h-3 w-3" />}
+                      value={t`Upgrade`}
+                    />
                   </Link>
                 )}
-                <div
-                  className={twMerge(
-                    "flex items-center rounded-full border px-3 py-1 text-center text-xs",
-                    isPaidPlan
-                      ? "border-emerald-300 bg-emerald-50 text-emerald-400 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"
-                      : "border-light-300 bg-light-50 text-light-1000 dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900",
-                  )}
-                >
-                  <span className="font-medium">
-                    {isProPlan
+                <Badge
+                  tone={isPaidPlan ? "success" : "neutral"}
+                  size="md"
+                  plain
+                  value={
+                    isProPlan
                       ? t`Pro Plan`
                       : isTeamPlan
                         ? t`Team Plan`
-                        : t`Free Plan`}
-                  </span>
-                </div>
+                        : t`Free Plan`
+                  }
+                />
                 {isPaidPlan && (unlimitedSeats || totalSeats !== null) && (
-                  <div className="flex items-center rounded-full border border-light-300 bg-light-50 px-3 py-1 text-center text-xs text-light-1000 dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900">
-                    <span className="font-medium">
-                      {unlimitedSeats
+                  <Badge
+                    tone="neutral"
+                    size="md"
+                    plain
+                    value={
+                      unlimitedSeats
                         ? t`Unlimited seats`
-                        : `${activeMembers}/${totalSeats} ${t`seats`}`}
-                    </span>
-                  </div>
+                        : `${activeMembers}/${totalSeats} ${t`seats`}`
+                    }
+                  />
                 )}
               </>
             )}
@@ -335,25 +359,25 @@ export default function MembersPage() {
         <div className="mt-8 flow-root">
           <div className="-mx-4 -my-2 sm:-mx-6 lg:-mx-8">
             <div className="inline-block min-w-full overflow-x-auto px-4 py-2 pb-16 align-middle sm:px-6 lg:px-8">
-              <div className="h-full shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
-                <table className="min-w-full divide-y divide-light-600 overflow-visible dark:divide-dark-600">
-                  <thead className="rounded-t-lg bg-light-300 dark:bg-dark-200">
+              <div className="h-full rounded-card border border-default bg-surface shadow-flat">
+                <table className="min-w-full divide-y divide-[var(--border-default)] overflow-visible">
+                  <thead className="rounded-t-card bg-surface-muted">
                     <tr>
                       <th
                         scope="col"
-                        className="w-full rounded-tl-lg py-3.5 pl-4 pr-3 text-left text-sm font-medium text-light-900 dark:text-dark-900 sm:w-[65%] sm:pl-6"
+                        className="w-full rounded-tl-card py-3 pl-4 pr-3 text-left text-xs font-medium text-secondary sm:w-[65%] sm:pl-6"
                       >
                         {t`User`}
                       </th>
                       <th
                         scope="col"
-                        className="w-auto whitespace-nowrap rounded-tr-lg px-3 py-3.5 text-left text-sm font-medium text-light-900 dark:text-dark-900 sm:w-[35%]"
+                        className="w-auto whitespace-nowrap rounded-tr-card px-3 py-3 text-left text-xs font-medium text-secondary sm:w-[35%]"
                       >
                         {t`Role`}
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-light-600 overflow-visible bg-light-50 dark:divide-dark-600 dark:bg-dark-100">
+                  <tbody className="divide-y divide-[var(--border-default)] overflow-visible bg-surface">
                     {!isLoading &&
                       data?.members.map((member, index) => {
                         const isPendingInvite = member.status === "invited";

@@ -1,6 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { BadgeCheck, Zap } from "lucide-react";
 
+import Badge from "~/components/Badge";
 import Button from "~/components/Button";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
@@ -50,48 +51,44 @@ export function UpgradeToProConfirmation({
   return (
     <div className="p-5">
       <div className="flex w-full flex-col justify-between pb-4">
-        <div className="pb-4">
-          <h2 className="text-md font-medium text-neutral-900 dark:text-dark-1000">
+        <div className="pb-3">
+          <h2 className="text-md font-semibold text-primary">
             {t`Upgrade to Pro`}
           </h2>
         </div>
-        <p className="mb-4 text-sm font-medium text-light-900 dark:text-dark-900">
+        <p className="mb-4 text-sm text-secondary">
           {t`Supercharge your workspace for just $29/month. Here's what you'll get:`}
         </p>
 
-        <div className="rounded-md bg-light-100 p-3 text-xs text-light-900 dark:bg-dark-200 dark:text-dark-900">
+        <div className="rounded-card border border-default bg-surface-muted p-4 text-xs text-secondary">
           <div className="space-y-3">
             <div className="flex items-center space-x-3">
-              <BadgeCheck className="h-5 w-5 flex-shrink-0 text-light-1000 dark:text-dark-950" />
+              <BadgeCheck className="h-4 w-4 flex-shrink-0 text-accent" />
               <div className="flex items-center space-x-2">
-                <span className="text-sm text-neutral-900 dark:text-dark-1000">
+                <span className="text-sm text-primary">
                   {t`Unlimited members`}
                 </span>
-                <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600 ring-1 ring-inset ring-emerald-500/20 dark:text-emerald-400 sm:text-[10px]">
-                  {t`Launch offer`}
-                </span>
+                <Badge size="sm" tone="success" value={t`Launch offer`} />
               </div>
             </div>
             <div className="flex items-center space-x-3">
-              <BadgeCheck className="h-5 w-5 flex-shrink-0 text-light-1000 dark:text-dark-950" />
-              <span className="text-sm text-neutral-900 dark:text-dark-1000">
+              <BadgeCheck className="h-4 w-4 flex-shrink-0 text-accent" />
+              <span className="text-sm text-primary">
                 {t`Custom workspace URL`}
               </span>
             </div>
             <div className="flex items-center space-x-3">
-              <BadgeCheck className="h-5 w-5 flex-shrink-0 text-light-1000 dark:text-dark-950" />
+              <BadgeCheck className="h-4 w-4 flex-shrink-0 text-accent" />
               <div className="flex items-center space-x-2">
-                <span className="text-xs text-neutral-900 dark:text-dark-1000">
+                <span className="text-sm text-primary">
                   {t`Board analytics`}
                 </span>
-                <span className="inline-flex items-center rounded-full bg-gray-500/10 px-2 py-0.5 text-[10px] font-medium text-gray-600 ring-1 ring-inset ring-gray-500/20 dark:text-gray-400 sm:text-[10px]">
-                  {t`Coming soon`}
-                </span>
+                <Badge size="sm" tone="neutral" plain value={t`Coming soon`} />
               </div>
             </div>
             <div className="flex items-center space-x-3">
-              <BadgeCheck className="h-5 w-5 flex-shrink-0 text-light-1000 dark:text-dark-950" />
-              <span className="text-sm text-neutral-900 dark:text-dark-1000">
+              <BadgeCheck className="h-4 w-4 flex-shrink-0 text-accent" />
+              <span className="text-sm text-primary">
                 {t`Priority email support`}
               </span>
             </div>

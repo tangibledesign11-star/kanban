@@ -68,7 +68,7 @@ export default function ListSelector({
     <>
       {isLoading ? (
         <div className="flex w-full">
-          <div className="h-full w-[150px] animate-pulse rounded-[5px] bg-light-300 dark:bg-dark-300" />
+          <div className="h-control-sm w-[150px] animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
         </div>
       ) : (
         <CheckboxDropdown
@@ -83,7 +83,7 @@ export default function ListSelector({
           disabled={disabled}
           asChild
         >
-          <div className={`flex h-full w-full items-center rounded-[5px] border-[1px] border-light-50 py-1 pl-2 text-left text-xs text-neutral-900 dark:border-dark-50 dark:text-dark-1000 ${disabled ? "cursor-not-allowed opacity-60" : "hover:border-light-300 hover:bg-light-200 dark:hover:border-dark-200 dark:hover:bg-dark-100"}`}>
+          <div className={`flex h-control-sm w-full items-center rounded-[var(--radius-md)] border border-transparent px-2 text-left text-xs font-medium text-primary transition-colors ${disabled ? "cursor-not-allowed opacity-60" : "hover:border-default hover:bg-surface-hover"}`}>
             {selectedList?.value}
           </div>
         </CheckboxDropdown>

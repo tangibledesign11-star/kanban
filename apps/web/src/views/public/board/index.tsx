@@ -6,7 +6,9 @@ import { env } from "next-runtime-env";
 import { useEffect, useState } from "react";
 import { Link2, Lock } from "lucide-react";
 
+import Badge from "~/components/Badge";
 import Button from "~/components/Button";
+import { EmptyState } from "~/components/EmptyState";
 import Modal from "~/components/modal";
 import { PageHead } from "~/components/PageHead";
 import PatternedBackground from "~/components/PatternedBackground";
@@ -92,10 +94,10 @@ export default function PublicBoardView() {
     <button
       type="button"
       onClick={handleCopyBoardLink}
-      className="rounded p-1.5 transition-all hover:bg-light-200 focus:outline-none dark:hover:bg-dark-100"
+      className="rounded-[var(--radius-md)] p-1.5 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
       aria-label="Copy board URL"
     >
-      <Link2 className="h-4 w-4 text-light-900 dark:text-dark-900" />
+      <Link2 className="h-4 w-4" />
     </button>
   );
 
@@ -131,27 +133,27 @@ export default function PublicBoardView() {
         }
       `}</style>
 
-      <div className="relative flex h-screen flex-col bg-light-100 px-4 pt-4 dark:bg-dark-50">
-        <div className="relative h-full overflow-hidden rounded-md border pb-8 dark:border-dark-200">
+      <div className="relative flex h-screen flex-col bg-surface-canvas px-4 pt-4">
+        <div className="relative h-full overflow-hidden rounded-[var(--radius-lg)] border border-default bg-surface pb-8">
           <PatternedBackground />
-          <div className="z-10 flex w-full justify-between p-8">
+          <div className="relative z-10 flex w-full justify-between p-8">
             {isLoading || !router.isReady ? (
               <div className="flex space-x-2">
-                <div className="h-[2.3rem] w-[150px] animate-pulse rounded-[5px] bg-light-200 dark:bg-dark-100" />
+                <div className="h-[2.3rem] w-[150px] animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
               </div>
             ) : (
-              <h1 className="font-medium leading-[2.3rem] tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-none dark:text-dark-1000 sm:text-[1.2rem]">
+              <h1 className="text-xl font-semibold leading-[2.3rem] tracking-tight text-primary focus:ring-0 focus-visible:outline-none">
                 {data?.name}
               </h1>
             )}
             {data && (
               <div className="z-10 flex items-center space-x-2">
-                <div className="inline-flex cursor-default items-center justify-center whitespace-nowrap rounded-md border-[1px] border-light-300 bg-light-50 px-3 py-2 text-sm font-medium text-light-950 shadow-sm dark:border-dark-300 dark:bg-dark-50 dark:text-dark-950">
-                  <span className="mr-2">
-                    <Lock className="h-4 w-4" />
-                  </span>
-                  {t`View only`}
-                </div>
+                <Badge
+                  tone="neutral"
+                  size="lg"
+                  iconLeft={<Lock className="h-3.5 w-3.5" />}
+                  value={t`View only`}
+                />
                 <Filters
                   labels={data.labels ?? []}
                   members={[]}
@@ -165,26 +167,26 @@ export default function PublicBoardView() {
           <div
             ref={scrollRef}
             onMouseDown={onMouseDown}
-            className="scrollbar-w-none scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-h-[8px] relative h-full flex-1 snap-x snap-mandatory scroll-pl-[10px] overflow-y-hidden overflow-x-scroll overscroll-contain scrollbar scrollbar-track-light-200 scrollbar-thumb-light-400 dark:scrollbar-track-dark-100 dark:scrollbar-thumb-dark-300 md:snap-none"
+            className="scrollbar-w-none scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-h-[8px] relative h-full flex-1 snap-x snap-mandatory scroll-pl-[10px] overflow-y-hidden overflow-x-scroll overscroll-contain scrollbar scrollbar-track-[var(--surface)] scrollbar-thumb-[var(--border-strong)] md:snap-none"
           >
             {isLoading || !router.isReady ? (
               <div className="ml-[2rem] flex">
-                <div className="0 mr-5 h-[500px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-                <div className="0 mr-5 h-[275px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-                <div className="0 mr-5 h-[375px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+                <div className="mr-5 h-[500px] w-[18rem] animate-pulse rounded-card bg-surface-muted" />
+                <div className="mr-5 h-[275px] w-[18rem] animate-pulse rounded-card bg-surface-muted" />
+                <div className="mr-5 h-[375px] w-[18rem] animate-pulse rounded-card bg-surface-muted" />
               </div>
             ) : !data && !isLoading && router.isReady && !!boardSlug ? (
-              <div className="z-10 flex h-full w-full flex-col items-center justify-center space-y-8 pb-[150px]">
-                <div className="flex flex-col items-center">
-                  <Lock className="h-10 w-10 text-light-800 dark:text-dark-800" />
-                  <p className="mb-2 mt-4 text-[14px] font-medium text-light-1000 dark:text-dark-950">
-                    {t`Board not found`}
-                  </p>
-                  <p className="text-[14px] text-light-900 dark:text-dark-900">
-                    {t`This board is private or does not exist`}
-                  </p>
-                </div>
-                <Button href={`/${workspaceSlug}`}>{t`View workspace`}</Button>
+              <div className="z-10 flex h-full w-full items-center justify-center pb-[150px]">
+                <EmptyState
+                  icon={<Lock className="h-6 w-6 text-subtle" />}
+                  title={t`Board not found`}
+                  description={t`This board is private or does not exist`}
+                  primaryAction={
+                    <Button href={`/${workspaceSlug}`}>
+                      {t`View workspace`}
+                    </Button>
+                  }
+                />
               </div>
             ) : (
               <div className="flex">
@@ -192,14 +194,14 @@ export default function PublicBoardView() {
                 {data?.lists.map((list) => (
                   <div
                     key={list.publicId}
-                    className="dark-text-dark-1000 mr-5 h-fit min-w-[18rem] max-w-[18rem] snap-start rounded-md border border-light-400 bg-light-300 py-2 pl-2 pr-1 text-neutral-900 dark:border-dark-300 dark:bg-dark-100 md:snap-align-none"
+                    className="mr-5 h-fit min-w-[18rem] max-w-[18rem] snap-start rounded-card border border-default bg-surface-muted py-2 pl-2 pr-1 text-primary md:snap-align-none"
                   >
                     <div className="flex justify-between">
-                      <span className="mb-4 block px-4 pt-1 text-sm font-medium text-neutral-900 dark:text-dark-1000">
+                      <span className="mb-3 block px-3 pt-1 text-sm font-semibold text-primary">
                         {list.name}
                       </span>
                     </div>
-                    <div className="scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] z-10 h-full max-h-[calc(100vh-265px)] min-h-[2rem] overflow-y-auto pr-1 scrollbar dark:scrollbar-track-dark-100 dark:scrollbar-thumb-dark-600">
+                    <div className="scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] z-10 h-full max-h-[calc(100vh-265px)] min-h-[2rem] overflow-y-auto pr-1 scrollbar scrollbar-track-[var(--surface-muted)] scrollbar-thumb-[var(--border-strong)]">
                       {list.cards.map((card) => {
                         return (
                           <Link
@@ -212,7 +214,7 @@ export default function PublicBoardView() {
                                 boardSlug: [data.slug, card.publicId],
                               },
                             }}
-                            className={`mb-2 flex !cursor-pointer flex-col`}
+                            className="mb-2.5 flex !cursor-pointer flex-col"
                             shallow={true}
                             onClick={() => {
                               openModal("CARD");
@@ -240,14 +242,14 @@ export default function PublicBoardView() {
           </div>
         </div>
         <div className="flex h-[54px] items-center justify-center">
-          <div className="absolute left-[1rem]">
+          <div className="absolute left-[1rem] flex items-center gap-1">
             <ThemeToggle />
             <CopyBoardLink />
           </div>
 
           {IS_CLOUD && (
             <Link
-              className="text-lg font-medium tracking-tight text-neutral-900 dark:text-dark-1000"
+              className="text-lg font-semibold tracking-tight text-primary hover:text-accent"
               href="/"
             >
               kan.bn
@@ -259,10 +261,10 @@ export default function PublicBoardView() {
               href="https://kan.bn"
               target="_blank"
               rel="noreferrer noopener"
-              className="absolute right-[1rem] inline-flex items-center gap-[0.175rem] rounded-full border border-light-300 bg-light-50 px-3 py-1 text-[11px] font-medium text-light-950 shadow-sm transition-colors hover:bg-light-100 dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900 dark:hover:bg-dark-100"
+              className="absolute right-[1rem] inline-flex items-center gap-1 rounded-full border border-default bg-surface px-3 py-1 text-xs font-medium text-secondary shadow-flat transition-colors hover:border-strong hover:bg-surface-hover hover:text-primary"
             >
               <span>{`Powered by`}</span>
-              <span className="font-medium">kan.bn</span>
+              <span className="font-semibold text-primary">kan.bn</span>
             </a>
           )}
         </div>

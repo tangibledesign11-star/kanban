@@ -126,21 +126,20 @@ const CommandsList = forwardRef<
   }));
 
   return (
-    <div className="w-56 rounded-md border-[1px] border-light-200 bg-light-50 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:border-dark-500 dark:bg-dark-200">
+    <div className="w-56 rounded-[var(--radius-md)] border border-strong bg-surface shadow-floating focus:outline-none">
       <div className="max-h-[350px] overflow-y-auto p-1">
         {items.map((item, index) => (
           <button
             key={item.title}
+            type="button"
             onClick={() => command(item)}
             className={twMerge(
-              "group flex w-full items-center rounded-[5px] p-2 hover:bg-light-200 dark:hover:bg-dark-300",
-              index === selectedIndex && "bg-light-200 dark:bg-dark-300",
+              "group flex w-full items-center rounded-[var(--radius-sm)] p-2 transition-colors hover:bg-surface-hover active:bg-surface-pressed",
+              index === selectedIndex && "bg-surface-selected",
             )}
           >
-            <span className="text-dark-700 dark:text-dark-800">
-              {item.icon}
-            </span>
-            <span className="ml-3 text-[12px] font-medium text-dark-900 dark:text-dark-1000">
+            <span className="text-secondary">{item.icon}</span>
+            <span className="ml-2.5 text-xs font-medium text-primary">
               {item.title}
             </span>
           </button>
@@ -245,16 +244,17 @@ const MentionList = forwardRef<
   }));
 
   return (
-    <div className="w-56 rounded-md border-[1px] border-light-200 bg-light-50 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:border-dark-500 dark:bg-dark-200">
-      <div className="max-h-[350px] overflow-y-auto p-1 scrollbar-thin scrollbar-thumb-light-200 dark:scrollbar-thumb-dark-300">
+    <div className="w-56 rounded-[var(--radius-md)] border border-strong bg-surface shadow-floating focus:outline-none">
+      <div className="max-h-[350px] overflow-y-auto p-1 scrollbar-thin scrollbar-thumb-[var(--border-strong)]">
         {items.length > 0 ? (
           items.map((item, index) => (
             <button
               key={item.id}
+              type="button"
               onClick={() => command(item)}
               className={twMerge(
-                "group flex w-full items-center rounded-[5px] p-2 hover:bg-light-200 dark:hover:bg-dark-300",
-                index === selectedIndex && "bg-light-200 dark:bg-dark-300",
+                "group flex w-full items-center rounded-[var(--radius-sm)] p-2 transition-colors hover:bg-surface-hover active:bg-surface-pressed",
+                index === selectedIndex && "bg-surface-selected",
               )}
             >
               <Avatar
@@ -263,16 +263,14 @@ const MentionList = forwardRef<
                 imageUrl={item.image ? getAvatarUrl(item.image) : undefined}
                 email={item.label}
               />
-              <span className="ml-3 text-[12px] font-medium text-dark-900 dark:text-dark-1000">
+              <span className="ml-2.5 text-xs font-medium text-primary">
                 {item.label}
               </span>
             </button>
           ))
         ) : (
           <div className="flex items-center justify-start p-2">
-            <span className="text-[12px] text-dark-900 dark:text-dark-1000">
-              No results
-            </span>
+            <span className="text-xs text-secondary">No results</span>
           </div>
         )}
       </div>
@@ -477,7 +475,8 @@ export default function Editor({
         Link.configure({
           openOnClick: true,
           HTMLAttributes: {
-            class: "text-blue-600 hover:text-blue-800 underline cursor-pointer",
+            class:
+              "text-accent hover:text-[var(--accent-hover)] underline cursor-pointer",
             target: "_blank",
             rel: "noopener noreferrer",
           },
@@ -621,12 +620,65 @@ export default function Editor({
           margin: 0 0 1rem 0 !important;
         }
         .tiptap .mention {
-          background-color: rgba(59, 130, 246, 0.1);
-          border-radius: 0.25rem;
+          background-color: var(--accent-soft);
+          border-radius: var(--radius-sm);
           padding: 0.125rem 0.25rem;
-          color: rgb(59, 130, 246);
+          color: var(--text-accent);
           text-decoration: none;
           font-weight: 500;
+        }
+        .tiptap :not(pre) > code {
+          background-color: var(--code-bg);
+          color: var(--code-text);
+          font-family: var(--font-mono);
+          font-size: var(--text-xs);
+          letter-spacing: var(--tracking-mono);
+          border-radius: var(--radius-sm);
+          padding: 0.125rem 0.375rem;
+          box-shadow: inset 0 0 0 1px var(--border-default);
+        }
+        .tiptap pre {
+          background-color: var(--code-surface);
+          color: var(--code-text);
+          border: 1px solid var(--border-default);
+          border-radius: var(--radius-md);
+          font-family: var(--font-mono);
+          letter-spacing: var(--tracking-mono);
+          padding: 0.75rem 1rem;
+          overflow-x: auto;
+        }
+        .tiptap pre code {
+          background: transparent;
+          color: inherit;
+          padding: 0;
+          font-size: var(--text-xs);
+        }
+        .tiptap pre .hljs-comment,
+        .tiptap pre .hljs-quote {
+          color: var(--code-comment);
+        }
+        .tiptap pre .hljs-punctuation {
+          color: var(--code-punct);
+        }
+        .tiptap pre .hljs-keyword,
+        .tiptap pre .hljs-selector-tag {
+          color: var(--code-keyword);
+        }
+        .tiptap pre .hljs-string,
+        .tiptap pre .hljs-addition {
+          color: var(--code-string);
+        }
+        .tiptap pre .hljs-number,
+        .tiptap pre .hljs-literal {
+          color: var(--code-number);
+        }
+        .tiptap pre .hljs-title,
+        .tiptap pre .hljs-function {
+          color: var(--code-function);
+        }
+        .tiptap pre .hljs-attr,
+        .tiptap pre .hljs-property {
+          color: var(--code-property);
         }
         .tiptap [data-youtube] {
           margin: 1rem 0;
@@ -635,7 +687,7 @@ export default function Editor({
       {!readOnly && editor && <EditorBubbleMenu editor={editor} />}
       <EditorContent
         editor={editor}
-        className="prose dark:prose-invert prose-sm max-w-none overflow-y-auto [&_blockquote]:!text-xs [&_h1]:!text-lg [&_h2]:!text-base [&_h3]:!text-sm [&_ol]:!text-xs [&_p.is-empty::before]:text-light-900 [&_p.is-empty::before]:dark:text-dark-800 [&_p]:!text-sm [&_p]:text-light-950 [&_p]:dark:text-dark-950 [&_ul]:!text-xs"
+        className="prose dark:prose-invert prose-sm max-w-none overflow-y-auto [&_blockquote]:border-l-[var(--border-strong)] [&_blockquote]:text-secondary [&_blockquote]:!text-xs [&_h1]:!text-lg [&_h2]:!text-base [&_h3]:!text-sm [&_ol]:!text-xs [&_p.is-empty::before]:text-placeholder [&_p]:!text-sm [&_p]:text-primary [&_ul]:!text-xs"
       />
     </div>
   );
@@ -676,13 +728,14 @@ function EditorBubbleMenu({ editor }: { editor: TiptapEditor | null }) {
   ];
   return (
     <BubbleMenu editor={editor}>
-      <div className="flex items-center gap-2 rounded-md border border-light-600 bg-light-50 p-1 dark:border-dark-600 dark:bg-dark-50">
+      <div className="flex items-center gap-1 rounded-[var(--radius-md)] border border-strong bg-surface p-1 shadow-floating">
         {bubbleMenuItems.map((item) => (
           <Button
             key={item.title}
             className={twMerge(
-              "rounded p-1 text-light-900 focus:ring-2 focus:ring-light-600 dark:text-dark-900 dark:focus:ring-dark-600",
-              item.active && "bg-light-100 dark:bg-dark-400",
+              "inline-flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring",
+              item.active &&
+                "bg-accent-soft text-accent hover:bg-accent-soft-hover hover:text-accent",
             )}
             title={`${item.title} [${item.keys.join(" + ").replace("meta", isMac ? "⌘" : "ctrl")}]`}
             onClick={item.onClick}

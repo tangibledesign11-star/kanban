@@ -20,26 +20,24 @@ const YouTubeCard = ({
   onUpdate,
 }: YouTubeCardProps) => {
   return (
-    <div className="w-full max-w-md rounded-lg border border-light-300 bg-light-50 dark:border-dark-300 dark:bg-dark-50">
-      <div className="flex items-center justify-between gap-6 p-0 px-6">
-        <h3 className="truncate text-sm font-medium">{title}</h3>
-        <div className="mt-3">
-          <YouTubeDropdown
-            url={url}
-            title={title}
-            onConvertToLink={onConvertToLink}
-            onDelete={onDelete}
-            onUpdate={onUpdate}
-          />
-        </div>
+    <div className="w-full max-w-md rounded-card border border-default bg-surface text-primary shadow-flat">
+      <div className="flex items-center justify-between gap-6 px-4 py-3">
+        <h3 className="truncate text-sm font-medium text-primary">{title}</h3>
+        <YouTubeDropdown
+          url={url}
+          title={title}
+          onConvertToLink={onConvertToLink}
+          onDelete={onDelete}
+          onUpdate={onUpdate}
+        />
       </div>
 
       {showEmbed && videoId && (
-        <div className="p-6 pt-1">
+        <div className="px-4 pb-4">
           <iframe
             src={`https://www.youtube.com/embed/${videoId}?rel=0`}
             title={title}
-            className="aspect-video w-full rounded-lg"
+            className="aspect-video w-full rounded-[var(--radius-md)]"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen

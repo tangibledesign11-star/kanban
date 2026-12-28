@@ -14,7 +14,9 @@ import type { UpdateBoardInput } from "@kan/api/types";
 
 import type { CardContextMenuAction } from "./components/CardContextMenu";
 import Button from "~/components/Button";
+import Badge from "~/components/Badge";
 import { DeleteLabelConfirmation } from "~/components/DeleteLabelConfirmation";
+import EmptyState from "~/components/EmptyState";
 import { LabelForm } from "~/components/LabelForm";
 import Modal from "~/components/modal";
 import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
@@ -525,12 +527,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       <PageHead
         title={`${boardData?.name ?? (isTemplate ? t`Board` : t`Template`)} | ${workspace.name ?? t`Workspace`}`}
       />
-      <div className="relative flex h-full flex-col">
+      <div className="relative flex h-full flex-col bg-surface-canvas">
         <PatternedBackground />
-        <div className="z-10 flex w-full flex-col justify-between p-6 md:flex-row md:p-8">
+        <div className="z-10 flex w-full flex-col justify-between px-6 py-4 md:flex-row md:items-center md:px-8">
           {isLoading && !boardData && (
             <div className="flex space-x-2">
-              <div className="h-[2.3rem] w-[150px] animate-pulse rounded-[5px] bg-light-200 dark:bg-dark-100" />
+              <div className="h-[2.3rem] w-[150px] animate-pulse rounded-[var(--radius-sm)] bg-surface-hover" />
             </div>
           )}
           {boardData && (
@@ -544,23 +546,23 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 {...register("name")}
                 onBlur={canEditBoard ? handleSubmit(onSubmit) : undefined}
                 readOnly={!canEditBoard}
-                className="block border-0 bg-transparent p-0 py-0 font-medium leading-[2.3rem] tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-none disabled:cursor-not-allowed dark:text-dark-1000 sm:text-[1.2rem]"
+                className="block rounded-[var(--radius-sm)] border-0 bg-transparent px-1 py-0.5 text-xl font-semibold tracking-tight text-primary focus:ring-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring disabled:cursor-not-allowed"
               />
             </form>
           )}
           {!boardData && !isLoading && (
-            <p className="order-2 block p-0 py-0 font-medium leading-[2.3rem] tracking-tight text-neutral-900 dark:text-dark-1000 sm:text-[1.2rem] md:order-1">
+            <p className="order-2 block p-0 py-0 text-xl font-semibold tracking-tight text-primary md:order-1">
               {t`${isTemplate ? "Template" : "Board"} not found`}
             </p>
           )}
           <div className="order-1 mb-4 flex items-center justify-end space-x-2 md:order-2 md:mb-0">
             {isTemplate && (
-              <div className="inline-flex cursor-default items-center justify-center whitespace-nowrap rounded-md border-[1px] border-light-300 bg-light-50 px-3 py-2 text-sm font-medium text-light-950 shadow-sm dark:border-dark-300 dark:bg-dark-50 dark:text-dark-950">
-                <span className="mr-2">
-                  <Layers className="h-4 w-4" />
-                </span>
-                {t`Template`}
-              </div>
+              <Badge
+                tone="accent"
+                size="lg"
+                value={t`Template`}
+                iconLeft={<Layers className="h-3.5 w-3.5" aria-hidden="true" />}
+              />
             )}
             {!isTemplate && (
               <>
@@ -634,43 +636,46 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         <div
           ref={scrollRef}
           onMouseDown={onMouseDown}
-          className={`scrollbar-w-none scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-h-[8px] z-0 flex-1 snap-x snap-mandatory scroll-pl-[10px] overflow-y-hidden overflow-x-scroll overscroll-contain scrollbar scrollbar-track-light-200 scrollbar-thumb-light-400 dark:scrollbar-track-dark-100 dark:scrollbar-thumb-dark-300 md:snap-none`}
+          className={`scrollbar-w-none scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-h-[8px] z-0 flex-1 snap-x snap-mandatory scroll-pl-[10px] overflow-y-hidden overflow-x-scroll overscroll-contain scrollbar scrollbar-track-[var(--surface-canvas)] scrollbar-thumb-[var(--border-strong)] md:snap-none`}
         >
           {isLoading ? (
             <div className="ml-[2rem] flex">
-              <div className="0 mr-5 h-[500px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-              <div className="0 mr-5 h-[275px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-              <div className="0 mr-5 h-[375px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+              <div className="mr-5 h-[500px] w-[18rem] animate-pulse rounded-card border border-default bg-surface-hover" />
+              <div className="mr-5 h-[275px] w-[18rem] animate-pulse rounded-card border border-default bg-surface-hover" />
+              <div className="mr-5 h-[375px] w-[18rem] animate-pulse rounded-card border border-default bg-surface-hover" />
             </div>
           ) : boardData ? (
             <>
               {boardData.lists.length === 0 ? (
-                <div className="z-10 flex h-full w-full flex-col items-center justify-center space-y-8 pb-[150px]">
-                  <div className="flex flex-col items-center">
-                    <Layers className="h-10 w-10 text-light-800 dark:text-dark-800" />
-                    <p className="mb-2 mt-4 text-[14px] font-medium text-light-1000 dark:text-dark-950">
-                      {t`No lists`}
-                    </p>
-                    <p className="text-[14px] text-light-900 dark:text-dark-900">
-                      {canCreateList
+                <div className="z-10 flex h-full w-full items-center justify-center pb-24">
+                  <EmptyState
+                    icon={<Layers className="h-5 w-5" />}
+                    title={t`No lists`}
+                    description={
+                      canCreateList
                         ? t`Get started by creating a new list`
-                        : t`No lists have been created yet`}
-                    </p>
-                  </div>
-                  <Tooltip
-                    content={
-                      !canCreateList ? t`You don't have permission` : undefined
+                        : t`No lists have been created yet`
                     }
-                  >
-                    <Button
-                      onClick={() => {
-                        if (boardId && canCreateList) openNewListForm(boardId);
-                      }}
-                      disabled={!canCreateList}
-                    >
-                      {t`Create new list`}
-                    </Button>
-                  </Tooltip>
+                    primaryAction={
+                      <Tooltip
+                        content={
+                          !canCreateList
+                            ? t`You don't have permission`
+                            : undefined
+                        }
+                      >
+                        <Button
+                          onClick={() => {
+                            if (boardId && canCreateList)
+                              openNewListForm(boardId);
+                          }}
+                          disabled={!canCreateList}
+                        >
+                          {t`Create new list`}
+                        </Button>
+                      </Tooltip>
+                    }
+                  />
                 </div>
               ) : (
                 <DragDropContext onDragEnd={onDragEnd}>
@@ -699,11 +704,15 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                               droppableId={`${list.publicId}`}
                               type="CARD"
                             >
-                              {(provided) => (
+                              {(provided, dropSnapshot) => (
                                 <div
                                   ref={provided.innerRef}
                                   {...provided.droppableProps}
-                                  className="scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] z-10 h-full max-h-[calc(100vh-225px)] min-h-[2rem] overflow-y-auto pr-1 scrollbar dark:scrollbar-track-dark-100 dark:scrollbar-thumb-dark-600"
+                                  className={`scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] z-10 h-full max-h-[calc(100vh-225px)] min-h-[2rem] overflow-y-auto rounded-[var(--radius-md)] pr-1 transition-colors scrollbar scrollbar-track-transparent scrollbar-thumb-[var(--border-strong)] ${
+                                    dropSnapshot.isDraggingOver
+                                      ? "bg-accent-soft/60 ring-1 ring-inset ring-[var(--accent-ring)]"
+                                      : ""
+                                  }`}
                                 >
                                   {list.cards.map((card, index) => (
                                     <Draggable
@@ -712,7 +721,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                                       index={index}
                                       isDragDisabled={!canEditCard}
                                     >
-                                      {(provided) => (
+                                      {(provided, dragSnapshot) => (
                                         <Link
                                           onClick={(e) => {
                                             if (
@@ -744,7 +753,11 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                                               ? `/templates/${boardId}/cards/${card.publicId}`
                                               : `/cards/${card.publicId}`
                                           }
-                                          className={`mb-2 flex !cursor-pointer flex-col ${
+                                          className={`mb-2.5 flex !cursor-pointer flex-col rounded-card focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring ${
+                                            dragSnapshot.isDragging
+                                              ? "shadow-floating ring-2 ring-[var(--accent-ring)]"
+                                              : ""
+                                          } ${
                                             card.publicId.startsWith(
                                               "PLACEHOLDER",
                                             )

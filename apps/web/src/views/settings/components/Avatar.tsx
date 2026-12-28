@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { t } from "@lingui/core/macro";
+import { User } from "lucide-react";
 import { env } from "next-runtime-env";
 import { useCallback, useRef, useState } from "react";
 import ReactCrop from "react-image-crop";
@@ -232,14 +233,8 @@ export default function Avatar({
             className="rounded-full"
           />
         ) : (
-          <span className="inline-block h-16 w-16 overflow-hidden rounded-full bg-light-400 dark:bg-dark-400">
-            <svg
-              className="h-full w-full text-dark-700"
-              fill="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
+          <span className="inline-flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-default bg-surface-muted text-subtle">
+            <User className="h-8 w-8" aria-hidden="true" />
           </span>
         )}
       </div>
@@ -249,15 +244,15 @@ export default function Avatar({
         <Modal modalSize="md" positionFromTop="sm" isVisible>
           <div className="p-4 sm:p-6">
             <div className="mb-4">
-              <h3 className="text-base font-medium text-light-1000 dark:text-dark-1000">
+              <h3 className="text-base font-semibold text-primary">
                 {t`Crop your avatar`}
               </h3>
-              <p className="mt-1 text-sm text-light-800 dark:text-dark-800">
+              <p className="mt-1 text-sm text-secondary">
                 {t`Adjust the square crop to fit your avatar.`}
               </p>
             </div>
             <div className="max-h-[80vh]">
-              <div className="rounded-md border border-light-600 p-2 dark:border-dark-600">
+              <div className="rounded-card border border-default bg-surface-muted p-2">
                 <AnyReactCrop
                   crop={crop}
                   onChange={(_crop: LocalPixelCrop, percentCrop: PercentCrop) =>

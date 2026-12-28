@@ -35,20 +35,26 @@ export function DeleteLabelConfirmation({
   };
 
   return (
-    <div className="p-5">
-      <div className="flex w-full flex-col justify-between pb-4">
-        <h2 className="text-md pb-4 font-medium text-neutral-900 dark:text-dark-1000">
+    <div>
+      <div className="px-5 pb-5 pt-5">
+        <h2 className="text-md font-semibold text-primary">
           {t`Are you sure you want to delete this label?`}
         </h2>
-        <p className="text-sm font-medium text-light-900 dark:text-dark-900">
+        <p className="mt-1.5 text-sm text-secondary">
           {t`This action can't be undone.`}
         </p>
       </div>
-      <div className="mt-5 flex justify-end space-x-2 sm:mt-6">
+      <div className="flex items-center justify-end gap-2 rounded-b-[var(--radius-lg)] border-t border-default bg-surface-muted px-5 py-3">
         <Button variant="secondary" onClick={() => closeModal()}>
           {t`Cancel`}
         </Button>
-        <Button onClick={handleDeleteLabel}>{t`Delete`}</Button>
+        <Button
+          variant="danger"
+          isLoading={deleteLabelMutation.isPending}
+          onClick={handleDeleteLabel}
+        >
+          {t`Delete`}
+        </Button>
       </div>
     </div>
   );

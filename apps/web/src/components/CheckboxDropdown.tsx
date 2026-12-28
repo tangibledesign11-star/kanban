@@ -34,6 +34,12 @@ interface CheckboxDropdownProps {
   disabled?: boolean;
 }
 
+export const checkboxClasses =
+  "h-4 w-4 shrink-0 cursor-pointer rounded-[5px] border border-mark bg-input-bg text-accent shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.04)] transition-colors hover:border-mark-hover checked:border-accent checked:bg-accent checked:hover:border-accent-hover checked:hover:bg-accent-hover focus:outline-none focus:ring-[3px] focus:ring-accent-ring focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-[0.45]";
+
+export const radioClasses =
+  "h-4 w-4 shrink-0 cursor-pointer rounded-full border border-mark bg-input-bg text-accent shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.04)] transition-colors hover:border-mark-hover checked:border-accent checked:bg-accent checked:hover:border-accent-hover checked:hover:bg-accent-hover focus:outline-none focus:ring-[3px] focus:ring-accent-ring focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-[0.45]";
+
 export default function CheckboxDropdown({
   children,
   items,
@@ -60,18 +66,18 @@ export default function CheckboxDropdown({
       {items.length > 0 ? (
         items.map((item) => (
           <Menu.Item key={item.key}>
-              <div
-                className="group flex items-center rounded-[5px] p-2 hover:bg-light-200 dark:hover:bg-dark-300"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleSelect(groupKey, { key: item.key, value: item.value });
-                }}
-              >
+            <div
+              className="group flex cursor-pointer items-center rounded-[var(--radius-sm)] p-2 transition-colors hover:bg-surface-hover"
+              onClick={(e) => {
+                e.preventDefault();
+                handleSelect(groupKey, { key: item.key, value: item.value });
+              }}
+            >
               <input
                 id={item.key}
                 name={item.key}
                 type="checkbox"
-                className="h-[14px] w-[14px] rounded bg-transparent"
+                className={checkboxClasses}
                 onClick={(event) => event.stopPropagation()}
                 onChange={() =>
                   handleSelect(groupKey, { key: item.key, value: item.value })
@@ -79,25 +85,25 @@ export default function CheckboxDropdown({
                 checked={item.selected}
               />
               {item.leftIcon && (
-                <span className="ml-3 flex items-center">{item.leftIcon}</span>
+                <span className="ml-2.5 flex items-center">{item.leftIcon}</span>
               )}
               <label
                 htmlFor={item.key}
-                className="ml-3 text-[12px] text-dark-900"
+                className="ml-2.5 cursor-pointer text-xs text-primary"
               >
                 {item.value}
               </label>
               {handleEdit && (
                 <button
                   type="button"
-                  className="invisible ml-auto group-hover:visible"
+                  className="invisible ml-auto rounded-[var(--radius-sm)] p-0.5 text-secondary hover:bg-surface-pressed hover:text-primary group-hover:visible"
                   onClick={(event) => {
                     event.preventDefault();
                     event.stopPropagation();
                     handleEdit(item.key);
                   }}
                 >
-                  <MoreHorizontal size={20} className="text-dark-900" />
+                  <MoreHorizontal size={16} />
                 </button>
               )}
             </div>
@@ -105,7 +111,7 @@ export default function CheckboxDropdown({
         ))
       ) : (
         !handleCreate && (
-          <div className="flex items-center p-2 text-[12px] text-dark-900">
+          <div className="flex items-center p-2 text-xs text-secondary">
             No items
           </div>
         )
@@ -113,7 +119,7 @@ export default function CheckboxDropdown({
       {handleCreate && (
         <button
           type="button"
-          className="flex w-full items-center rounded-[5px] p-2 px-2 text-[12px] text-dark-900 hover:bg-light-200 dark:hover:bg-dark-300"
+          className="flex w-full items-center rounded-[var(--radius-sm)] p-2 text-xs text-secondary transition-colors hover:bg-surface-hover hover:text-primary"
           onClick={(e) => {
             e.preventDefault();
             handleCreate();
@@ -152,7 +158,7 @@ export default function CheckboxDropdown({
         >
           <Menu.Items
             className={twMerge(
-              "mt-2s absolute z-50 w-56 origin-top-left rounded-md border-[1px] border-light-200 bg-light-50 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:border-dark-500 dark:bg-dark-200",
+              "absolute z-50 mt-1 w-56 origin-top-left rounded-[var(--radius-md)] border border-strong bg-surface shadow-floating focus:outline-none",
               position === "left" ? "left-0" : "right-0",
               menuSpacingClass[menuSpacing],
             )}
@@ -165,14 +171,14 @@ export default function CheckboxDropdown({
                   {groups?.map((group) => (
                     <Menu.Item key={group.key}>
                       <div
-                        className="flex items-center rounded-[5px] p-2 hover:bg-light-200 dark:hover:bg-dark-300"
+                        className="flex cursor-pointer items-center rounded-[var(--radius-sm)] p-2 transition-colors hover:bg-surface-hover"
                         onClick={(e) => {
                           e.preventDefault();
                           setSelectedGroup(group.key);
                         }}
                       >
-                        <span className="mr-2 text-dark-900">{group.icon}</span>
-                        <span className="pointer-events-none text-[12px] text-dark-900">
+                        <span className="mr-2 text-secondary">{group.icon}</span>
+                        <span className="pointer-events-none text-xs text-primary">
                           {group.label}
                         </span>
                       </div>

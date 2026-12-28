@@ -82,20 +82,18 @@ export default function NewApiKeyModal() {
     return (
       <div>
         <div className="px-5 pt-5">
-          <div className="flex w-full items-center justify-between pb-4 text-neutral-900 dark:text-dark-1000">
-            <h2 className="text-sm font-medium">{t`API key created`}</h2>
+          <div className="flex w-full items-center justify-between pb-4 text-primary">
+            <h2 className="text-sm font-semibold">{t`API key created`}</h2>
             <button
               type="button"
-              className="rounded p-1 hover:bg-light-300 focus:outline-none dark:hover:bg-dark-300"
+              aria-label={t`Close`}
+              className="rounded-[var(--radius-md)] p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
               onClick={(e) => {
                 e.preventDefault();
                 closeModal();
               }}
             >
-              <X
-                size={18}
-                className="text-light-900 dark:text-dark-900"
-              />
+              <X size={18} />
             </button>
           </div>
 
@@ -103,33 +101,32 @@ export default function NewApiKeyModal() {
             <div className="relative">
               <Input
                 value={createdApiKey.key}
-                className="pr-10 text-sm text-light-900 dark:text-dark-900"
+                className="pr-10 font-mono text-xs text-primary"
                 readOnly
               />
               <button
                 type="button"
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-light-900 hover:text-light-950 dark:text-dark-900 dark:hover:text-dark-950"
+                aria-label={t`Copy API key`}
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-secondary transition-colors hover:text-primary"
                 onClick={() => copy(createdApiKey.key)}
               >
                 {copied ? (
-                  <Check className="h-5 w-5 text-green-600" />
+                  <Check className="h-4 w-4 text-status-success" />
                 ) : (
-                  <Copy className="h-5 w-5" />
+                  <Copy className="h-4 w-4" />
                 )}
               </button>
             </div>
-            <div className="mt-2 flex items-start gap-1">
-              <Info className="mt-0.5 h-4 w-4 text-dark-900" />
-              <p className="text-xs text-gray-500 dark:text-dark-900">
+            <div className="mt-2 flex items-start gap-1.5">
+              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-subtle" />
+              <p className="text-xs text-secondary">
                 {t`This API key will only be shown once. Please save it in a secure location.`}
               </p>
             </div>
           </div>
         </div>
-        <div className="mt-12 flex items-center justify-end border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
-          <div>
-            <Button onClick={() => closeModal()}>{t`Close`}</Button>
-          </div>
+        <div className="mt-8 flex items-center justify-end border-t border-default px-5 pb-5 pt-4">
+          <Button onClick={() => closeModal()}>{t`Close`}</Button>
         </div>
       </div>
     );
@@ -138,17 +135,18 @@ export default function NewApiKeyModal() {
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="px-5 pt-5">
-        <div className="flex w-full items-center justify-between pb-4 text-neutral-900 dark:text-dark-1000">
-          <h2 className="text-sm font-medium">{t`New API key`}</h2>
+        <div className="flex w-full items-center justify-between pb-4 text-primary">
+          <h2 className="text-sm font-semibold">{t`New API key`}</h2>
           <button
             type="button"
-            className="rounded p-1 hover:bg-light-300 focus:outline-none dark:hover:bg-dark-300"
+            aria-label={t`Close`}
+            className="rounded-[var(--radius-md)] p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             onClick={(e) => {
               e.preventDefault();
               closeModal();
             }}
           >
-            <X size={18} className="text-light-900 dark:text-dark-900" />
+            <X size={18} />
           </button>
         </div>
         <Input
@@ -164,12 +162,10 @@ export default function NewApiKeyModal() {
           }}
         />
       </div>
-      <div className="mt-12 flex items-center justify-end border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
-        <div>
-          <Button type="submit" isLoading={createApiKeyMutation.isPending}>
-            {t`Create API key`}
-          </Button>
-        </div>
+      <div className="mt-8 flex items-center justify-end border-t border-default px-5 pb-5 pt-4">
+        <Button type="submit" isLoading={createApiKeyMutation.isPending}>
+          {t`Create API key`}
+        </Button>
       </div>
     </form>
   );

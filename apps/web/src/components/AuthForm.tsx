@@ -8,29 +8,28 @@ import { env } from "next-runtime-env";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import {
-  FaApple,
-  FaDiscord,
-  FaDropbox,
-  FaFacebook,
-  FaGithub,
-  FaGitlab,
-  FaGoogle,
-  FaLinkedin,
-  FaMicrosoft,
-  FaOpenid,
-  FaReddit,
-  FaSpotify,
-  FaTiktok,
-  FaTwitch,
-  FaTwitter,
-  FaVk,
-} from "react-icons/fa";
-import { SiRoblox, SiZoom } from "react-icons/si";
-import { TbBrandKick } from "react-icons/tb";
+  Briefcase,
+  Cloud,
+  Code2,
+  Gamepad2,
+  GitBranch,
+  Globe,
+  KeyRound,
+  MessageSquare,
+  Monitor,
+  Music,
+  Radio,
+  Share2,
+  Smartphone,
+  Tv,
+  Users,
+  Video,
+} from "lucide-react";
 import { z } from "zod";
 
 import { authClient } from "@kan/auth/client";
 
+import { Alert } from "~/components/Alert";
 import Button from "~/components/Button";
 import Input from "~/components/Input";
 import { usePopup } from "~/providers/popup";
@@ -59,97 +58,97 @@ const availableSocialProviders = {
   google: {
     id: "google",
     name: "Google",
-    icon: FaGoogle,
+    icon: Globe,
   },
   github: {
     id: "github",
     name: "GitHub",
-    icon: FaGithub,
+    icon: GitBranch,
   },
   discord: {
     id: "discord",
     name: "Discord",
-    icon: FaDiscord,
+    icon: MessageSquare,
   },
   apple: {
     id: "apple",
     name: "Apple",
-    icon: FaApple,
+    icon: Smartphone,
   },
   microsoft: {
     id: "microsoft",
     name: "Microsoft",
-    icon: FaMicrosoft,
+    icon: Monitor,
   },
   facebook: {
     id: "facebook",
     name: "Facebook",
-    icon: FaFacebook,
+    icon: Users,
   },
   spotify: {
     id: "spotify",
     name: "Spotify",
-    icon: FaSpotify,
+    icon: Music,
   },
   twitch: {
     id: "twitch",
     name: "Twitch",
-    icon: FaTwitch,
+    icon: Tv,
   },
   twitter: {
     id: "twitter",
     name: "Twitter",
-    icon: FaTwitter,
+    icon: Share2,
   },
   dropbox: {
     id: "dropbox",
     name: "Dropbox",
-    icon: FaDropbox,
+    icon: Cloud,
   },
   linkedin: {
     id: "linkedin",
     name: "LinkedIn",
-    icon: FaLinkedin,
+    icon: Briefcase,
   },
   gitlab: {
     id: "gitlab",
     name: "GitLab",
-    icon: FaGitlab,
+    icon: Code2,
   },
   tiktok: {
     id: "tiktok",
     name: "TikTok",
-    icon: FaTiktok,
+    icon: Radio,
   },
   reddit: {
     id: "reddit",
     name: "Reddit",
-    icon: FaReddit,
+    icon: MessageSquare,
   },
   roblox: {
     id: "roblox",
     name: "Roblox",
-    icon: SiRoblox,
+    icon: Gamepad2,
   },
   vk: {
     id: "vk",
     name: "VK",
-    icon: FaVk,
+    icon: Globe,
   },
   kick: {
     id: "kick",
     name: "Kick",
-    icon: TbBrandKick,
+    icon: Tv,
   },
   zoom: {
     id: "zoom",
     name: "Zoom",
-    icon: SiZoom,
+    icon: Video,
   },
   oidc: {
     id: "oidc",
     name: "OIDC",
-    icon: FaOpenid,
+    icon: KeyRound,
   },
 };
 
@@ -356,6 +355,7 @@ export function Auth({
                 iconLeft={<provider.icon />}
                 fullWidth
                 size="lg"
+                variant="secondary"
               >
                 <Trans>
                   Continue with{" "}
@@ -368,26 +368,22 @@ export function Auth({
       )}
       {!(isCredentialsEnabled || isMagicLinkAvailable) &&
         socialProviders?.length === 0 && (
-          <div className="flex w-full items-center gap-4">
-            <div className="h-[1px] w-1/3 bg-light-600 dark:bg-dark-600" />
-            <span className="text-center text-sm text-light-900 dark:text-dark-900">
-              {t`No authentication methods are currently available`}
-            </span>
-            <div className="h-[1px] w-1/3 bg-light-600 dark:bg-dark-600" />
-          </div>
+          <Alert tone="warning">
+            {t`No authentication methods are currently available`}
+          </Alert>
         )}
       {(isCredentialsEnabled || isMagicLinkAvailable) && (
         <form onSubmit={handleSubmit(onSubmit)}>
           {socialProviders?.length !== 0 && (
-            <div className="mb-[1.5rem] flex w-full items-center gap-4">
-              <div className="h-[1px] w-full bg-light-600 dark:bg-dark-600" />
-              <span className="text-sm text-light-900 dark:text-dark-900">
+            <div className="mb-6 flex w-full items-center gap-4">
+              <div className="h-px w-full bg-[var(--border-default)]" />
+              <span className="text-xs font-medium uppercase tracking-wider text-subtle">
                 {t`or`}
               </span>
-              <div className="h-[1px] w-full bg-light-600 dark:bg-dark-600" />
+              <div className="h-px w-full bg-[var(--border-default)]" />
             </div>
           )}
-          <div className="space-y-2">
+          <div className="space-y-3">
             {isSignUp && isCredentialsEnabled && (
               <div>
                 <Input
@@ -395,7 +391,7 @@ export function Auth({
                   placeholder={t`Enter your name`}
                 />
                 {errors.name && (
-                  <p className="mt-2 text-xs text-red-400">
+                  <p className="mt-1.5 text-xs text-status-danger">
                     {t`Please enter a valid name`}
                   </p>
                 )}
@@ -407,7 +403,7 @@ export function Auth({
                 placeholder={t`Enter your email address`}
               />
               {errors.email && (
-                <p className="mt-2 text-xs text-red-400">
+                <p className="mt-1.5 text-xs text-status-danger">
                   {t`Please enter a valid email address`}
                 </p>
               )}
@@ -421,23 +417,21 @@ export function Auth({
                   placeholder={t`Enter your password`}
                 />
                 {errors.password && (
-                  <p className="mt-2 text-xs text-red-400">
+                  <p className="mt-1.5 text-xs text-status-danger">
                     {errors.password.message ??
                       t`Please enter a valid password`}
                   </p>
                 )}
               </div>
             )}
-            {loginError && (
-              <p className="mt-2 text-xs text-red-400">{loginError}</p>
-            )}
+            {loginError && <Alert tone="danger" size="sm">{loginError}</Alert>}
           </div>
-          <div className="mt-[1.5rem] flex items-center gap-4">
+          <div className="mt-6 flex items-center gap-4">
             <Button
               isLoading={isLoginWithEmailPending}
               fullWidth
               size="lg"
-              variant="secondary"
+              variant="primary"
             >
               {isSignUp ? t`Sign up with ` : t`Continue with `}
               {isMagicLinkMode ? t`magic link` : t`email`}
@@ -446,7 +440,9 @@ export function Auth({
         </form>
       )}
       {!(isCredentialsEnabled || isMagicLinkAvailable) && loginError && (
-        <p className="mt-2 text-xs text-red-400">{loginError}</p>
+        <Alert tone="danger" size="sm">
+          {loginError}
+        </Alert>
       )}
     </div>
   );

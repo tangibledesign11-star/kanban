@@ -8,12 +8,15 @@ export function LanguageSelector() {
 
   return (
     <div className="relative">
-      <Languages className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+      <Languages
+        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary"
+        aria-hidden="true"
+      />
       <select
         id="language-select"
         value={locale}
         onChange={(e) => setLocale(e.target.value as any)}
-        className="mt-8 block w-full max-w-[180px] rounded-lg border-0 bg-light-50 pl-10 text-sm shadow-sm ring-1 ring-inset ring-light-300 focus:ring-2 focus:ring-inset focus:ring-light-400 dark:bg-dark-50 dark:text-dark-1000 dark:ring-dark-300 dark:focus:ring-dark-500"
+        className="mt-8 block h-control-md w-full max-w-[180px] rounded-[var(--radius-md)] border border-control bg-input-bg pl-10 pr-8 text-sm text-primary shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.04)] transition-colors hover:border-control-hover hover:bg-input-bg-hover focus:border-accent focus:bg-input-bg-focus focus:outline-none focus:ring-[3px] focus:ring-accent-ring"
       >
         {availableLocales.map((loc) => (
           <option key={loc} value={loc}>

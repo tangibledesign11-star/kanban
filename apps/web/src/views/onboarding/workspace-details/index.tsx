@@ -189,16 +189,33 @@ export default function WorkspaceNameView() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-light-100 px-4 py-8 dark:bg-dark-50 md:px-6">
-      <div className="w-full max-w-3xl overflow-hidden rounded-xl border border-light-400 bg-light-200 shadow-xl dark:border-dark-400 dark:bg-dark-100">
-        <div className="flex flex-col md:h-[520px] md:flex-row">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface-canvas px-4 py-8 md:px-6">
+      <div className="w-full max-w-3xl overflow-hidden rounded-[var(--radius-lg)] border border-strong bg-surface shadow-raised">
+        <div className="flex flex-col md:h-[540px] md:flex-row">
           {/* Left panel */}
           <div className="flex flex-col p-6 md:w-[55%] md:p-8">
             <div className="flex-1">
-              <h2 className="text-xl font-medium text-light-1000 dark:text-dark-1000">
+              {/* Pottr DS Step mark */}
+              <div className="mb-5 flex items-center gap-2 text-xs font-medium">
+                <span className="inline-flex items-center gap-1.5 text-secondary">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-status-success-soft text-status-success">
+                    <Check className="h-3 w-3" />
+                  </span>
+                  {t`Plan`}
+                </span>
+                <span className="h-px w-6 bg-accent" />
+                <span className="inline-flex items-center gap-1.5 text-primary">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent font-mono text-[11px] font-semibold text-on-accent">
+                    2
+                  </span>
+                  {t`Workspace`}
+                </span>
+              </div>
+
+              <h2 className="text-xl font-semibold text-primary">
                 {t`Set up your workspace`}
               </h2>
-              <p className="mt-1 text-sm text-light-800 dark:text-dark-800">
+              <p className="mt-1 text-sm text-secondary">
                 {t`You can always change these later in settings.`}
               </p>
 
@@ -243,13 +260,13 @@ export default function WorkspaceNameView() {
                             placement="top"
                             delay={0}
                           >
-                            <Info className="h-4 w-4 leading-[0] text-dark-700 dark:text-dark-700" />
+                            <Info className="h-4 w-4 leading-[0] text-subtle" />
                           </Tooltip>
                         ) : isProToggle && slug.length >= 3 ? (
                           isTyping || slugAvailability.isPending ? (
                             <LoadingSpinner />
                           ) : isSlugAvailable ? (
-                            <Check className="h-4 w-4 text-white" />
+                            <Check className="h-4 w-4 text-status-success" />
                           ) : null
                         ) : null
                       }
@@ -275,9 +292,9 @@ export default function WorkspaceNameView() {
                     placeholder={t`Workspace description`}
                     maxLength={280}
                     rows={3}
-                    className="block w-full resize-none rounded-md border-0 bg-dark-300 bg-white/5 py-1.5 text-sm shadow-sm ring-1 ring-inset ring-light-600 placeholder:text-dark-800 focus:ring-2 focus:ring-inset focus:ring-light-700 dark:text-dark-1000 dark:ring-dark-700 dark:focus:ring-dark-700 sm:leading-6"
+                    className="block w-full resize-none rounded-[var(--radius-md)] border border-control bg-input-bg px-3 py-2 text-sm text-primary shadow-flat transition-colors placeholder:text-subtle hover:border-control-hover focus:border-accent focus:outline-none focus:ring-[3px] focus:ring-accent-ring sm:leading-6"
                   />
-                  <p className="mt-1 text-right text-[10px] text-light-700 dark:text-dark-700">
+                  <p className="mt-1 text-right font-mono text-[10px] text-subtle">
                     {description.length}/280
                   </p>
                 </div>
@@ -319,38 +336,36 @@ export default function WorkspaceNameView() {
           </div>
 
           {/* Right panel — browser mockup */}
-          <div className="hidden flex-col bg-light-300 dark:bg-dark-200 md:flex md:w-[45%]">
+          <div className="hidden flex-col border-l border-default bg-surface-muted md:flex md:w-[45%]">
             {/* Browser chrome */}
-            <div className="flex items-center gap-2 border-b border-light-400 px-3 py-2.5 dark:border-dark-400">
-              <div className="flex items-center gap-1.5 text-light-700 dark:text-dark-700">
+            <div className="flex items-center gap-2 border-b border-default px-3 py-2.5">
+              <div className="flex items-center gap-1.5 text-subtle">
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <ArrowRight className="h-3.5 w-3.5" />
                 <RotateCw className="h-3.5 w-3.5" />
               </div>
-              <div className="flex flex-1 items-center gap-1.5 rounded-md bg-light-200 px-2.5 py-1 dark:bg-dark-300">
-                <Lock className="h-3 w-3 flex-shrink-0 text-light-700 dark:text-dark-700" />
-                <span className="truncate text-xs text-light-900 dark:text-dark-900">
+              <div className="flex flex-1 items-center gap-1.5 rounded-[var(--radius-md)] border border-default bg-surface px-2.5 py-1">
+                <Lock className="h-3 w-3 flex-shrink-0 text-subtle" />
+                <span className="truncate font-mono text-xs text-secondary">
                   kan.bn/
-                  <span className="text-light-1000 dark:text-dark-1000">
-                    {previewSlug}
-                  </span>
+                  <span className="text-primary">{previewSlug}</span>
                 </span>
               </div>
-              <MoreVertical className="h-4 w-4 flex-shrink-0 text-light-700 dark:text-dark-700" />
+              <MoreVertical className="h-4 w-4 flex-shrink-0 text-subtle" />
             </div>
 
             {/* Browser content */}
             <div className="flex flex-1 flex-col items-center overflow-hidden px-14 py-8">
               {/* Workspace name + description */}
-              <p className="text-center text-xs font-medium text-light-1000 dark:text-dark-1000">
+              <p className="text-center text-xs font-semibold text-primary">
                 {name || t`Your workspace`}
               </p>
-              <p className="mt-0.5 line-clamp-2 break-all text-center text-[10px] text-light-800 dark:text-dark-800">
+              <p className="mt-0.5 line-clamp-2 break-all text-center text-[10px] text-secondary">
                 {description || t`Your workspace description`}
               </p>
 
               {/* Boards area */}
-              <div className="mt-3 flex w-full flex-1 flex-col rounded-lg bg-light-200 p-2 dark:bg-dark-300">
+              <div className="mt-3 flex w-full flex-1 flex-col rounded-card border border-default bg-surface p-2">
                 <div className="flex flex-1 flex-col gap-1.5">
                   {BOARDS.map((board, i) => (
                     <motion.div
@@ -365,7 +380,7 @@ export default function WorkspaceNameView() {
                         opacity: { duration: 0.2 },
                         y: { duration: 0.25, ease: "easeOut" },
                       }}
-                      className="flex w-full flex-1 items-center justify-center rounded border border-dashed border-light-400 bg-light-50 px-3 text-[10px] font-medium text-light-900 dark:border-dark-400 dark:bg-dark-100 dark:text-dark-900"
+                      className="flex w-full flex-1 items-center justify-center rounded-[var(--radius-sm)] border border-dashed border-strong bg-surface-muted px-3 text-[10px] font-medium text-secondary"
                     >
                       {board}
                     </motion.div>
@@ -374,7 +389,7 @@ export default function WorkspaceNameView() {
               </div>
 
               {/* Footer */}
-              <p className="mt-2 text-[10px] font-medium text-light-900 dark:text-dark-900">
+              <p className="mt-2 text-[10px] font-medium text-subtle">
                 kan.bn
               </p>
             </div>

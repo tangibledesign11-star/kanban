@@ -41,10 +41,10 @@ export default function PublicBoardsView() {
     if (isLoading)
       return (
         <div className="grid h-full w-full grid-cols-2 grid-rows-2 gap-4">
-          <div className="flex h-full w-full animate-pulse rounded-md bg-light-200 dark:bg-dark-200" />
-          <div className="flex h-full w-full animate-pulse rounded-md bg-light-200 dark:bg-dark-200" />
-          <div className="flex h-full w-full animate-pulse rounded-md bg-light-200 dark:bg-dark-200" />
-          <div className="flex h-full w-full animate-pulse rounded-md bg-light-200 dark:bg-dark-200" />
+          <div className="flex h-full w-full animate-pulse rounded-card bg-surface-hover" />
+          <div className="flex h-full w-full animate-pulse rounded-card bg-surface-hover" />
+          <div className="flex h-full w-full animate-pulse rounded-card bg-surface-hover" />
+          <div className="flex h-full w-full animate-pulse rounded-card bg-surface-hover" />
         </div>
       );
 
@@ -58,9 +58,9 @@ export default function PublicBoardsView() {
             href={`/${workspaceSlug}/${board.slug}`}
             className="h-full"
           >
-            <div className="relative flex h-full w-full items-center justify-center rounded-md border border-dashed border-light-400 bg-light-50 shadow-sm hover:bg-light-200 dark:border-dark-600 dark:bg-dark-50 dark:hover:bg-dark-100">
+            <div className="relative flex h-full w-full items-center justify-center rounded-card border border-dashed border-strong bg-surface shadow-flat transition-colors hover:border-accent hover:bg-surface-hover">
               <PatternedBackground />
-              <p className="text-md px-4 font-medium text-neutral-900 dark:text-dark-1000">
+              <p className="text-md relative z-10 px-4 font-semibold text-primary">
                 {board.name}
               </p>
             </div>
@@ -79,14 +79,12 @@ export default function PublicBoardsView() {
           overflow: hidden;
         }
       `}</style>
-      <div className="flex h-screen flex-col items-center justify-center bg-light-100 dark:bg-dark-50">
-        <h1 className="mb-2 text-2xl font-medium text-light-1000 dark:text-dark-1000">
+      <div className="flex h-screen flex-col items-center justify-center bg-surface-canvas px-4">
+        <h1 className="mb-2 text-2xl font-semibold text-primary">
           {data?.name}
         </h1>
-        <p className="mb-6 text-light-1000 dark:text-dark-900">
-          {data?.description}
-        </p>
-        <div className="mb-4 h-[400px] w-[600px] rounded-xl border border-light-400 bg-light-200 p-4 dark:border-dark-200 dark:bg-dark-100">
+        <p className="mb-6 text-sm text-secondary">{data?.description}</p>
+        <div className="mb-4 h-[400px] w-full max-w-[600px] rounded-[var(--radius-lg)] border border-strong bg-surface-muted p-4 shadow-raised">
           {data?.boards && workspaceSlug && (
             <BoardsList
               isLoading={isLoading}
@@ -96,7 +94,7 @@ export default function PublicBoardsView() {
           )}
         </div>
         <Link
-          className="text-lg font-medium tracking-tight text-neutral-900 dark:text-dark-1000"
+          className="text-lg font-semibold tracking-tight text-primary hover:text-accent"
           href="/"
         >
           kan.bn

@@ -114,19 +114,19 @@ export function LabelForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="px-5 pt-5">
-        <div className="flex w-full items-center justify-between pb-4 text-neutral-900 dark:text-dark-1000">
+        <div className="flex w-full items-center justify-between pb-4 text-primary">
           <h2 className="text-sm font-medium">
             {isEdit ? t`Edit label` : t`New label`}
           </h2>
           <button
             type="button"
-            className="rounded p-1 hover:bg-light-300 focus:outline-none dark:hover:bg-dark-300"
+            className="rounded-[var(--radius-sm)] p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             onClick={(e) => {
               e.preventDefault();
               closeModal();
             }}
           >
-            <X size={18} className="text-light-900 dark:text-dark-900" />
+            <X size={18} />
           </button>
         </div>
 
@@ -149,11 +149,11 @@ export function LabelForm({
               {({ open }) => (
                 <>
                   <div className="relative mt-4">
-                    <Listbox.Button className="block w-full rounded-md border-0 bg-white/5 px-4 py-1.5 shadow-sm ring-1 ring-inset ring-light-600 focus:ring-2 focus:ring-inset focus:ring-light-600 dark:bg-dark-300 dark:text-dark-1000 dark:ring-dark-700 dark:focus:ring-dark-700 sm:text-sm sm:leading-6">
+                    <Listbox.Button className="block h-control-md w-full rounded-[var(--radius-md)] border border-control bg-input-bg px-3 py-1.5 text-base text-primary shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.04)] transition-colors hover:border-control-hover hover:bg-input-bg-hover focus:border-accent focus:outline-none focus:ring-[3px] focus:ring-accent-ring">
                       <span className="flex items-center">
                         <span
                           style={{ backgroundColor: field.value.code }}
-                          className={`inline-block h-2 w-2 flex-shrink-0 rounded-full`}
+                          className="inline-block h-2 w-2 flex-shrink-0 rounded-full ring-1 ring-inset ring-default"
                         />
                         <span className="ml-3 block truncate">
                           {field.value.name}
@@ -161,7 +161,7 @@ export function LabelForm({
                       </span>
                       <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                         <ChevronsUpDown
-                          className="h-5 w-5 text-gray-400"
+                          className="h-4 w-4 text-secondary"
                           aria-hidden="true"
                         />
                       </span>
@@ -174,26 +174,30 @@ export function LabelForm({
                       leaveFrom="opacity-100"
                       leaveTo="opacity-0"
                     >
-                      <Listbox.Options className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-light-50 py-2 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:bg-dark-300 sm:text-sm">
+                      <Listbox.Options className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-[var(--radius-md)] border border-strong bg-surface p-1 text-base shadow-floating focus:outline-none">
                         {colours.map((colour, index) => (
                           <Listbox.Option
                             key={`colours_${index}`}
-                            className="relative cursor-default select-none px-2 text-neutral-900 dark:text-dark-1000"
+                            className="relative cursor-default select-none text-primary"
                             value={colour}
                           >
-                            {() => (
-                              <>
-                                <div className="flex items-center rounded-[5px] p-2 hover:bg-light-200 dark:hover:bg-dark-400">
-                                  <span
-                                    style={{ backgroundColor: colour.code }}
-                                    className="ml-2 inline-block h-2 w-2 flex-shrink-0 rounded-full"
-                                    aria-hidden="true"
-                                  />
-                                  <span className="ml-3 block truncate font-normal">
-                                    {colour.name}
-                                  </span>
-                                </div>
-                              </>
+                            {({ active }) => (
+                              <div
+                                className={`flex items-center rounded-[var(--radius-sm)] px-2.5 py-2 transition-colors ${
+                                  active
+                                    ? "bg-surface-hover"
+                                    : "hover:bg-surface-hover"
+                                }`}
+                              >
+                                <span
+                                  style={{ backgroundColor: colour.code }}
+                                  className="inline-block h-2 w-2 flex-shrink-0 rounded-full ring-1 ring-inset ring-default"
+                                  aria-hidden="true"
+                                />
+                                <span className="ml-3 block truncate font-normal">
+                                  {colour.name}
+                                </span>
+                              </div>
                             )}
                           </Listbox.Option>
                         ))}
@@ -207,7 +211,7 @@ export function LabelForm({
         />
       </div>
 
-      <div className="mt-12 flex items-center justify-end space-x-4 border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="mt-12 flex items-center justify-end space-x-4 border-t border-default px-5 pb-5 pt-5">
         {!isEdit && (
           <Toggle
             label={t`Create another`}

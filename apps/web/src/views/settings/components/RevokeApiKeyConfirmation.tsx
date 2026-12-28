@@ -3,7 +3,9 @@ import { useState } from "react";
 
 import { authClient } from "@kan/auth/client";
 
+import { Alert } from "~/components/Alert";
 import Button from "~/components/Button";
+import { checkboxClasses } from "~/components/CheckboxDropdown";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 
@@ -43,42 +45,38 @@ export function RevokeApiKeyConfirmation() {
 
   return (
     <div className="p-5">
-      <div className="flex w-full flex-col justify-between pb-4">
-        <h2 className="text-md pb-4 font-medium text-neutral-900 dark:text-dark-1000">
+      <div className="flex w-full flex-col justify-between gap-4 pb-4">
+        <h2 className="text-md font-semibold text-primary">
           {`Are you sure you want to revoke this API key: ${entityLabel}?`}
         </h2>
-        <p className="mb-4 text-sm text-light-900 dark:text-dark-900">
-          Keep in mind that this action is irreversible.
-        </p>
-        <p className="text-sm text-light-900 dark:text-dark-900">
+        <Alert tone="danger" title="This action is irreversible">
           This will result in the permanent revocation of this API key.
-        </p>
+        </Alert>
       </div>
-      <div className="relative flex items-start">
-        <div className="flex h-6 items-center">
+      <div className="relative flex items-start gap-3">
+        <div className="flex h-5 items-center">
           <input
             id="acknowledgment"
             name="acknowledgment"
             type="checkbox"
             aria-describedby="acknowledgment-description"
-            className="mt-2 h-[14px] w-[14px] rounded border-gray-300 bg-transparent text-indigo-600 focus:shadow-none focus:ring-0 focus:ring-offset-0"
+            className={checkboxClasses}
             checked={isAcknowledgmentChecked}
             onChange={() =>
               setIsAcknowledgmentChecked(!isAcknowledgmentChecked)
             }
           />
         </div>
-        <div className="ml-3 text-sm leading-6">
-          <p
-            id="comments-description"
-            className="text-light-900 dark:text-dark-1000"
-          >
-            I acknowledge that this API key will be permanently revoked and want
-            to proceed.
-          </p>
-        </div>
+        <label
+          htmlFor="acknowledgment"
+          id="acknowledgment-description"
+          className="cursor-pointer text-sm leading-5 text-secondary"
+        >
+          I acknowledge that this API key will be permanently revoked and want
+          to proceed.
+        </label>
       </div>
-      <div className="mt-5 flex justify-end space-x-2 sm:mt-6">
+      <div className="mt-5 flex justify-end gap-2 sm:mt-6">
         <Button variant="secondary" onClick={() => closeModal()}>
           Cancel
         </Button>

@@ -33,7 +33,7 @@ const CircularProgress = ({
           fill="none"
           stroke="currentColor"
           strokeWidth="14"
-          className="text-light-300 dark:text-dark-400"
+          className="text-switch-track"
         />
         <circle
           cx="50"
@@ -47,7 +47,7 @@ const CircularProgress = ({
           strokeLinecap="round"
           className={twMerge(
             "transition-all duration-300 ease-in-out",
-            progress === 100 ? "text-green-500" : "text-blue-500",
+            progress === 100 ? "text-status-success-dot" : "text-accent",
           )}
         />
       </svg>

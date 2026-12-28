@@ -1,11 +1,19 @@
-const LabelIcon = ({ colourCode }: { colourCode: string | null }) => (
+import { twMerge } from "tailwind-merge";
+
+const LabelIcon = ({
+  colourCode,
+  className,
+}: {
+  colourCode: string | null;
+  className?: string;
+}) => (
   <svg
-    fill={colourCode ?? "#3730a3"}
-    className="h-2 w-2"
-    viewBox="0 0 6 6"
+    fill={colourCode ?? "var(--accent-pressed)"}
+    className={twMerge("h-2 w-2 shrink-0", className)}
+    viewBox="0 0 8 8"
     aria-hidden="true"
   >
-    <circle cx={3} cy={3} r={3} />
+    <circle cx={4} cy={4} r={4} />
   </svg>
 );
 

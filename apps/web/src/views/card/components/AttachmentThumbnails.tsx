@@ -222,7 +222,7 @@ export function AttachmentThumbnails({
             leaveTo="opacity-0"
           >
             <div
-              className="fixed inset-0 bg-light-50 transition-opacity dark:bg-dark-50"
+              className="fixed inset-0 bg-surface-overlay/95 transition-opacity"
               onClick={(e) => {
                 // Only close if clicking directly on the background, not on buttons
                 if (e.target === e.currentTarget) {
@@ -252,7 +252,7 @@ export function AttachmentThumbnails({
                         attachmentPublicId: selectedAttachment.publicId,
                       });
                     }}
-                    className="rounded-full bg-light-50 p-1.5 text-light-1000 transition-colors hover:bg-light-100 focus:outline-none dark:bg-dark-50 dark:text-dark-1000 dark:hover:bg-dark-100"
+                    className="rounded-full border border-default bg-surface p-1.5 text-primary transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
                     aria-label="Delete image"
                     disabled={deleteAttachment.isPending}
                   >
@@ -269,7 +269,7 @@ export function AttachmentThumbnails({
                     e.stopPropagation();
                     handleDownload(selectedAttachment);
                   }}
-                  className="rounded-full bg-light-50 p-1.5 text-light-1000 transition-colors hover:bg-light-100 focus:outline-none dark:bg-dark-50 dark:text-dark-1000 dark:hover:bg-dark-100"
+                  className="rounded-full border border-default bg-surface p-1.5 text-primary transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
                   aria-label="Download image"
                 >
                   <Download className="h-4 w-4" />
@@ -284,7 +284,7 @@ export function AttachmentThumbnails({
                     e.stopPropagation();
                     goToPrevious();
                   }}
-                  className="rounded-full bg-light-50 p-1.5 text-light-1000 transition-colors hover:bg-light-100 focus:outline-none dark:bg-dark-50 dark:text-dark-1000 dark:hover:bg-dark-100"
+                  className="rounded-full border border-default bg-surface p-1.5 text-primary transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
                   aria-label="Previous image"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -297,7 +297,7 @@ export function AttachmentThumbnails({
                     e.stopPropagation();
                     goToNext();
                   }}
-                  className="rounded-full bg-light-50 p-1.5 text-light-1000 transition-colors hover:bg-light-100 focus:outline-none dark:bg-dark-50 dark:text-dark-1000 dark:hover:bg-dark-100"
+                  className="rounded-full border border-default bg-surface p-1.5 text-primary transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
                   aria-label="Next image"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -310,7 +310,7 @@ export function AttachmentThumbnails({
                     e.stopPropagation();
                     closeViewer();
                   }}
-                  className="rounded-full bg-light-50 p-1.5 text-light-1000 transition-colors hover:bg-light-100 focus:outline-none dark:bg-dark-50 dark:text-dark-1000 dark:hover:bg-dark-100"
+                  className="rounded-full border border-default bg-surface p-1.5 text-primary transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
                   aria-label="Close"
                 >
                   <X className="h-4 w-4" />
@@ -382,7 +382,7 @@ function AttachmentThumbnail({
   return (
     <button
       onClick={onClick}
-      className="relative h-16 w-16 overflow-hidden rounded-xl border border-light-300 transition-transform hover:scale-105 dark:border-dark-300"
+      className="relative h-16 w-16 overflow-hidden rounded-card border border-default bg-surface-muted transition-transform hover:scale-105 hover:border-strong focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
       aria-label={`View ${attachment.originalFilename}`}
     >
       {isImage ? (
@@ -394,8 +394,8 @@ function AttachmentThumbnail({
           sizes="64px"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-light-100 dark:bg-dark-100">
-          <FileText className="h-6 w-6 text-light-700 dark:text-dark-700" />
+        <div className="flex h-full w-full items-center justify-center bg-surface-muted">
+          <FileText className="h-6 w-6 text-secondary" />
         </div>
       )}
     </button>
@@ -420,15 +420,15 @@ function FileListItem({
   onDelete?: () => void;
 }) {
   return (
-    <div className="group flex w-full items-center gap-3 rounded-lg border border-light-300 bg-light-50 px-3 py-2 dark:border-dark-200 dark:bg-dark-100">
+    <div className="group flex w-full items-center gap-3 rounded-card border border-default bg-surface-muted px-3 py-2 transition-colors hover:border-strong">
       <div className="flex-shrink-0">
-        <FileText className="h-5 w-5 text-light-700 dark:text-dark-700" />
+        <FileText className="h-5 w-5 text-secondary" />
       </div>
-      <div className="min-w-0 flex-1 truncate text-sm text-light-1000 dark:text-dark-1000">
+      <div className="min-w-0 flex-1 truncate text-sm text-primary">
         {attachment.originalFilename ?? "File"}
       </div>
       <div className="flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-        <div className="text-xs text-light-500 dark:text-dark-900">
+        <div className="font-mono text-xs text-subtle">
           {attachment.size != null &&
             !isNaN(attachment.size) &&
             `${formatFileSize(attachment.size)}`}
@@ -439,7 +439,7 @@ function FileListItem({
               e.stopPropagation();
               onDownload();
             }}
-            className="flex-shrink-0 rounded-full bg-light-100 p-1.5 text-light-1000 transition-colors hover:bg-light-200 focus:outline-none dark:bg-dark-100 dark:text-dark-950 dark:hover:bg-dark-300"
+            className="flex-shrink-0 rounded-full p-1.5 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             aria-label={`Download ${attachment.originalFilename}`}
           >
             <Download className="h-4 w-4" />
@@ -450,7 +450,7 @@ function FileListItem({
                 e.stopPropagation();
                 onDelete();
               }}
-              className="flex-shrink-0 rounded-full bg-light-100 p-1.5 text-light-1000 transition-colors hover:bg-light-200 focus:outline-none dark:bg-dark-100 dark:text-dark-950 dark:hover:bg-dark-300"
+              className="flex-shrink-0 rounded-full p-1.5 text-secondary transition-colors hover:bg-surface-hover hover:text-status-danger focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
               aria-label={`Delete ${attachment.originalFilename}`}
             >
               <X className="h-4 w-4" />

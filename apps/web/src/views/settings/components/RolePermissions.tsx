@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { permissionCategories, roles } from "@kan/shared";
 import type { Permission, Role } from "@kan/shared";
 
+import { checkboxClasses } from "~/components/CheckboxDropdown";
 import { useWorkspace } from "~/providers/workspace";
 import { api } from "~/utils/api";
 
@@ -106,22 +107,22 @@ export function RolePermissions() {
   return (
     <div className="mt-2">
       {orderedRoleNames.length === 0 && !isLoading ? (
-        <p className="mb-4 text-sm text-neutral-500 dark:text-dark-800">
+        <p className="mb-4 text-sm text-secondary">
           {t`No roles found for this workspace yet.`}
         </p>
       ) : null}
 
-      <div className="overflow-x-auto rounded-md border border-light-300 bg-light-50 dark:border-dark-300 dark:bg-dark-100">
-        <table className="min-w-full table-fixed divide-y divide-light-600 overflow-visible text-left text-sm dark:divide-dark-600">
-          <thead className="rounded-t-lg bg-light-300 dark:bg-dark-300">
+      <div className="overflow-x-auto rounded-card border border-default bg-surface shadow-flat">
+        <table className="min-w-full table-fixed divide-y divide-[var(--border-default)] overflow-visible text-left text-sm">
+          <thead className="bg-surface-muted">
             <tr>
-              <th className="w-1/2 rounded-tl-lg px-4 py-3 text-left text-xs font-medium tracking-wide text-light-900 dark:text-dark-900">
+              <th className="w-1/2 px-4 py-3 text-left text-xs font-medium tracking-wide text-secondary">
                 {t`Permission`}
               </th>
               {orderedRoleNames.map((role) => (
                 <th
                   key={role}
-                  className="w-1/6 px-4 py-3 text-center text-xs font-medium tracking-wide text-light-900 dark:text-dark-900"
+                  className="w-1/6 px-4 py-3 text-center text-xs font-medium tracking-wide text-secondary"
                 >
                   {formatRoleLabel(role)}
                 </th>
@@ -131,19 +132,22 @@ export function RolePermissions() {
           {Object.values(permissionCategories).map((category) => (
             <tbody
               key={category.label}
-              className="divide-y divide-light-600 overflow-visible bg-light-50 dark:divide-dark-600 dark:bg-dark-100"
+              className="divide-y divide-[var(--border-default)] overflow-visible bg-surface"
             >
-              <tr className="bg-light-100 dark:bg-dark-200">
+              <tr className="bg-surface-muted/60">
                 <td
                   colSpan={1 + orderedRoleNames.length}
-                  className="px-4 py-2 text-xs font-medium tracking-wide text-light-900 dark:text-dark-900"
+                  className="px-4 py-2 text-xs font-semibold tracking-wide text-primary"
                 >
                   {category.label}
                 </td>
               </tr>
               {category.permissions.map((permission) => (
-                <tr key={permission}>
-                  <td className="w-1/2 px-4 py-2 text-sm text-light-900 dark:text-dark-900">
+                <tr
+                  key={permission}
+                  className="transition-colors hover:bg-surface-hover"
+                >
+                  <td className="w-1/2 px-4 py-2 text-sm text-secondary">
                     {permissionLabels[permission] ?? permission}
                   </td>
                   {orderedRoleNames.map((roleName) => {
@@ -161,7 +165,7 @@ export function RolePermissions() {
                       >
                         <input
                           type="checkbox"
-                          className="h-[16px] w-[16px] appearance-none rounded-md border border-light-500 bg-transparent outline-none ring-0 checked:bg-blue-600 focus:shadow-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none dark:border-dark-500 dark:hover:border-dark-500 disabled:opacity-60"
+                          className={checkboxClasses}
                           disabled={
                             isAdminRole ||
                             isBillingOrDeletePermission ||

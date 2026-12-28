@@ -34,7 +34,7 @@ const Avatar = ({
       {imageUrl ? (
         <Image
           src={imageUrl}
-          className="rounded-full bg-gray-50"
+          className="rounded-full bg-surface-muted ring-1 ring-inset ring-default"
           width={sizeMap[size]}
           height={sizeMap[size]}
           alt=""
@@ -42,20 +42,31 @@ const Avatar = ({
       ) : (
         <span
           className={twMerge(
-            "inline-flex h-9 w-9 items-center justify-center rounded-full bg-light-1000 dark:bg-dark-400",
-            isLoading && "animate-pulse bg-light-200 dark:bg-dark-200",
+            "inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-accent ring-1 ring-inset ring-[var(--accent-ring)]",
+            isLoading && "animate-pulse bg-surface-hover ring-default",
             size === "xs" && "h-5 w-5",
             size === "sm" && "h-6 w-6",
             size === "lg" && "h-12 w-12",
           )}
         >
           {icon ? (
-            <span className="text-[12px] text-white">{icon}</span>
+            <span
+              className={twMerge(
+                "flex items-center justify-center text-current",
+                size === "xs" && "[&>svg]:h-3 [&>svg]:w-3",
+                size === "sm" && "[&>svg]:h-3.5 [&>svg]:w-3.5",
+                size === "md" && "[&>svg]:h-4 [&>svg]:w-4",
+                size === "lg" && "[&>svg]:h-5 [&>svg]:w-5",
+              )}
+            >
+              {icon}
+            </span>
           ) : (
             <span
               className={twMerge(
-                "text-sm font-medium leading-none text-white",
-                size === "xs" && "text-[8px]",
+                "text-sm font-medium leading-none text-current",
+                isLoading && "invisible",
+                size === "xs" && "text-[10px]",
                 size === "sm" && "text-[10px]",
                 size === "lg" && "text-md",
               )}

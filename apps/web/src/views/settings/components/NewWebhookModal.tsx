@@ -8,6 +8,7 @@ import { z } from "zod";
 import { webhookEvents } from "@kan/db/schema";
 
 import Button from "~/components/Button";
+import { checkboxClasses } from "~/components/CheckboxDropdown";
 import Input from "~/components/Input";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
@@ -205,25 +206,26 @@ export function NewWebhookModal({
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="px-5 pt-5">
-        <div className="flex w-full items-center justify-between pb-4 text-neutral-900 dark:text-dark-1000">
-          <h2 className="text-sm font-medium">
+        <div className="flex w-full items-center justify-between pb-4 text-primary">
+          <h2 className="text-sm font-semibold">
             {isEdit ? t`Edit webhook` : t`New webhook`}
           </h2>
           <button
             type="button"
-            className="rounded p-1 hover:bg-light-300 focus:outline-none dark:hover:bg-dark-300"
+            aria-label={t`Close`}
+            className="rounded-[var(--radius-md)] p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             onClick={(e) => {
               e.preventDefault();
               closeModal();
             }}
           >
-            <X size={18} className="text-light-900 dark:text-dark-900" />
+            <X size={18} />
           </button>
         </div>
 
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-medium text-light-900 dark:text-dark-900">
+            <label className="mb-1 block text-xs font-medium text-secondary">
               {t`Name`}
             </label>
             <Input
@@ -235,7 +237,7 @@ export function NewWebhookModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-light-900 dark:text-dark-900">
+            <label className="mb-1 block text-xs font-medium text-secondary">
               {t`URL`}
             </label>
             <Input
@@ -247,7 +249,7 @@ export function NewWebhookModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-medium text-light-900 dark:text-dark-900">
+            <label className="mb-1 block text-xs font-medium text-secondary">
               {t`Secret (optional)`}
             </label>
             <Input
@@ -261,13 +263,13 @@ export function NewWebhookModal({
               {...register("secret")}
               errorMessage={errors.secret?.message}
             />
-            <p className="mt-1 text-xs text-neutral-500 dark:text-dark-800">
+            <p className="mt-1 text-xs text-subtle">
               {t`Used to sign webhook payloads for verification. Leave blank to keep existing secret.`}
             </p>
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-light-900 dark:text-dark-900">
+            <label className="mb-2 block text-xs font-medium text-secondary">
               {t`Events`}
             </label>
             <Controller
@@ -292,9 +294,9 @@ export function NewWebhookModal({
                             );
                           }
                         }}
-                        className="text-primary-600 focus:ring-primary-500 h-4 w-4 rounded border-light-400 dark:border-dark-400"
+                        className={checkboxClasses}
                       />
-                      <span className="text-sm text-light-900 dark:text-dark-900">
+                      <span className="font-mono text-xs text-primary">
                         {event}
                       </span>
                     </label>
@@ -303,7 +305,7 @@ export function NewWebhookModal({
               )}
             />
             {errors.events && (
-              <p className="mt-1 text-xs text-red-500">
+              <p className="mt-1 text-xs text-status-danger">
                 {errors.events.message}
               </p>
             )}
@@ -315,9 +317,9 @@ export function NewWebhookModal({
                 <input
                   type="checkbox"
                   {...register("active")}
-                  className="text-primary-600 focus:ring-primary-500 h-4 w-4 rounded border-light-400 dark:border-dark-400"
+                  className={checkboxClasses}
                 />
-                <span className="text-sm text-light-900 dark:text-dark-900">
+                <span className="text-sm text-primary">
                   {t`Active`}
                 </span>
               </label>
@@ -326,7 +328,7 @@ export function NewWebhookModal({
         </div>
       </div>
 
-      <div className="mt-8 flex items-center justify-between border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="mt-8 flex items-center justify-between border-t border-default px-5 pb-5 pt-4">
         <div>
           {isEdit && webhookPublicId && (
             <Button

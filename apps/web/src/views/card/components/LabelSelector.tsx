@@ -88,7 +88,7 @@ export default function LabelSelector({
     <>
       {isLoading ? (
         <div className="flex w-full">
-          <div className="h-full w-[175px] animate-pulse rounded-[5px] bg-light-300 dark:bg-dark-300" />
+          <div className="h-control-sm w-[175px] animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
         </div>
       ) : (
         <CheckboxDropdown
@@ -103,19 +103,24 @@ export default function LabelSelector({
           asChild
         >
           {selectedLabels.length ? (
-            <div className="flex flex-wrap gap-x-0.5">
+            <div className="flex flex-wrap gap-1.5">
               {selectedLabels.map((label) => (
                 <Badge
                   key={label.key}
+                  size="sm"
                   value={label.value}
                   iconLeft={label.leftIcon}
                 />
               ))}
-              <Badge value={t`Add label`} iconLeft={<Plus size={14} />} />
+              <Badge
+                size="sm"
+                value={t`Add label`}
+                iconLeft={<Plus className="h-3 w-3" />}
+              />
             </div>
           ) : (
-            <div className={`flex h-full w-full items-center rounded-[5px] border-[1px] border-light-50 pl-2 text-left text-sm text-neutral-900 dark:border-dark-50 dark:text-dark-1000 ${disabled ? "cursor-not-allowed opacity-60" : "hover:border-light-300 hover:bg-light-200 dark:hover:border-dark-200 dark:hover:bg-dark-100"}`}>
-              <Plus size={22} className="pr-2" />
+            <div className={`flex h-control-sm w-full items-center rounded-[var(--radius-md)] border border-transparent px-2 text-left text-xs font-medium text-secondary transition-colors ${disabled ? "cursor-not-allowed opacity-60" : "hover:border-default hover:bg-surface-hover hover:text-primary"}`}>
+              <Plus className="mr-1.5 h-3.5 w-3.5" />
               {t`Add label`}
             </div>
           )}

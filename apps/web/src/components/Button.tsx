@@ -28,30 +28,37 @@ const Button = ({
   iconOnly,
   ...props
 }: ButtonProps) => {
+  const isDisabled = Boolean(props.disabled);
   const classes = twMerge(
-    "inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-light-50 shadow-sm focus-visible:outline-none",
-    size === "xs" && "text-xs px-2 py-1",
-    size === "sm" && "text-xs",
-    size === "lg" && "py-[0.65rem]",
+    "inline-flex items-center justify-center whitespace-nowrap font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none",
+    size === "xs" &&
+      "h-control-xs rounded-[var(--radius-sm)] px-2 text-xs",
+    size === "sm" &&
+      "h-control-sm rounded-[var(--radius-md)] px-2.5 text-sm",
+    size === "md" &&
+      "h-control-md rounded-[var(--radius-md)] px-3 text-base",
+    size === "lg" &&
+      "h-control-lg rounded-[var(--radius-md)] px-4 text-base",
     fullWidth && "w-full",
     iconOnly && "p-0",
     iconOnly &&
       (size === "xs"
-        ? "h-6 w-6"
+        ? "h-control-xs w-control-xs"
         : size === "sm"
-          ? "h-8 w-8"
+          ? "h-control-sm w-control-sm"
           : size === "lg"
-            ? "h-10 w-10"
-            : "h-9 w-9"),
+            ? "h-control-lg w-control-lg"
+            : "h-control-md w-control-md"),
     variant === "primary" &&
-      "bg-light-1000 dark:bg-dark-1000 dark:text-dark-50",
+      "border border-accent-edge bg-accent text-on-accent shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16),0_1px_2px_0_rgba(0,0,0,0.12)] hover:border-accent-hover hover:bg-accent-hover active:border-accent-pressed active:bg-accent-pressed active:shadow-[inset_0_1px_2px_0_rgba(0,0,0,0.20)] focus-visible:ring-[3px] focus-visible:ring-accent-ring",
     variant === "secondary" &&
-      "border-[1px] border-light-600 bg-light-50 text-light-1000 dark:border-dark-600 dark:bg-dark-300 dark:text-dark-1000",
+      "border border-control bg-surface text-primary shadow-flat hover:border-control-hover hover:bg-surface-muted active:bg-surface-pressed active:shadow-none focus-visible:border-accent focus-visible:ring-[3px] focus-visible:ring-accent-ring",
     variant === "danger" &&
-      "dark:text-red-1000 border-[1px] border-red-600 bg-red-500 dark:border-red-600 dark:bg-red-500",
+      "border border-control bg-surface text-status-danger shadow-flat hover:border-danger hover:bg-status-danger-soft active:bg-status-danger-soft active:shadow-none focus-visible:border-status-danger focus-visible:ring-[3px] focus-visible:ring-danger-ring",
     variant === "ghost" &&
-      "bg-none text-light-1000 shadow-none hover:bg-light-300 dark:text-dark-1000 dark:hover:bg-dark-200",
-    props.disabled && "opacity-60",
+      "border border-transparent bg-transparent text-secondary shadow-none hover:bg-surface-hover hover:text-primary active:bg-surface-pressed active:text-secondary focus-visible:ring-[3px] focus-visible:ring-accent-ring",
+    isDisabled && !isLoading && "opacity-[0.45]",
+    isLoading && "cursor-wait",
   );
 
   const content = (
@@ -132,7 +139,8 @@ const Button = ({
   return (
     <button
       className={classes}
-      disabled={isLoading ?? props.disabled}
+      disabled={Boolean(isLoading) || props.disabled}
+      aria-busy={isLoading ? true : undefined}
       {...props}
     >
       {content}

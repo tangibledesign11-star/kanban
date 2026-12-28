@@ -109,18 +109,19 @@ export function NewListForm({
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="px-5 pt-5">
         <div className="flex w-full items-center justify-between pb-4">
-          <h2 className="text-sm font-medium text-neutral-900 dark:text-dark-1000">
+          <h2 className="text-sm font-semibold text-primary">
             {t`New list`}
           </h2>
           <button
             type="button"
-            className="rounded p-1 hover:bg-light-200 focus:outline-none dark:hover:bg-dark-300"
+            aria-label={t`Close`}
+            className="rounded-[var(--radius-md)] p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             onClick={(e) => {
               e.preventDefault();
               closeModal();
             }}
           >
-            <X size={18} className="text-light-900 dark:text-dark-900" />
+            <X size={18} />
           </button>
         </div>
 
@@ -136,7 +137,7 @@ export function NewListForm({
           }}
         />
       </div>
-      <div className="mt-12 flex items-center justify-end space-x-4 border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="mt-8 flex items-center justify-end space-x-4 border-t border-default px-5 pb-5 pt-4">
         <Toggle
           label={t`Create another`}
           isChecked={isCreateAnotherEnabled}

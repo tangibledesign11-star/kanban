@@ -100,17 +100,18 @@ export function NewTemplateForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="px-5 pt-5">
-        <div className="text-neutral-9000 flex w-full items-center justify-between pb-4 dark:text-dark-1000">
-          <h2 className="text-sm font-medium">{t`New template`}</h2>
+        <div className="flex w-full items-center justify-between pb-4 text-primary">
+          <h2 className="text-sm font-semibold">{t`New template`}</h2>
           <button
             type="button"
-            className="hover:bg-li ght-300 rounded p-1 focus:outline-none dark:hover:bg-dark-300"
+            aria-label={t`Close`}
+            className="rounded-[var(--radius-md)] p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             onClick={(e) => {
               e.preventDefault();
               closeModal();
             }}
           >
-            <X size={18} className="dark:text-dark-9000 text-light-900" />
+            <X size={18} />
           </button>
         </div>
         <Input
@@ -126,7 +127,7 @@ export function NewTemplateForm({
           }}
         />
       </div>
-      <div className="mt-12 flex items-center justify-end border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="mt-8 flex items-center justify-end border-t border-default px-5 pb-5 pt-4">
         <div>
           <Button type="submit" isLoading={createBoard.isPending}>
             {t`Create template`}

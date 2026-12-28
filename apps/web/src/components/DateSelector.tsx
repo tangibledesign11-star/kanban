@@ -79,56 +79,51 @@ const DateSelector = ({
   };
 
   return (
-    <div className="w-[250px] p-4">
-      <div className="flex items-center text-light-1000 dark:text-dark-1000">
+    <div className="w-[250px] p-4 text-primary">
+      <div className="flex items-center">
         <button
           type="button"
           onClick={handlePreviousMonth}
-          className="flex flex-none items-center justify-center p-1.5 text-light-700 hover:text-light-900 dark:text-dark-700 dark:hover:text-dark-1000"
+          className="flex h-control-sm w-control-sm flex-none items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
         >
           <span className="sr-only">Previous month</span>
           <ChevronLeft aria-hidden="true" className="h-4 w-4" />
         </button>
-        <div className="flex-1 text-center text-sm font-medium">
+        <div className="flex-1 text-center text-sm font-semibold text-primary">
           {monthName} {year}
         </div>
         <button
           type="button"
           onClick={handleNextMonth}
-          className="flex flex-none items-center justify-center p-1.5 text-light-700 hover:text-light-900 dark:text-dark-700 dark:hover:text-dark-1000"
+          className="flex h-control-sm w-control-sm flex-none items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
         >
           <span className="sr-only">Next month</span>
           <ChevronRight aria-hidden="true" className="h-4 w-4" />
         </button>
       </div>
-      <div className="mt-6 grid grid-cols-7 text-center text-xs/6 text-light-950 dark:text-dark-950">
+      <div className="mt-4 grid grid-cols-7 text-center text-xs text-subtle">
         {dayHeaders.map((day, index) => (
           <div key={index}>{day}</div>
         ))}
       </div>
-      <div className="isolate mt-2 grid grid-cols-7 text-sm">
+      <div className="isolate mt-2 grid grid-cols-7 gap-0.5 text-sm">
         {days.map((day) => (
           <button
             key={day.date}
             type="button"
             onClick={(e) => handleDateClick(day.dateObj, e)}
             className={twMerge(
-              "flex aspect-square items-center justify-center rounded-lg focus:z-10",
+              "flex aspect-square items-center justify-center rounded-[var(--radius-sm)] transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring",
               day.isSelected
-                ? "bg-light-1000 hover:bg-light-1000 dark:bg-dark-1000 dark:hover:bg-dark-1000"
-                : "bg-transparent hover:bg-light-200 dark:bg-transparent dark:hover:bg-dark-200",
+                ? "bg-accent font-medium text-on-accent hover:bg-accent-hover"
+                : day.isToday
+                  ? "font-medium text-accent ring-1 ring-inset ring-[var(--accent-edge)] hover:bg-surface-hover"
+                  : day.isCurrentMonth
+                    ? "text-primary hover:bg-surface-hover active:bg-surface-pressed"
+                    : "text-subtle hover:bg-surface-hover",
             )}
           >
-            <time
-              dateTime={day.date}
-              className={twMerge(
-                "mx-auto flex size-7 items-center justify-center rounded-full text-light-900 dark:text-dark-900",
-                day.isCurrentMonth
-                  ? "text-light-900 dark:text-dark-900"
-                  : "text-light-700 dark:text-dark-600",
-                day.isSelected && "text-light-50 dark:text-dark-50",
-              )}
-            >
+            <time dateTime={day.date}>
               {day.date.split("-").pop()?.replace(/^0/, "")}
             </time>
           </button>

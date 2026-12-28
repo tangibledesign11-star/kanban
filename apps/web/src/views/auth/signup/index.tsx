@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { authClient } from "@kan/auth/client";
 
+import { Alert } from "~/components/Alert";
 import { Auth } from "~/components/AuthForm";
 import { PageHead } from "~/components/PageHead";
 import PatternedBackground from "~/components/PatternedBackground";
@@ -34,20 +35,22 @@ export default function SignUpPage() {
     return (
       <>
         <PageHead title={t`Sign up | kan.bn`} />
-        <main className="h-screen bg-light-100 pt-20 dark:bg-dark-50 sm:pt-0">
+        <main className="h-screen bg-surface-canvas pt-20 sm:pt-0">
           <div className="justify-top flex h-full flex-col items-center px-4 sm:justify-center">
             <div className="z-10 flex w-full flex-col items-center">
               <Link href="/">
-                <h1 className="mb-6 text-lg font-medium tracking-tight text-light-1000 dark:text-dark-1000">
+                <h1 className="mb-4 text-lg font-semibold tracking-tight text-primary">
                   kan.bn
                 </h1>
               </Link>
-              <p className="mb-10 text-3xl font-medium tracking-tight text-light-1000 dark:text-dark-1000">
+              <p className="mb-8 text-2xl font-semibold tracking-tight text-primary">
                 {t`Sign up disabled`}
               </p>
-              <p className="text-md text-center text-light-1000 dark:text-dark-1000">
-                {t`Sign up is currently disabled. Please try again later.`}
-              </p>
+              <div className="w-full rounded-[var(--radius-lg)] border border-strong bg-surface p-6 shadow-raised sm:max-w-md">
+                <Alert tone="warning" title={t`Registration closed`}>
+                  {t`Sign up is currently disabled. Please try again later.`}
+                </Alert>
+              </div>
             </div>
             <PatternedBackground />
           </div>
@@ -59,41 +62,43 @@ export default function SignUpPage() {
   return (
     <>
       <PageHead title={t`Sign up | kan.bn`} />
-      <main className="h-screen bg-light-100 pt-20 dark:bg-dark-50 sm:pt-0">
+      <main className="h-screen bg-surface-canvas pt-20 sm:pt-0">
         <div className="justify-top flex h-full flex-col items-center px-4 sm:justify-center">
           <div className="z-10 flex w-full flex-col items-center">
             <Link href="/">
-              <h1 className="mb-6 text-lg font-medium tracking-tight text-light-1000 dark:text-dark-1000">
+              <h1 className="mb-4 text-lg font-semibold tracking-tight text-primary">
                 kan.bn
               </h1>
             </Link>
-            <p className="mb-10 text-3xl font-medium tracking-tight text-light-1000 dark:text-dark-1000">
+            <p className="mb-8 text-2xl font-semibold tracking-tight text-primary">
               {isMagicLinkSent ? t`Check your inbox` : t`Get started`}
             </p>
             {isMagicLinkSent ? (
-              <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-                <p className="text-md mt-2 text-center text-light-1000 dark:text-dark-1000">
+              <div className="w-full rounded-[var(--radius-lg)] border border-strong bg-surface p-6 shadow-raised sm:max-w-md">
+                <Alert tone="info" title={t`Magic link sent`}>
                   <Trans>
-                    Click on the link we've sent to {magicLinkRecipient} to sign
-                    in.
+                    Click on the link we've sent to{" "}
+                    <span className="font-medium text-primary">
+                      {magicLinkRecipient}
+                    </span>{" "}
+                    to sign in.
                   </Trans>
-                </p>
+                </Alert>
               </div>
             ) : (
-              <div className="w-full rounded-lg border border-light-500 bg-light-300 px-4 py-10 dark:border-dark-400 dark:bg-dark-200 sm:max-w-md lg:px-10">
-                <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-                  <Auth setIsMagicLinkSent={handleMagicLinkSent} isSignUp />
-                </div>
+              <div className="w-full rounded-[var(--radius-lg)] border border-strong bg-surface px-6 py-8 shadow-raised sm:max-w-md lg:px-8">
+                <Auth setIsMagicLinkSent={handleMagicLinkSent} isSignUp />
               </div>
             )}
-            <p className="mt-4 text-sm text-light-1000 dark:text-dark-1000">
+            <p className="mt-5 text-sm text-secondary">
               <Trans>
                 Already have an account?{" "}
-                <span className="underline">
-                  <Link href={redirect ? `/login?next=${redirect}` : "/login"}>
-                    Sign in
-                  </Link>
-                </span>
+                <Link
+                  className="font-medium text-accent hover:underline"
+                  href={redirect ? `/login?next=${redirect}` : "/login"}
+                >
+                  Sign in
+                </Link>
               </Trans>
             </p>
           </div>

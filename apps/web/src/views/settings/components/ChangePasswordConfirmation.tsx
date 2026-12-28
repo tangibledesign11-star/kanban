@@ -136,87 +136,61 @@ export function ChangePasswordFormConfirmation({ hasPassword }: Props) {
   };
 
   return (
-    <div className="p-5">
-      <div className="flex w-full flex-col justify-between pb-4">
-        <h2 className="pb-4 text-base font-medium dark:text-white">
-          {hasPassword ? t`Change Password` : t`Set Password`}
-        </h2>
-        <p className="mb-4 text-sm text-light-900">
-          {hasPassword
-            ? t`Enter your current password and choose a new secure password.`
-            : t`You signed in without a password. Set a password to enable password-based login.`}
-        </p>
-      </div>
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <div className="px-5 pb-5 pt-5">
+        <div className="pb-4">
+          <h2 className="text-md font-semibold text-primary">
+            {hasPassword ? t`Change Password` : t`Set Password`}
+          </h2>
+          <p className="mt-1.5 text-sm text-secondary">
+            {hasPassword
+              ? t`Enter your current password and choose a new secure password.`
+              : t`You signed in without a password. Set a password to enable password-based login.`}
+          </p>
+        </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="space-y-2">
+        <div className="space-y-3">
           {hasPassword && (
-            <div>
-              <Input
-                id="currentPassword"
-                type="password"
-                {...register("currentPassword")}
-                placeholder={t`Enter your current password`}
-              />
-              {errors.currentPassword && (
-                <p className="mt-2 text-xs text-red-400">
-                  {errors.currentPassword.message}
-                </p>
-              )}
-            </div>
+            <Input
+              id="currentPassword"
+              type="password"
+              {...register("currentPassword")}
+              placeholder={t`Enter your current password`}
+              errorMessage={errors.currentPassword?.message}
+            />
           )}
 
-          <div>
-            <Input
-              id="newPassword"
-              type="password"
-              {...register("newPassword")}
-              placeholder={t`Enter your new password`}
-            />
-            {errors.newPassword && (
-              <p className="mt-2 text-xs text-red-400">
-                {errors.newPassword.message}
-              </p>
-            )}
-          </div>
+          <Input
+            id="newPassword"
+            type="password"
+            {...register("newPassword")}
+            placeholder={t`Enter your new password`}
+            errorMessage={errors.newPassword?.message}
+          />
 
-          <div>
-            <Input
-              id="confirmPassword"
-              type="password"
-              {...register("confirmPassword")}
-              placeholder={t`Confirm your new password`}
-            />
-            {errors.confirmPassword && (
-              <p className="mt-2 text-xs text-red-400">
-                {errors.confirmPassword.message}
-              </p>
-            )}
-          </div>
+          <Input
+            id="confirmPassword"
+            type="password"
+            {...register("confirmPassword")}
+            placeholder={t`Confirm your new password`}
+            errorMessage={errors.confirmPassword?.message}
+          />
         </div>
+      </div>
 
-        <div className="mt-[1.5rem] flex items-center gap-4">
-          <Button
-            variant="secondary"
-            onClick={handleCancel}
-            type="button"
-            fullWidth
-            size="lg"
-          >
-            {t`Cancel`}
-          </Button>
-          <Button
-            variant="primary"
-            type="submit"
-            disabled={!isValid || changePasswordMutation.isPending}
-            isLoading={changePasswordMutation.isPending}
-            fullWidth
-            size="lg"
-          >
-            {hasPassword ? t`Change Password` : t`Set Password`}
-          </Button>
-        </div>
-      </form>
-    </div>
+      <div className="flex items-center justify-end gap-2 rounded-b-[var(--radius-lg)] border-t border-default bg-surface-muted px-5 py-3">
+        <Button variant="secondary" onClick={handleCancel} type="button">
+          {t`Cancel`}
+        </Button>
+        <Button
+          variant="primary"
+          type="submit"
+          disabled={!isValid || changePasswordMutation.isPending}
+          isLoading={changePasswordMutation.isPending}
+        >
+          {hasPassword ? t`Change Password` : t`Set Password`}
+        </Button>
+      </div>
+    </form>
   );
 }

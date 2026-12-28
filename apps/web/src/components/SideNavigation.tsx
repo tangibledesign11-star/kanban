@@ -3,23 +3,23 @@ import { useRouter } from "next/router";
 import { Button } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
 import { env } from "next-runtime-env";
-import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { PanelLeftClose, PanelLeftOpen, Zap } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import {
+  LayoutGrid,
+  LayoutTemplate,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+  Users,
+  Zap,
+} from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
 import type { Subscription } from "@kan/shared/utils";
 import { hasActiveSubscription } from "@kan/shared/utils";
 
 import type { KeyboardShortcut } from "~/providers/keyboard-shortcuts";
-import boardsIconDark from "~/assets/boards-dark.json";
-import boardsIconLight from "~/assets/boards-light.json";
-import membersIconDark from "~/assets/members-dark.json";
-import membersIconLight from "~/assets/members-light.json";
-import settingsIconDark from "~/assets/settings-dark.json";
-import settingsIconLight from "~/assets/settings-light.json";
-import templatesIconDark from "~/assets/templates-dark.json";
-import templatesIconLight from "~/assets/templates-light.json";
 import ButtonComponent from "~/components/Button";
 import ReactiveButton from "~/components/ReactiveButton";
 import UserMenu from "~/components/UserMenu";
@@ -77,22 +77,18 @@ export default function SideNavigation({
 
   const { pathname } = router;
 
-  const { resolvedTheme } = useTheme();
-
   const isCloudEnv = env("NEXT_PUBLIC_KAN_ENV") === "cloud";
-
-  const isDarkMode = resolvedTheme === "dark";
 
   const navigation: {
     name: string;
     href: string;
-    icon: object;
+    icon: LucideIcon;
     keyboardShortcut: KeyboardShortcut;
   }[] = [
     {
       name: t`Boards`,
       href: "/boards",
-      icon: isDarkMode ? boardsIconDark : boardsIconLight,
+      icon: LayoutGrid,
       keyboardShortcut: {
         type: "SEQUENCE",
         strokes: [{ key: "G" }, { key: "B" }],
@@ -104,7 +100,7 @@ export default function SideNavigation({
     {
       name: t`Templates`,
       href: "/templates",
-      icon: isDarkMode ? templatesIconDark : templatesIconLight,
+      icon: LayoutTemplate,
       keyboardShortcut: {
         type: "SEQUENCE",
         strokes: [{ key: "G" }, { key: "T" }],
@@ -116,7 +112,7 @@ export default function SideNavigation({
     {
       name: t`Members`,
       href: "/members",
-      icon: isDarkMode ? membersIconDark : membersIconLight,
+      icon: Users,
       keyboardShortcut: {
         type: "SEQUENCE",
         strokes: [{ key: "G" }, { key: "M" }],
@@ -128,7 +124,7 @@ export default function SideNavigation({
     {
       name: t`Settings`,
       href: "/settings",
-      icon: isDarkMode ? settingsIconDark : settingsIconLight,
+      icon: Settings,
       keyboardShortcut: {
         type: "SEQUENCE",
         strokes: [{ key: "G" }, { key: "S" }],
@@ -147,15 +143,15 @@ export default function SideNavigation({
     <>
       <nav
         className={twMerge(
-          "flex h-full w-64 flex-col justify-between border-r border-light-300 bg-light-100 p-3 dark:border-dark-300 dark:bg-dark-100 md:border-r-0 md:py-0 md:pl-0",
+          "flex h-full w-64 flex-col justify-between border-r border-default bg-surface-canvas p-3 md:border-r-0 md:py-0 md:pl-0",
           isCollapsed && "md:w-auto",
         )}
       >
         <div>
-          <div className="hidden h-[45px] items-center justify-between pb-3 md:flex">
+          <div className="hidden h-12 items-center justify-between pb-2 md:flex">
             {!isCollapsed && (
-              <Link href="/" className="block">
-                <h1 className="pl-2 text-[16px] font-medium tracking-tight text-neutral-900 dark:text-dark-1000">
+              <Link href="/" className="block rounded-[var(--radius-sm)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring">
+                <h1 className="pl-2 text-md font-semibold tracking-tight text-primary">
                   kan.bn
                 </h1>
               </Link>
@@ -163,24 +159,18 @@ export default function SideNavigation({
             <Button
               onClick={toggleCollapse}
               className={twMerge(
-                "flex h-8 items-center justify-center rounded-md hover:bg-light-200 dark:hover:bg-dark-200",
-                isCollapsed ? "w-full" : "w-8",
+                "flex h-control-sm items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring",
+                isCollapsed ? "w-full" : "w-control-sm",
               )}
             >
               {isCollapsed ? (
-                <PanelLeftOpen
-                  size={18}
-                  className="text-light-900 dark:text-dark-900"
-                />
+                <PanelLeftOpen size={18} aria-hidden="true" />
               ) : (
-                <PanelLeftClose
-                  size={18}
-                  className="text-light-900 dark:text-dark-900"
-                />
+                <PanelLeftClose size={18} aria-hidden="true" />
               )}
             </Button>
           </div>
-          <div className="mx-1 mb-4 hidden w-auto border-b border-light-300 dark:border-dark-400 md:block" />
+          <div className="mx-1 mb-4 hidden w-auto border-b border-default md:block" />
 
           <WorkspaceMenu isCollapsed={isCollapsed} />
           <ul role="list" className="space-y-1">
@@ -190,7 +180,7 @@ export default function SideNavigation({
                   href={item.href}
                   current={pathname.includes(item.href)}
                   name={item.name}
-                  json={item.icon}
+                  icon={item.icon}
                   isCollapsed={isCollapsed}
                   onCloseSideNav={onCloseSideNav}
                   keyboardShortcut={item.keyboardShortcut}

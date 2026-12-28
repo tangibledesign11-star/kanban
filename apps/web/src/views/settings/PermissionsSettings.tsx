@@ -1,8 +1,9 @@
 import { t } from "@lingui/core/macro";
 
-import { PageHead } from "~/components/PageHead";
+import { Alert } from "~/components/Alert";
 import Button from "~/components/Button";
 import Modal from "~/components/modal";
+import { PageHead } from "~/components/PageHead";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { useWorkspace } from "~/providers/workspace";
@@ -48,24 +49,35 @@ export default function PermissionsSettings() {
     <>
       <PageHead title={t`Settings | Permissions`} />
 
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Workspace permissions`}
-        </h2>
-        <p className="mb-6 text-sm text-neutral-500 dark:text-dark-900">
-          {t`Configure which actions are allowed for each workspace role. These permissions apply to all members with that role.`}
-        </p>
+      <div className="mb-8 space-y-6">
+        <section className="rounded-card border border-default bg-surface p-5">
+          <h2 className="text-sm font-semibold text-primary">
+            {t`Workspace permissions`}
+          </h2>
+          <p className="mb-5 mt-1 text-sm text-secondary">
+            {t`Configure which actions are allowed for each workspace role. These permissions apply to all members with that role.`}
+          </p>
 
-        {isAdmin ? (
-          <>
+          {isAdmin ? (
             <RolePermissions />
-            <div className="mt-8">
-              <h2 className="mb-4 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-                {t`Custom permissions`}
-              </h2>
-              <p className="mb-6 text-sm text-neutral-500 dark:text-dark-900">
-                {t`Clear any custom member permissions so that all members only inherit permissions from their role defaults.`}
-              </p>
+          ) : (
+            <Alert tone="info">
+              {t`You need to be an admin to manage workspace permissions.`}
+            </Alert>
+          )}
+        </section>
+
+        {isAdmin && (
+          <section className="rounded-card border border-default bg-surface p-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-sm font-semibold text-primary">
+                  {t`Custom permissions`}
+                </h2>
+                <p className="mt-1 text-sm text-secondary">
+                  {t`Clear any custom member permissions so that all members only inherit permissions from their role defaults.`}
+                </p>
+              </div>
               <Button
                 variant="secondary"
                 size="sm"
@@ -80,11 +92,7 @@ export default function PermissionsSettings() {
                 {t`Clear custom permissions`}
               </Button>
             </div>
-          </>
-        ) : (
-          <p className="mt-4 text-sm text-neutral-500 dark:text-dark-900">
-            {t`You need to be an admin to manage workspace permissions.`}
-          </p>
+          </section>
         )}
       </div>
 

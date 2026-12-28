@@ -1,12 +1,22 @@
 import { Menu, Transition } from "@headlessui/react";
 import { Fragment } from "react";
+import { twMerge } from "tailwind-merge";
+
+export interface DropdownItem {
+  label: string;
+  action?: () => void;
+  icon?: React.ReactNode;
+  disabled?: boolean;
+  selected?: boolean;
+  danger?: boolean;
+}
 
 export default function Dropdown({
   items,
   children,
   disabled,
 }: {
-  items: { label: string; action?: () => void; icon?: React.ReactNode; disabled?: boolean }[];
+  items: DropdownItem[];
   children: React.ReactNode;
   disabled?: boolean;
 }) {
@@ -15,7 +25,7 @@ export default function Dropdown({
       <div>
         <Menu.Button
           disabled={disabled}
-          className="flex h-7 w-7 items-center justify-center rounded-[5px] hover:bg-light-200 focus:outline-none dark:hover:bg-dark-200"
+          className="flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring disabled:cursor-not-allowed disabled:opacity-[0.45]"
         >
           {children}
         </Menu.Button>
@@ -30,18 +40,34 @@ export default function Dropdown({
         leaveFrom="transform opacity-100 scale-100"
         leaveTo="transform opacity-0 scale-95"
       >
-        <Menu.Items className="absolute right-0 z-[100] isolate mt-2 w-56 origin-top-right rounded-md border border-light-200 bg-white p-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:border-dark-400 dark:bg-dark-300">
+        <Menu.Items className="isolate absolute right-0 z-[100] mt-1.5 w-56 origin-top-right rounded-[var(--radius-md)] border border-strong bg-surface p-1 shadow-floating focus:outline-none">
           <div className="flex flex-col">
             {items.map((item) => (
               <Menu.Item key={item.label} disabled={item.disabled}>
-                <button
-                  onClick={item.action}
-                  disabled={item.disabled ?? !item.action}
-                  className="flex w-auto items-center gap-2 rounded-[5px] px-2.5 py-1.5 text-left text-sm text-neutral-900 hover:bg-light-200 disabled:cursor-not-allowed disabled:opacity-60 dark:text-dark-950 dark:hover:bg-dark-400"
-                >
-                  {item.icon}
-                  {item.label}
-                </button>
+                {({ active }) => (
+                  <button
+                    type="button"
+                    onClick={item.action}
+                    disabled={item.disabled ?? !item.action}
+                    className={twMerge(
+                      "flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-sm transition-colors focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-[0.45]",
+                      item.danger
+                        ? active
+                          ? "bg-status-danger-soft text-status-danger"
+                          : "text-status-danger hover:bg-status-danger-soft"
+                        : item.selected
+                          ? active
+                            ? "bg-surface-hover font-medium text-accent"
+                            : "bg-surface-selected font-medium text-accent"
+                          : active
+                            ? "bg-surface-hover text-primary"
+                            : "text-primary hover:bg-surface-hover active:bg-surface-pressed",
+                    )}
+                  >
+                    {item.icon}
+                    {item.label}
+                  </button>
+                )}
               </Menu.Item>
             ))}
           </div>

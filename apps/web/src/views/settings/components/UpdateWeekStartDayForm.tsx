@@ -47,7 +47,7 @@ export default function UpdateWeekStartDayForm({
           value={value}
           onChange={handleChange}
           disabled={disabled || updateWorkspace.isPending}
-          className="block w-full rounded-md border-0 bg-dark-300 bg-white/5 py-1.5 text-sm shadow-sm ring-1 ring-inset ring-light-600 placeholder:text-dark-800 focus:ring-2 focus:ring-inset focus:ring-light-700 dark:text-dark-1000 dark:ring-dark-700 dark:focus:ring-dark-700 sm:leading-6"
+          className="block h-control-md w-full rounded-[var(--radius-md)] border border-control bg-input-bg px-3 py-1.5 text-sm text-primary shadow-flat transition-colors hover:border-control-hover focus:border-accent focus:outline-none focus:ring-[3px] focus:ring-accent-ring disabled:opacity-50"
         >
           <option value={0}>{t`Sunday`}</option>
           <option value={1}>{t`Monday`}</option>

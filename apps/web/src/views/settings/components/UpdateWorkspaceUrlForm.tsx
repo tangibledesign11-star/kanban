@@ -133,9 +133,9 @@ const UpdateWorkspaceUrlForm = ({
           iconRight={
             isWorkspaceSlugAvailable?.isAvailable ||
             (workspacePlan === "pro" && slug === workspaceUrl) ? (
-              <Star className="h-4 w-4 text-yellow-500 fill-yellow-500" />
+              <Star className="h-4 w-4 fill-current text-status-warning" />
             ) : isWorkspaceSlugAvailable?.isAvailable ? (
-              <Check className="h-4 w-4 dark:text-dark-1000" />
+              <Check className="h-4 w-4 text-status-success" />
             ) : null
           }
           disabled={disabled}

@@ -63,13 +63,15 @@ const Card = ({
   const hasDueDate = !!dueDate;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-md border border-light-200 bg-light-50 px-3 py-2 text-sm text-neutral-900 dark:border-dark-200 dark:bg-dark-200 dark:text-dark-1000 dark:hover:bg-dark-300">
+    <div className="flex flex-col overflow-hidden rounded-card border border-default bg-surface px-3.5 py-3 text-sm text-primary shadow-flat transition-colors hover:border-strong hover:bg-surface-muted">
       {ticketNumber && (
-        <span className="mb-1 text-xs text-light-700 dark:text-dark-800">
+        <span className="mb-1.5 font-mono text-xs tracking-mono text-subtle">
           {ticketNumber}
         </span>
       )}
-      <span className="break-words">{title}</span>
+      <span className="break-words text-sm leading-snug text-primary">
+        {title}
+      </span>
       {labels.length ||
       members.length ||
       checklists.length > 0 ||
@@ -77,33 +79,35 @@ const Card = ({
       comments.length > 0 ||
       hasDueDate ||
       hasAttachments ? (
-        <div className="mt-2 flex flex-col justify-end">
-          <div className="space-x-0.5">
-            {labels.map((label) => (
-              <Badge
-                value={label.name}
-                iconLeft={<LabelIcon colourCode={label.colourCode} />}
-              />
-            ))}
-          </div>
-          <div className="mt-2 flex items-center justify-between gap-1">
-            <div className="flex items-center gap-2">
+        <div className="mt-3 flex flex-col justify-end">
+          {labels.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {labels.map((label) => (
+                <Badge
+                  key={label.name}
+                  value={label.name}
+                  size="sm"
+                  iconLeft={<LabelIcon colourCode={label.colourCode} />}
+                />
+              ))}
+            </div>
+          )}
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-3">
               {hasDescription && (
-                <div className="flex items-center gap-1 text-light-700 dark:text-dark-800">
-                  <AlignLeft className="h-4 w-4" />
+                <div className="flex items-center gap-1 text-subtle">
+                  <AlignLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
               )}
               {hasDueDate && dueDate && (
                 <div
                   className={twMerge(
-                    "flex items-center gap-1",
-                    isOverdue
-                      ? "text-red-600 dark:text-red-400"
-                      : "text-light-800 dark:text-dark-800",
+                    "flex items-center gap-1.5",
+                    isOverdue ? "text-status-danger" : "text-secondary",
                   )}
                 >
-                  <Clock className="h-4 w-4" />
-                  <span className="text-[11px]">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="text-xs leading-none">
                     {format(dueDate, showYear ? "do MMM yyyy" : "do MMM", {
                       locale: dateLocale,
                     })}
@@ -111,38 +115,39 @@ const Card = ({
                 </div>
               )}
               {comments.length > 0 && (
-                <div className="flex items-center gap-1 text-light-700 dark:text-dark-800">
-                  <MessageSquare className="h-4 w-4" />
+                <div className="flex items-center gap-1 text-subtle">
+                  <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
               )}
               {hasAttachments && (
-                <div className="flex items-center gap-1 text-light-700 dark:text-dark-800">
-                  <Paperclip className="h-4 w-4" />
+                <div className="flex items-center gap-1 text-subtle">
+                  <Paperclip className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
               )}
             </div>
-            <div className="flex items-center justify-end gap-1">
+            <div className="flex items-center justify-end gap-2">
               {checklists.length > 0 && (
-                <div className="flex items-center gap-1 rounded-full border-[1px] border-light-300 px-2 py-1 dark:border-dark-600">
+                <div className="flex items-center gap-1.5 rounded-full border border-default bg-surface-muted px-2.5 py-1">
                   <CircularProgress
                     progress={progress || 2}
                     size="sm"
                     className="flex-shrink-0"
                   />
-                  <span className="text-[10px] text-light-900 dark:text-dark-950">
+                  <span className="font-mono text-xs leading-none text-secondary">
                     {completedItems}/{totalItems}
                   </span>
                 </div>
               )}
               {members.length > 0 && (
                 <div className="isolate flex justify-end -space-x-1 overflow-hidden">
-                  {members.map(({ user, email }) => {
+                  {members.map(({ publicId, user, email }) => {
                     const avatarUrl = user?.image
                       ? getAvatarUrl(user.image)
                       : undefined;
 
                     return (
                       <Avatar
+                        key={publicId}
                         name={user?.name ?? ""}
                         email={user?.email ?? email}
                         imageUrl={avatarUrl}

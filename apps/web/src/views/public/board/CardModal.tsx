@@ -91,26 +91,26 @@ export function CardModal({
   }, [data]);
 
   return (
-    <div className="flex h-full flex-1 flex-row">
+    <div className="flex h-full flex-1 flex-row text-primary">
       <div className="flex h-full w-full flex-col overflow-hidden">
-        <div className="h-full p-8">
+        <div className="h-full p-6 sm:p-8">
           <div className="mb-6">
             <div className="flex w-full items-start justify-between gap-4">
               <div className="flex-1">
                 {isLoading ? (
                   <div className="flex space-x-2">
-                    <div className="h-[2.3rem] w-[300px] animate-pulse rounded-[5px] bg-light-300 dark:bg-dark-300" />
+                    <div className="h-[2.3rem] w-[300px] animate-pulse rounded-[var(--radius-md)] bg-surface-hover" />
                   </div>
                 ) : (
                   <>
                     {data?.cardNumber != null &&
                       data.list.board.workspace.cardPrefix && (
-                        <span className="mb-1 block text-xs font-medium text-light-700 dark:text-dark-800">
+                        <span className="mb-1 block font-mono text-xs tracking-mono text-subtle">
                           {data.list.board.workspace.cardPrefix}-
                           {data.cardNumber}
                         </span>
                       )}
-                    <h1 className="font-medium leading-[2.3rem] tracking-tight text-neutral-900 dark:text-dark-1000 sm:text-[1.2rem]">
+                    <h1 className="text-xl font-semibold leading-snug tracking-tight text-primary">
                       {data?.title}
                     </h1>
                   </>
@@ -120,14 +120,15 @@ export function CardModal({
                 <button
                   type="button"
                   onClick={handleCopyCardLink}
-                  className="rounded p-1.5 transition-all hover:bg-light-200 focus:outline-none dark:hover:bg-dark-100"
+                  className="rounded-[var(--radius-md)] p-1.5 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
                   aria-label="Copy card link"
                 >
-                  <Link2 className="h-4 w-4 text-light-900 dark:text-dark-900" />
+                  <Link2 className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
-                  className="rounded p-1.5 transition-all hover:bg-light-200 focus:outline-none dark:hover:bg-dark-100"
+                  aria-label={t`Close`}
+                  className="rounded-[var(--radius-md)] p-1.5 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
                   onClick={(e) => {
                     e.preventDefault();
                     closeModal();
@@ -148,18 +149,16 @@ export function CardModal({
                     }, 400);
                   }}
                 >
-                  <X
-                    size={18}
-                    className="text-light-900 dark:text-dark-900"
-                  />
+                  <X size={18} />
                 </button>
               </div>
             </div>
             {labels.length > 0 && (
-              <div className="mt-2">
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 {labels.map((label) => (
                   <Badge
                     key={label.publicId}
+                    size="sm"
                     value={label.name}
                     iconLeft={<LabelIcon colourCode={label.colourCode} />}
                   />
@@ -204,8 +203,8 @@ export function CardModal({
                   viewOnly
                 />
               )}
-              <div className="border-t-[1px] border-light-600 pb-4 pt-12 dark:border-dark-400">
-                <h2 className="text-md pb-4 font-medium text-light-900 dark:text-dark-1000">
+              <div className="border-t border-default pb-4 pt-10">
+                <h2 className="text-md pb-4 font-semibold text-primary">
                   {t`Activity`}
                 </h2>
                 <div>
@@ -220,10 +219,10 @@ export function CardModal({
               </div>
             </div>
             {showTopFade && (
-              <div className="pointer-events-none absolute left-0 right-0 top-0 h-6 bg-gradient-to-b from-white/80 to-transparent dark:from-dark-100/80" />
+              <div className="pointer-events-none absolute left-0 right-0 top-0 h-6 bg-gradient-to-b from-[var(--surface-overlay)]/90 to-transparent" />
             )}
             {showFade && (
-              <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-6 bg-gradient-to-t from-white/80 to-transparent dark:from-dark-100/80" />
+              <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-6 bg-gradient-to-t from-[var(--surface-overlay)]/90 to-transparent" />
             )}
           </div>
         </div>

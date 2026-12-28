@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { ExternalLink } from "lucide-react";
 import { z } from "zod";
 
+import Badge from "~/components/Badge";
 import Button from "~/components/Button";
 import FeedbackModal from "~/components/FeedbackModal";
 import Input from "~/components/Input";
@@ -137,64 +138,98 @@ export default function IntegrationsSettings() {
     <>
       <PageHead title={t`Settings | Integrations`} />
 
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Trello`}
-        </h2>
-        {!integrations?.some(
-          (integration) => integration.provider === "trello",
-        ) && trelloUrl ? (
-          <>
-            <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-              {t`Connect your Trello account to import boards.`}
-            </p>
-            <Button
-              variant="primary"
-              iconRight={<ExternalLink className="h-4 w-4" />}
-              onClick={() =>
-                window.open(
-                  trelloUrl.url,
-                  "trello_auth",
-                  "height=800,width=600",
-                )
-              }
-            >
-              {t`Connect Trello`}
-            </Button>
-          </>
-        ) : (
-          integrations?.some(
-            (integration) => integration.provider === "trello",
-          ) && (
-            <>
-              <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-                {t`Your Trello account is connected.`}
+      <div className="mb-8 space-y-6">
+        <section className="rounded-card border border-default bg-surface p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-primary">
+                  {t`Trello`}
+                </h2>
+                <Badge
+                  size="sm"
+                  tone={
+                    integrations?.some((i) => i.provider === "trello")
+                      ? "success"
+                      : "neutral"
+                  }
+                  value={
+                    integrations?.some((i) => i.provider === "trello")
+                      ? t`Connected`
+                      : t`Not connected`
+                  }
+                />
+              </div>
+              <p className="mt-1 text-sm text-secondary">
+                {integrations?.some((i) => i.provider === "trello")
+                  ? t`Your Trello account is connected.`
+                  : t`Connect your Trello account to import boards.`}
               </p>
+            </div>
+            {!integrations?.some(
+              (integration) => integration.provider === "trello",
+            ) && trelloUrl ? (
               <Button
-                variant="secondary"
-                onClick={() => disconnectTrello({ provider: "trello" })}
+                variant="primary"
+                iconRight={<ExternalLink className="h-4 w-4" />}
+                onClick={() =>
+                  window.open(
+                    trelloUrl.url,
+                    "trello_auth",
+                    "height=800,width=600",
+                  )
+                }
               >
-                {t`Disconnect Trello`}
+                {t`Connect Trello`}
               </Button>
-            </>
-          )
-        )}
-      </div>
+            ) : (
+              integrations?.some(
+                (integration) => integration.provider === "trello",
+              ) && (
+                <Button
+                  variant="secondary"
+                  onClick={() => disconnectTrello({ provider: "trello" })}
+                >
+                  {t`Disconnect Trello`}
+                </Button>
+              )
+            )}
+          </div>
+        </section>
 
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`GitHub`}
-        </h2>
-        {!githubStatus?.connected ? (
-          <>
-            <p className="mb-4 text-sm text-neutral-500 dark:text-dark-900">
-              {t`Connect your GitHub account to import projects.`}
-            </p>
+        <section className="rounded-card border border-default bg-surface p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-primary">
+                  {t`GitHub`}
+                </h2>
+                <Badge
+                  size="sm"
+                  tone={githubStatus?.connected ? "success" : "neutral"}
+                  value={
+                    githubStatus?.connected ? t`Connected` : t`Not connected`
+                  }
+                />
+              </div>
+              <p className="mt-1 text-sm text-secondary">
+                {githubStatus?.connected
+                  ? t`Your GitHub account is connected.`
+                  : t`Connect your GitHub account to import projects.`}
+              </p>
+            </div>
+            {githubStatus?.connected && (
+              <Button variant="secondary" onClick={() => disconnectGithub()}>
+                {t`Disconnect GitHub`}
+              </Button>
+            )}
+          </div>
+          {!githubStatus?.connected && (
             <form
               onSubmit={handleSubmit(onSubmitGithubToken)}
-              className="flex gap-2"
+              className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-start"
             >
-              <div className="mb-4 flex w-full max-w-[325px] items-center gap-2">
+              <div className="w-full max-w-[325px]">
                 <Input
                   type="password"
                   placeholder="Personal Access Token"
@@ -202,28 +237,17 @@ export default function IntegrationsSettings() {
                   errorMessage={errors.token?.message}
                 />
               </div>
-              <div>
-                <Button
-                  variant="secondary"
-                  type="submit"
-                  disabled={!isDirty || isSavingGithubToken}
-                  isLoading={isSavingGithubToken}
-                >
-                  {t`Connect GitHub`}
-                </Button>
-              </div>
+              <Button
+                variant="secondary"
+                type="submit"
+                disabled={!isDirty || isSavingGithubToken}
+                isLoading={isSavingGithubToken}
+              >
+                {t`Connect GitHub`}
+              </Button>
             </form>
-          </>
-        ) : (
-          <>
-            <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-              {t`Your GitHub account is connected.`}
-            </p>
-            <Button variant="secondary" onClick={() => disconnectGithub()}>
-              {t`Disconnect GitHub`}
-            </Button>
-          </>
-        )}
+          )}
+        </section>
       </div>
 
       {/* Global modals */}

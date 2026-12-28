@@ -140,23 +140,24 @@ export function NewWorkspaceForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <div className="px-5 pt-5">
+      <div className="px-5 pb-5 pt-5">
         <div className="flex w-full items-center justify-between pb-4">
-          <h2 className="text-sm font-medium text-neutral-900 dark:text-dark-1000">
+          <h2 className="text-md font-semibold text-primary">
             {t`New workspace`}
           </h2>
           <button
             type="button"
             className={twMerge(
-              "rounded p-1 hover:bg-light-200 focus:outline-none dark:hover:bg-dark-300",
+              "inline-flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring",
               !hasAvailableWorkspaces && "invisible",
             )}
             onClick={(e) => {
               e.preventDefault();
               closeModal();
             }}
+            aria-label={t`Close`}
           >
-            <X size={18} className="text-light-900 dark:text-dark-900" />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 
@@ -196,7 +197,10 @@ export function NewWorkspaceForm() {
             iconRight={
               slug && slug.length >= 3 && !errors.slug ? (
                 isWorkspaceSlugAvailable?.isAvailable ? (
-                  <Check className="h-4 w-4 text-green-500" />
+                  <Check
+                    className="h-4 w-4 text-status-success"
+                    aria-hidden="true"
+                  />
                 ) : checkWorkspaceSlugAvailability.isPending || isTyping ? (
                   <LoadingSpinner />
                 ) : null
@@ -211,7 +215,7 @@ export function NewWorkspaceForm() {
           />
         </div>
       </div>
-      <div className="mt-6 flex items-center justify-end border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="flex items-center justify-end gap-2 rounded-b-[var(--radius-lg)] border-t border-default bg-surface-muted px-5 py-3">
         <div>
           <Button
             type="submit"

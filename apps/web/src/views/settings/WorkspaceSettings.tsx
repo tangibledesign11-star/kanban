@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 
 import type { Subscription } from "@kan/shared/utils";
 
+import { Alert } from "~/components/Alert";
 import Button from "~/components/Button";
 import FeedbackModal from "~/components/FeedbackModal";
 import Modal from "~/components/modal";
@@ -31,72 +32,83 @@ export default function WorkspaceSettings() {
     <>
       <PageHead title={t`Settings | Workspace`} />
 
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Workspace name`}
-        </h2>
-        <UpdateWorkspaceNameForm
-          workspacePublicId={workspace.publicId}
-          workspaceName={workspace.name}
-          disabled={!canEditWorkspace}
-        />
+      <div className="mb-8 space-y-6">
+        <section className="space-y-6 rounded-card border border-default bg-surface p-5">
+          <div>
+            <h2 className="mb-3 text-sm font-semibold text-primary">
+              {t`Workspace name`}
+            </h2>
+            <UpdateWorkspaceNameForm
+              workspacePublicId={workspace.publicId}
+              workspaceName={workspace.name}
+              disabled={!canEditWorkspace}
+            />
+          </div>
 
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Workspace URL`}
-        </h2>
-        <UpdateWorkspaceUrlForm
-          workspacePublicId={workspace.publicId}
-          workspaceUrl={workspace.slug ?? ""}
-          workspacePlan={workspace.plan ?? "free"}
-          disabled={!canEditWorkspace}
-        />
+          <div className="border-t border-default pt-5">
+            <h2 className="mb-3 text-sm font-semibold text-primary">
+              {t`Workspace URL`}
+            </h2>
+            <UpdateWorkspaceUrlForm
+              workspacePublicId={workspace.publicId}
+              workspaceUrl={workspace.slug ?? ""}
+              workspacePlan={workspace.plan ?? "free"}
+              disabled={!canEditWorkspace}
+            />
+          </div>
 
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Workspace description`}
-        </h2>
-        <UpdateWorkspaceDescriptionForm
-          workspacePublicId={workspace.publicId}
-          workspaceDescription={workspace.description ?? ""}
-          disabled={!canEditWorkspace}
-        />
+          <div className="border-t border-default pt-5">
+            <h2 className="mb-3 text-sm font-semibold text-primary">
+              {t`Workspace description`}
+            </h2>
+            <UpdateWorkspaceDescriptionForm
+              workspacePublicId={workspace.publicId}
+              workspaceDescription={workspace.description ?? ""}
+              disabled={!canEditWorkspace}
+            />
+          </div>
+        </section>
 
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Week start day`}
-        </h2>
-        <UpdateWeekStartDayForm
-          workspacePublicId={workspace.publicId}
-          weekStartDay={workspaceData?.weekStartDay ?? 1}
-          disabled={!canEditWorkspace}
-        />
+        <section className="space-y-5 rounded-card border border-default bg-surface p-5">
+          <div>
+            <h2 className="mb-3 text-sm font-semibold text-primary">
+              {t`Week start day`}
+            </h2>
+            <UpdateWeekStartDayForm
+              workspacePublicId={workspace.publicId}
+              weekStartDay={workspaceData?.weekStartDay ?? 1}
+              disabled={!canEditWorkspace}
+            />
+          </div>
 
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Email visibility`}
-        </h2>
-        <UpdateWorkspaceEmailVisibilityForm
-          workspacePublicId={workspace.publicId}
-          showEmailsToMembers={Boolean(
-            workspaceData?.showEmailsToMembers ?? false,
-          )}
-          disabled={!canEditWorkspace}
-        />
+          <div className="border-t border-default pt-5">
+            <h2 className="mb-3 text-sm font-semibold text-primary">
+              {t`Email visibility`}
+            </h2>
+            <UpdateWorkspaceEmailVisibilityForm
+              workspacePublicId={workspace.publicId}
+              showEmailsToMembers={Boolean(
+                workspaceData?.showEmailsToMembers ?? false,
+              )}
+              disabled={!canEditWorkspace}
+            />
+          </div>
+        </section>
 
-        <div className="border-t border-light-300 dark:border-dark-300">
-          <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-            {t`Delete workspace`}
-          </h2>
-          <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
+        <section className="space-y-4 rounded-card border border-[var(--border-danger)] bg-surface p-5">
+          <Alert tone="danger" title={t`Delete workspace`}>
             {t`Once you delete your workspace, there is no going back. This action cannot be undone.`}
-          </p>
-          <div className="mt-4">
+          </Alert>
+          <div>
             <Button
-              variant="secondary"
+              variant="danger"
               onClick={() => openModal("DELETE_WORKSPACE")}
               disabled={workspace.role !== "admin"}
             >
               {t`Delete workspace`}
             </Button>
           </div>
-        </div>
+        </section>
       </div>
 
       {/* Workspace-specific modals */}

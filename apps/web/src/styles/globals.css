@@ -2,32 +2,210 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  b,
-  strong,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  th {
-    font-weight: 500;
-  }
+:root {
+  /* Pottr Colors — Light */
+  --surface-canvas: #f5f5f5;
+  --surface: #ffffff;
+  --surface-muted: #fafafa;
+  --surface-hover: #f5f5f5;
+  --surface-pressed: #e5e5e5;
+  --surface-selected: #f5f5f5;
+  --surface-inverse: #171717;
+  --surface-overlay: rgba(10, 10, 10, 0.32);
 
-  .prose :where(h1, h2, h3, h4, h5, h6, strong, b, th):not(:where([class~="not-prose"] *)) {
-    font-weight: 500;
-  }
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-subtle: #737373;
+  --text-placeholder: #666666;
+  --text-on-accent: #ffffff;
+  --text-on-inverse: #ffffff;
+  --text-accent: #4338ca;
+
+  --border-default: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --border-control: rgba(0, 0, 0, 0.12);
+  --border-control-hover: rgba(0, 0, 0, 0.22);
+  --border-mark: #a3a3a3;
+  --border-mark-hover: #525252;
+  --border-danger: rgba(185, 28, 28, 0.4);
+
+  --input-bg: #ffffff;
+  --input-bg-hover: #fafafa;
+  --input-bg-focus: #ffffff;
+  --input-bg-disabled: #fafafa;
+
+  --accent-default: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-pressed: #3730a3;
+  --accent-soft: #eef2ff;
+  --accent-soft-hover: #e0e7ff;
+  --accent-edge: #4338ca;
+  --accent-ring: rgba(79, 70, 229, 0.24);
+
+  --status-success: #15803d;
+  --status-success-dot: #22c55e;
+  --status-success-soft: #f0fdf4;
+  --status-warning: #b45309;
+  --status-warning-dot: #f59e0b;
+  --status-warning-soft: #fffbeb;
+  --status-danger: #b91c1c;
+  --status-danger-dot: #ef4444;
+  --status-danger-soft: #fef2f2;
+  --status-danger-ring: rgba(185, 28, 28, 0.2);
+
+  --code-bg: #f5f5f5;
+  --code-surface: #fafafa;
+  --code-header: #f5f5f5;
+  --code-text: #171717;
+  --code-comment: #6b6b6b;
+  --code-punct: #525252;
+  --code-keyword: #4338ca;
+  --code-string: #15803d;
+  --code-number: #a3480a;
+  --code-function: #0e7490;
+  --code-property: #1d4ed8;
+
+  --switch-track: #e5e5e5;
+  --switch-track-hover: #d4d4d4;
+  --switch-knob: #ffffff;
+
+  /* Pottr Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-card: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --control-xs: 24px;
+  --control-sm: 28px;
+  --control-md: 36px;
+  --control-lg: 40px;
+  --control-row: 40px;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+
+  --leading-xs: 15px;
+  --leading-sm: 16px;
+  --leading-base: 17px;
+  --leading-md: 19px;
+  --leading-lg: 24px;
+  --leading-xl: 29px;
+
+  /* Pottr Typography */
+  --font-sans: var(--font-inter, "Inter"), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono, "Geist Mono"), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --tracking-tight: -0.015px;
+  --tracking-mono: -0.01px;
+  --tracking-normal: 0;
+
+  /* Pottr Elevation Shadows */
+  --shadow-flat: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-floating: 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 6px 14px -3px rgba(0, 0, 0, 0.08);
+  --shadow-overlay: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 12px 24px -6px rgba(0, 0, 0, 0.14), 0 28px 56px -16px rgba(0, 0, 0, 0.16);
 }
 
+.dark {
+  /* Pottr Colors — Dark */
+  --surface-canvas: #0a0a0a;
+  --surface: #171717;
+  --surface-muted: #1c1c1c;
+  --surface-hover: #262626;
+  --surface-pressed: #303030;
+  --surface-selected: #262626;
+  --surface-inverse: #f5f5f5;
+  --surface-overlay: rgba(0, 0, 0, 0.6);
+
+  --text-primary: #fafafa;
+  --text-secondary: #a3a3a3;
+  --text-subtle: #909090;
+  --text-placeholder: #9a9a9a;
+  --text-on-inverse: #171717;
+  --text-accent: #a5b4fc;
+
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-control: rgba(255, 255, 255, 0.1);
+  --border-control-hover: rgba(255, 255, 255, 0.2);
+  --border-mark: #5c5c5c;
+  --border-mark-hover: #8c8c8c;
+  --border-danger: rgba(248, 113, 113, 0.5);
+
+  --input-bg: #1f1f1f;
+  --input-bg-hover: #262626;
+  --input-bg-focus: #121212;
+  --input-bg-disabled: #1a1a1a;
+
+  --accent-default: #5b5ef0;
+  --accent-hover: #5558e8;
+  --accent-pressed: #4f52e3;
+  --accent-soft: #23243a;
+  --accent-soft-hover: #292a4b;
+  --accent-edge: #3b3ec9;
+  --accent-ring: rgba(129, 140, 248, 0.4);
+
+  --status-success: #4ade80;
+  --status-success-soft: #182c20;
+  --status-warning: #fbbf24;
+  --status-warning-soft: #322716;
+  --status-danger: #f87171;
+  --status-danger-soft: #311c1c;
+  --status-danger-ring: rgba(248, 113, 113, 0.35);
+
+  --code-bg: #262626;
+  --code-surface: #0f0f0f;
+  --code-header: #161616;
+  --code-text: #ededed;
+  --code-comment: #8f8f8f;
+  --code-punct: #a3a3a3;
+  --code-keyword: #a5b4fc;
+  --code-string: #86efac;
+  --code-number: #fcd34d;
+  --code-function: #67e8f9;
+  --code-property: #93c5fd;
+
+  --switch-track: #3d3d3d;
+  --switch-track-hover: #4a4a4a;
+  --switch-knob: #f5f5f5;
+}
+
+/* Initial SSR fallback; FontSizeProvider overrides on mount (14px / 16px default / 18px).
+ * Pottr DS type-scale tokens (--text-*, --leading-*) use fixed px values so they
+ * remain consistent across all FontSizeProvider settings. */
 html {
   font-size: 14px;
+}
+
+body {
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  letter-spacing: var(--tracking-normal);
 }
 
 [contenteditable="true"]:empty:before {
   content: attr(placeholder);
   display: block;
-  color: #707070;
+  color: var(--text-placeholder);
   font-size: 0.8rem;
 }
 
@@ -62,16 +240,37 @@ html {
   }
 }
 
-/* Tippy.js tooltip theme */
+/* Tippy.js tooltip theme (Pottr DS inverse tooltip) */
 .tippy-box[data-theme~="tooltip"] {
-  @apply rounded-md border border-light-600 bg-white px-2 py-1 text-sm text-neutral-900 shadow-lg dark:border-dark-600 dark:bg-dark-100 dark:text-dark-1000;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-inverse);
+  color: var(--text-on-inverse);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  padding: 4px 8px;
+  box-shadow: var(--shadow-floating);
 }
 
 .tippy-box[data-theme~="tooltip"] > .tippy-arrow::before {
-  @apply border-t-light-600 dark:border-t-dark-600;
+  color: var(--surface-inverse);
+}
+
+.tippy-box[data-theme~="tooltip"][data-placement^="top"]
+  > .tippy-arrow::before {
+  border-top-color: var(--surface-inverse);
 }
 
 .tippy-box[data-theme~="tooltip"][data-placement^="bottom"]
   > .tippy-arrow::before {
-  @apply border-b-light-600 dark:border-b-dark-600;
+  border-bottom-color: var(--surface-inverse);
+}
+
+.tippy-box[data-theme~="tooltip"][data-placement^="left"]
+  > .tippy-arrow::before {
+  border-left-color: var(--surface-inverse);
+}
+
+.tippy-box[data-theme~="tooltip"][data-placement^="right"]
+  > .tippy-arrow::before {
+  border-right-color: var(--surface-inverse);
 }

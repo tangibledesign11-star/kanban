@@ -87,9 +87,7 @@ const getActivityText = ({
 }) => {
   const displayName = memberName ?? memberEmail ?? t`Member`;
   const TextHighlight = ({ children }: { children: React.ReactNode }) => (
-    <span className="font-medium text-light-1000 dark:text-dark-1000">
-      {children}
-    </span>
+    <span className="font-medium text-primary">{children}</span>
   );
 
   if (
@@ -490,7 +488,7 @@ const ActivityList = ({
     cardIsLoading || (isFetchingFirst && allActivities.length === 0);
 
   return (
-    <div className="flex flex-col space-y-4 pt-4">
+    <div className="flex flex-col space-y-5 pt-4">
       {allActivities.map((activity, index) => {
         const activityText = getActivityText({
           type: activity.type,
@@ -534,7 +532,7 @@ const ActivityList = ({
         return (
           <div
             key={activity.publicId}
-            className="relative flex items-center space-x-2"
+            className="relative flex items-center gap-3"
           >
             <div className="relative">
               <Avatar
@@ -550,16 +548,14 @@ const ActivityList = ({
                 isLoading={isLoading}
               />
               {index !== allActivities.length - 1 && (
-                <div className="absolute bottom-[-14px] left-1/2 top-[30px] w-0.5 -translate-x-1/2 bg-light-600 dark:bg-dark-600" />
+                <div className="absolute bottom-[-20px] left-1/2 top-[28px] w-px -translate-x-1/2 bg-[var(--border-default)]" />
               )}
             </div>
             <p className="text-sm">
-              <span className="font-medium dark:text-dark-1000">{`${getUserDisplayName(activity.user)} `}</span>
-              <span className="space-x-1 text-light-900 dark:text-dark-800">
-                {activityText}
-              </span>
-              <span className="mx-1 text-light-900 dark:text-dark-800">·</span>
-              <span className="space-x-1 text-light-900 dark:text-dark-800">
+              <span className="font-medium text-primary">{`${getUserDisplayName(activity.user)} `}</span>
+              <span className="space-x-1 text-secondary">{activityText}</span>
+              <span className="mx-1 text-subtle">·</span>
+              <span className="space-x-1 text-subtle">
                 {formatDistanceToNow(new Date(activity.createdAt), {
                   addSuffix: true,
                   locale: dateLocale,
@@ -574,7 +570,7 @@ const ActivityList = ({
           <button
             onClick={handleLoadMore}
             disabled={isFetching}
-            className="text-sm font-medium text-light-900 hover:text-light-1000 disabled:opacity-50 dark:text-dark-800 dark:hover:text-dark-1000"
+            className="text-sm font-medium text-secondary transition-colors hover:text-primary disabled:opacity-50"
           >
             {isFetching ? t`Loading...` : t`Load more activities`}
           </button>

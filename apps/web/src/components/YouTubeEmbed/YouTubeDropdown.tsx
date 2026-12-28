@@ -36,21 +36,22 @@ const YouTubeDropdown = ({
         {
           label: t`Edit`,
           action: handleEdit,
-          icon: <Pencil className="h-4 w-4 text-dark-900" />,
+          icon: <Pencil className="h-4 w-4 text-secondary" aria-hidden="true" />,
         },
         {
           label: t`Convert to link`,
           action: onConvertToLink,
-          icon: <Link2 className="h-4 w-4 text-dark-900" />,
+          icon: <Link2 className="h-4 w-4 text-secondary" aria-hidden="true" />,
         },
         {
           label: t`Delete`,
           action: onDelete,
-          icon: <Trash2 className="h-4 w-4 text-dark-900" />,
+          danger: true,
+          icon: <Trash2 className="h-4 w-4" aria-hidden="true" />,
         },
       ]}
     >
-      <MoreHorizontal className="h-5 w-5 text-dark-900" />
+      <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
     </Dropdown>
   );
 };

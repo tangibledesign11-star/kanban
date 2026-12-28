@@ -89,15 +89,19 @@ export default function List({
       index={index}
       isDragDisabled={!canDrag}
     >
-      {(provided) => (
+      {(provided, snapshot) => (
         <div
           key={list.publicId}
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
-          className="dark-text-dark-1000 mr-5 h-fit min-w-[18rem] max-w-[18rem] snap-start rounded-md border border-light-400 bg-light-300 py-2 pl-2 pr-1 text-neutral-900 dark:border-dark-300 dark:bg-dark-100 md:snap-align-none"
+          className={`mr-5 h-fit min-w-[18.5rem] max-w-[18.5rem] snap-start rounded-card border bg-surface-muted p-3 text-primary transition-shadow md:snap-align-none ${
+            snapshot.isDragging
+              ? "border-strong shadow-overlay"
+              : "border-default"
+          }`}
         >
-          <div className="mb-2 flex justify-between">
+          <div className="mb-3 flex items-center justify-between gap-2">
             <form
               onSubmit={handleSubmit(onSubmit)}
               className="w-full focus-visible:outline-none"
@@ -108,24 +112,22 @@ export default function List({
                 {...register("name")}
                 onBlur={handleSubmit(onSubmit)}
                 readOnly={!canEdit}
-                className="w-full border-0 bg-transparent px-4 pt-1 text-sm font-medium text-neutral-900 focus:ring-0 focus-visible:outline-none dark:text-dark-1000"
+                className="w-full rounded-[var(--radius-sm)] border-0 bg-transparent px-2 py-1 text-sm font-semibold text-primary focus:ring-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
               />
             </form>
-            <div className="flex items-center">
+            <div className="flex shrink-0 items-center gap-1.5">
               <Tooltip
                 content={
                   !canCreateCard ? t`You don't have permission` : undefined
                 }
               >
                 <button
-                  className="mx-1 inline-flex h-fit items-center rounded-md p-1 px-1 text-sm font-medium text-dark-50 hover:bg-light-400 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-dark-200"
+                  type="button"
+                  className="inline-flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring disabled:cursor-not-allowed disabled:opacity-[0.45]"
                   onClick={() => openNewCardForm(list.publicId)}
                   disabled={!canCreateCard}
                 >
-                  <Plus
-                    className="h-5 w-5 text-dark-900"
-                    aria-hidden="true"
-                  />
+                  <Plus className="h-4 w-4" aria-hidden="true" />
                 </button>
               </Tooltip>
               {(() => {
@@ -136,7 +138,10 @@ export default function List({
                           label: t`Add a card`,
                           action: () => openNewCardForm(list.publicId),
                           icon: (
-                            <SquarePlus className="h-[18px] w-[18px] text-dark-900" />
+                            <SquarePlus
+                              className="h-4 w-4 text-secondary"
+                              aria-hidden="true"
+                            />
                           ),
                         },
                       ]
@@ -146,8 +151,9 @@ export default function List({
                         {
                           label: t`Delete list`,
                           action: handleOpenDeleteListConfirmation,
+                          danger: true,
                           icon: (
-                            <Trash2 className="h-[18px] w-[18px] text-dark-900" />
+                            <Trash2 className="h-4 w-4" aria-hidden="true" />
                           ),
                         },
                       ]
@@ -159,9 +165,9 @@ export default function List({
                 }
 
                 return (
-                  <div className="relative mr-1 inline-block">
+                  <div className="relative inline-block">
                     <Dropdown items={dropdownItems}>
-                      <MoreHorizontal className="h-5 w-5 text-dark-900" />
+                      <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
                     </Dropdown>
                   </div>
                 );

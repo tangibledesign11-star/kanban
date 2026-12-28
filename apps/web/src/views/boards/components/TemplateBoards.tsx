@@ -161,44 +161,44 @@ export default function TemplateBoards({
   }
 
   return (
-    <div className="px-5 pt-4">
+    <div className="px-5 pb-4">
       <div className="relative">
         <div
           ref={scrollRef}
-          className="scroll-container -mr-2 flex max-h-[200px] flex-col gap-3 overflow-y-auto pr-2 pt-0.5"
+          className="scroll-container -mr-2 flex max-h-[200px] flex-col gap-2.5 overflow-y-auto pr-2 pt-0.5"
         >
           {templates.map((template) => (
             <label
               key={template.id}
               data-template-id={template.id}
               onClick={() => handleBoardSelect(template.id)}
-              className={`scroll-container relative flex cursor-pointer rounded-lg border p-3 transition-all hover:bg-light-100 dark:hover:bg-dark-200 ${
+              className={`scroll-container relative flex cursor-pointer rounded-[var(--radius-md)] border p-3 transition-colors hover:bg-surface-hover ${
                 currentBoard?.id === template.id
-                  ? "border-light-700 bg-light-100 ring-1 ring-inset ring-light-700 dark:border-dark-700 dark:bg-dark-200 dark:ring-dark-700"
-                  : "border-light-600 dark:border-dark-600"
+                  ? "border-accent bg-accent-soft ring-1 ring-inset ring-[var(--accent-edge)] hover:bg-accent-soft-hover"
+                  : "border-control bg-surface"
               }`}
             >
-              <div className="flex-1">
-                <h4 className="text-sm font-medium text-gray-900 dark:text-gray-100">
+              <div className="flex-1 pr-6">
+                <h4 className="text-sm font-medium text-primary">
                   {template.name}
                 </h4>
-                <p className="text-xs text-light-950 dark:text-dark-900">
+                <p className="text-xs text-secondary">
                   {template.lists.join(", ")}
                 </p>
               </div>
               {currentBoard?.id === template.id && (
-                <div className="absolute right-3 top-3 text-light-1000 dark:text-dark-1000">
-                  <CheckCircle2 className="h-5 w-5" />
+                <div className="absolute right-3 top-3 text-accent">
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                 </div>
               )}
             </label>
           ))}
         </div>
         {showTopFade && (
-          <div className="pointer-events-none absolute left-0 right-0 top-0 h-6 bg-gradient-to-b from-white/80 to-transparent dark:from-dark-100/80" />
+          <div className="pointer-events-none absolute left-0 right-0 top-0 h-6 bg-gradient-to-b from-[var(--surface)] to-transparent" />
         )}
         {showFade && (
-          <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-6 bg-gradient-to-t from-white/80 to-transparent dark:from-dark-100/80" />
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-6 bg-gradient-to-t from-[var(--surface)] to-transparent" />
         )}
       </div>
     </div>

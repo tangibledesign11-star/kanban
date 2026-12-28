@@ -115,18 +115,21 @@ export function NewBoardForm({ isTemplate }: { isTemplate?: boolean }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <div className="px-5 pt-5">
-        <div className="text-neutral-9000 flex w-full items-center justify-between pb-4 dark:text-dark-1000">
-          <h2 className="text-sm font-medium">{t`New ${isTemplate ? "template" : "board"}`}</h2>
+      <div className="px-5 pb-5 pt-5">
+        <div className="flex w-full items-center justify-between pb-4">
+          <h2 className="text-md font-semibold text-primary">
+            {t`New ${isTemplate ? "template" : "board"}`}
+          </h2>
           <button
             type="button"
-            className="hover:bg-li ght-300 rounded p-1 focus:outline-none dark:hover:bg-dark-300"
+            className="inline-flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             onClick={(e) => {
               e.preventDefault();
               closeModal();
             }}
+            aria-label={t`Close`}
           >
-            <X size={18} className="dark:text-dark-9000 text-light-900" />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
         <Input
@@ -148,7 +151,7 @@ export function NewBoardForm({ isTemplate }: { isTemplate?: boolean }) {
         showTemplates={showTemplates}
         customTemplates={formattedTemplates ?? []}
       />
-      <div className="mt-12 flex items-center justify-end space-x-4 border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
+      <div className="flex items-center justify-end gap-4 rounded-b-[var(--radius-lg)] border-t border-default bg-surface-muted px-5 py-3">
         {!isTemplate && (
           <Toggle
             label={t`Use template`}

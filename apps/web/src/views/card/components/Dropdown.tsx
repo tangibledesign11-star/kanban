@@ -106,14 +106,14 @@ export default function CardDropdown({
     {
       label: t`Copy card link`,
       action: handleCopyCardLink,
-      icon: <Link2 className="h-[16px] w-[16px] text-dark-900" />,
+      icon: <Link2 className="h-[16px] w-[16px] text-secondary" />,
     },
     ...(ticketNumber
       ? [
           {
             label: t`Copy ticket ID`,
             action: handleCopyTicketId,
-            icon: <Hash className="h-[16px] w-[16px] text-dark-900" />,
+            icon: <Hash className="h-[16px] w-[16px] text-secondary" />,
           },
         ]
       : []),
@@ -122,9 +122,7 @@ export default function CardDropdown({
           {
             label: t`Add checklist`,
             action: () => openModal("ADD_CHECKLIST"),
-            icon: (
-              <CheckCircle2 className="h-[16px] w-[16px] text-dark-900" />
-            ),
+            icon: <CheckCircle2 className="h-[16px] w-[16px] text-secondary" />,
           },
           {
             label: t`Duplicate card`,
@@ -139,9 +137,7 @@ export default function CardDropdown({
                 copyChecklists: true,
               });
             },
-            icon: (
-              <Copy className="h-[16px] w-[16px] text-dark-900" />
-            ),
+            icon: <Copy className="h-[16px] w-[16px] text-secondary" />,
             disabled: duplicateCard.isPending || !listPublicId,
           },
         ]
@@ -151,9 +147,8 @@ export default function CardDropdown({
           {
             label: t`Delete card`,
             action: () => openModal("DELETE_CARD"),
-            icon: (
-              <Trash2 className="h-[16px] w-[16px] text-dark-900" />
-            ),
+            icon: <Trash2 className="h-[16px] w-[16px]" />,
+            danger: true,
           },
         ]
       : []),
@@ -165,7 +160,7 @@ export default function CardDropdown({
 
   return (
     <Dropdown items={items}>
-      <MoreHorizontal className="h-5 w-5 text-dark-900" />
+      <MoreHorizontal className="h-5 w-5 text-secondary hover:text-primary" />
     </Dropdown>
   );
 }

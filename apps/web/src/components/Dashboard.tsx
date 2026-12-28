@@ -1,7 +1,6 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { t } from "@lingui/core/macro";
 import { env } from "next-runtime-env";
-import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import {
   PanelLeftClose,
@@ -47,7 +46,6 @@ export default function Dashboard({
   rightPanel,
   hasRightPanel = false,
 }: DashboardProps) {
-  const { resolvedTheme } = useTheme();
   const { openModal, closeModal, modalContentType } = useModal();
   const { availableWorkspaces, hasLoaded } = useWorkspace();
   const { showPopup } = usePopup();
@@ -167,8 +165,6 @@ export default function Dashboard({
     }
   }, [user, userLoading, openModal]);
 
-  const isDarkMode = resolvedTheme === "dark";
-
   return (
     <>
       <style jsx global>{`
@@ -176,46 +172,36 @@ export default function Dashboard({
           height: 100vh;
           overflow: hidden;
           min-width: 320px;
-          background-color: ${!isDarkMode ? "hsl(0deg 0% 97.3%)" : "#1c1c1c"};
+          background-color: var(--surface-canvas);
         }
       `}</style>
-      <div className="relative flex h-screen flex-col bg-light-50 dark:bg-dark-50 md:bg-light-100 md:p-3 md:dark:bg-dark-100">
-        {/* Mobile Header */}
-        <div className="flex h-12 items-center justify-between border-b border-light-300 bg-light-50 px-3 dark:border-dark-300 dark:bg-dark-50 md:hidden">
+      <div className="relative flex h-screen flex-col bg-surface-canvas md:p-3">
+        {/* Mobile Header (48px) */}
+        <div className="flex h-12 items-center justify-between border-b border-default bg-surface px-3 md:hidden">
           <button
             ref={sideNavButtonRef}
+            type="button"
             onClick={toggleSideNav}
-            className="rounded p-1.5 transition-all hover:bg-light-200 dark:hover:bg-dark-100"
+            className="inline-flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
           >
             {isSideNavOpen ? (
-              <PanelLeftClose
-                size={20}
-                className="text-light-900 dark:text-dark-900"
-              />
+              <PanelLeftClose size={18} aria-hidden="true" />
             ) : (
-              <PanelLeftOpen
-                size={20}
-                className="text-light-900 dark:text-dark-900"
-              />
+              <PanelLeftOpen size={18} aria-hidden="true" />
             )}
           </button>
 
           {hasRightPanel && (
             <button
               ref={rightPanelButtonRef}
+              type="button"
               onClick={toggleRightPanel}
-              className="rounded p-1.5 transition-all hover:bg-light-200 dark:hover:bg-dark-100"
+              className="inline-flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             >
               {isRightPanelOpen ? (
-                <PanelRightClose
-                  size={20}
-                  className="text-light-900 dark:text-dark-900"
-                />
+                <PanelRightClose size={18} aria-hidden="true" />
               ) : (
-                <PanelRightOpen
-                  size={20}
-                  className="text-light-900 dark:text-dark-900"
-                />
+                <PanelRightOpen size={18} aria-hidden="true" />
               )}
             </button>
           )}
@@ -237,7 +223,7 @@ export default function Dashboard({
             />
           </div>
 
-          <div className="relative h-full min-h-0 w-full overflow-hidden md:rounded-lg md:border md:border-light-300 md:bg-light-50 md:dark:border-dark-300 md:dark:bg-dark-50">
+          <div className="relative h-full min-h-0 w-full overflow-hidden md:rounded-card md:border md:border-default md:bg-surface md:shadow-flat">
             <div className="relative flex h-full min-h-0 w-full overflow-hidden">
               <div className="h-full w-full overflow-y-auto">{children}</div>
 
@@ -245,7 +231,7 @@ export default function Dashboard({
               {hasRightPanel && rightPanel && (
                 <div
                   ref={rightPanelRef}
-                  className={`fixed right-0 top-12 z-40 h-[calc(100dvh-3rem)] w-80 transform border-l border-light-300 bg-light-200 transition-transform duration-300 ease-in-out dark:border-dark-300 dark:bg-dark-100 md:hidden ${
+                  className={`fixed right-0 top-12 z-40 h-[calc(100dvh-3rem)] w-80 transform border-l border-default bg-surface-muted transition-transform duration-300 ease-in-out md:hidden ${
                     isRightPanelOpen ? "translate-x-0" : "translate-x-full"
                   }`}
                 >
@@ -267,19 +253,18 @@ export default function Dashboard({
         isVisible={modalContentType === "SET_PASSWORD_PROMPT"}
       >
         {user?.hasPassword ? (
-          <div className="p-5">
-            <h2 className="pb-4 text-base font-medium dark:text-white">{t`Password already set`}</h2>
-            <p className="mb-6 text-sm text-light-900">
-              {t`Your account already has a password. You can change it from your account settings.`}
-            </p>
-            <Button
-              variant="secondary"
-              onClick={closeModal}
-              fullWidth
-              size="lg"
-            >
-              {t`Close`}
-            </Button>
+          <div>
+            <div className="px-5 pb-5 pt-5">
+              <h2 className="text-md font-semibold text-primary">{t`Password already set`}</h2>
+              <p className="mt-1.5 text-sm text-secondary">
+                {t`Your account already has a password. You can change it from your account settings.`}
+              </p>
+            </div>
+            <div className="flex justify-end rounded-b-[var(--radius-lg)] border-t border-default bg-surface-muted px-5 py-3">
+              <Button variant="secondary" onClick={closeModal}>
+                {t`Close`}
+              </Button>
+            </div>
           </div>
         ) : (
           <ChangePasswordFormConfirmation hasPassword={false} />

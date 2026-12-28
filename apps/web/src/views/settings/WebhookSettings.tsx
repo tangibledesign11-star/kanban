@@ -23,21 +23,24 @@ export default function WebhookSettings() {
     <>
       <PageHead title={t`Settings | Webhooks`} />
 
-      <div className="mb-8 border-t border-light-300 dark:border-dark-300">
-        <h2 className="mb-4 mt-8 text-[14px] font-medium text-neutral-900 dark:text-dark-1000">
-          {t`Webhooks`}
-        </h2>
-        <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
-          {t`Configure webhooks to receive notifications when cards are created, updated, moved, or deleted.`}
-        </p>
+      <div className="mb-8 space-y-6">
+        <section className="rounded-card border border-default bg-surface p-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-primary">
+                {t`Webhooks`}
+              </h2>
+              <p className="mt-1 text-sm text-secondary">
+                {t`Configure webhooks to receive notifications when cards are created, updated, moved, or deleted.`}
+              </p>
+            </div>
+            <Button variant="primary" onClick={() => openModal("NEW_WEBHOOK")}>
+              {t`Add webhook`}
+            </Button>
+          </div>
 
-        <div className="mb-4 flex items-center justify-between">
-          <Button variant="primary" onClick={() => openModal("NEW_WEBHOOK")}>
-            {t`Add webhook`}
-          </Button>
-        </div>
-
-        <WebhookList workspacePublicId={workspace.publicId} />
+          <WebhookList workspacePublicId={workspace.publicId} />
+        </section>
       </div>
 
       {/* Webhook-specific modals */}

@@ -8,6 +8,7 @@ import { twMerge } from "tailwind-merge";
 
 import { authClient } from "@kan/auth/client";
 
+import Badge from "~/components/Badge";
 import Button from "~/components/Button";
 import { api } from "~/utils/api";
 
@@ -139,16 +140,33 @@ export default function SelectPlanView() {
   const handleCancel = () => router.push(returnUrl);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-light-100 px-4 py-8 dark:bg-dark-50 md:px-6">
-      <div className="w-full max-w-3xl overflow-hidden rounded-xl border border-light-400 bg-light-200 shadow-xl dark:border-dark-400 dark:bg-dark-100">
-        <div className="flex flex-col md:h-[520px] md:flex-row">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface-canvas px-4 py-8 md:px-6">
+      <div className="w-full max-w-3xl overflow-hidden rounded-[var(--radius-lg)] border border-strong bg-surface shadow-raised">
+        <div className="flex flex-col md:h-[540px] md:flex-row">
           {/* Left panel */}
           <div className="flex flex-col p-6 md:w-[55%] md:p-8">
             <div className="flex-1">
-              <h2 className="text-xl font-medium text-light-1000 dark:text-dark-1000">
+              {/* Pottr DS Step mark */}
+              <div className="mb-5 flex items-center gap-2 text-xs font-medium">
+                <span className="inline-flex items-center gap-1.5 text-primary">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent font-mono text-[11px] font-semibold text-on-accent">
+                    1
+                  </span>
+                  {t`Plan`}
+                </span>
+                <span className="h-px w-6 bg-[var(--border-default)]" />
+                <span className="inline-flex items-center gap-1.5 text-subtle">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full border border-default bg-surface-muted font-mono text-[11px] font-semibold text-subtle">
+                    2
+                  </span>
+                  {t`Workspace`}
+                </span>
+              </div>
+
+              <h2 className="text-xl font-semibold text-primary">
                 {t`Choose a plan`}
               </h2>
-              <p className="mt-1 text-sm text-light-800 dark:text-dark-800">
+              <p className="mt-1 text-sm text-secondary">
                 {t`Pick a plan to get started. All paid plans include a 14-day free trial.`}
               </p>
 
@@ -157,17 +175,17 @@ export default function SelectPlanView() {
                 <RadioGroup
                   value={billing}
                   onChange={handleSetBilling}
-                  className="grid grid-cols-2 gap-x-1 rounded-full p-1 text-center text-xs font-medium ring-1 ring-inset ring-light-600 dark:ring-dark-600"
+                  className="grid grid-cols-2 gap-x-1 rounded-full border border-default bg-surface-muted p-0.5 text-center text-xs font-medium"
                 >
                   {FREQUENCIES.map((f) => (
                     <Radio
                       key={f.value}
                       value={f.value}
                       className={twMerge(
-                        "cursor-pointer rounded-full px-2.5 py-0.5 text-xs transition-colors",
+                        "cursor-pointer rounded-full px-2.5 py-1 text-xs transition-colors",
                         billing === f.value
-                          ? "bg-dark-50 text-white dark:bg-light-50 dark:text-dark-50"
-                          : "text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200",
+                          ? "bg-surface text-primary shadow-flat"
+                          : "text-secondary hover:text-primary",
                       )}
                     >
                       {f.label}
@@ -185,28 +203,24 @@ export default function SelectPlanView() {
                       key={plan.id}
                       type="button"
                       onClick={() => handleSelectPlan(plan.id)}
-                      className={`relative w-full rounded-lg border px-4 py-3 text-left transition-colors ${
+                      className={`relative w-full rounded-card border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring ${
                         selected === plan.id
-                          ? "border-light-700 bg-light-300 dark:border-dark-600 dark:bg-dark-200"
-                          : "border-light-500 bg-light-200 hover:border-light-600 dark:border-dark-500 dark:bg-dark-100 dark:hover:border-dark-600"
+                          ? "border-accent bg-accent-soft/50"
+                          : "border-default bg-surface hover:border-strong hover:bg-surface-hover"
                       }`}
                     >
                       <div className="flex items-start justify-between">
                         <div className="flex-1 pr-8">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium text-light-1000 dark:text-dark-1000">
+                            <span className="text-sm font-semibold text-primary">
                               {plan.name}
                             </span>
-                            <span className="rounded-full bg-neutral-700 px-2 py-px text-[11px] font-medium text-neutral-200">
-                              {badge}
-                            </span>
+                            <Badge size="sm" tone="neutral" plain value={badge} />
                             {plan.trial && billing === "annual" && (
-                              <span className="rounded-full bg-emerald-500/10 px-2 py-px text-[11px] font-medium text-emerald-600 ring-1 ring-inset ring-emerald-500/20 dark:text-emerald-400">
-                                -20%
-                              </span>
+                              <Badge size="sm" tone="success" value="-20%" />
                             )}
                           </div>
-                          <p className="mt-1 text-xs text-light-800 dark:text-dark-800">
+                          <p className="mt-1 text-xs text-secondary">
                             {plan.description}
                           </p>
                         </div>
@@ -214,12 +228,12 @@ export default function SelectPlanView() {
                           <div
                             className={`flex h-4 w-4 items-center justify-center rounded-full border-2 ${
                               selected === plan.id
-                                ? "border-light-900 bg-light-900 dark:border-dark-900 dark:bg-dark-900"
-                                : "border-light-700 dark:border-dark-700"
+                                ? "border-accent bg-accent"
+                                : "border-mark"
                             }`}
                           >
                             {selected === plan.id && (
-                              <div className="h-1.5 w-1.5 rounded-full bg-light-100 dark:bg-dark-100" />
+                              <div className="h-1.5 w-1.5 rounded-full bg-white" />
                             )}
                           </div>
                         </div>
@@ -245,15 +259,15 @@ export default function SelectPlanView() {
           </div>
 
           {/* Right panel */}
-          <div className="hidden items-center justify-center bg-light-200 dark:bg-dark-200 md:flex md:w-[45%]">
+          <div className="hidden items-center justify-center border-l border-default bg-surface-muted md:flex md:w-[45%]">
             <div className="relative h-72 w-72">
               {/* Orbit rings */}
-              <div className="absolute inset-0 m-auto h-72 w-72 rounded-full border border-light-400 dark:border-dark-400" />
-              <div className="absolute inset-0 m-auto h-52 w-52 rounded-full border border-light-400 dark:border-dark-400" />
-              <div className="absolute inset-0 m-auto h-32 w-32 rounded-full border border-light-400 dark:border-dark-400" />
+              <div className="absolute inset-0 m-auto h-72 w-72 rounded-full border border-default" />
+              <div className="absolute inset-0 m-auto h-52 w-52 rounded-full border border-default" />
+              <div className="absolute inset-0 m-auto h-32 w-32 rounded-full border border-default" />
 
               {/* Centre person */}
-              <div className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-light-300 dark:bg-dark-300">
+              <div className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-default bg-surface">
                 {userImage ? (
                   <img
                     src={userImage}
@@ -261,7 +275,7 @@ export default function SelectPlanView() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <User className="h-7 w-7 text-light-700 dark:text-dark-700" />
+                  <User className="h-7 w-7 text-secondary" />
                 )}
               </div>
 
@@ -299,9 +313,9 @@ export default function SelectPlanView() {
                         ease: "linear",
                         repeatType: "loop",
                       }}
-                      className="flex h-6 w-6 items-center justify-center rounded-full bg-light-400 dark:bg-dark-400"
+                      className="flex h-6 w-6 items-center justify-center rounded-full border border-default bg-surface"
                     >
-                      <User className="h-3.5 w-3.5 text-light-800 dark:text-dark-800" />
+                      <User className="h-3.5 w-3.5 text-secondary" />
                     </motion.div>
                   </motion.div>
                 ))}

@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { useState } from "react";
+import type { LucideIcon } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
 import type { KeyboardShortcut } from "~/providers/keyboard-shortcuts";
-import LottieIcon from "~/components/LottieIcon";
 import { useIsMobile } from "~/hooks/useMediaQuery";
 import { useKeyboardShortcut } from "~/providers/keyboard-shortcuts";
 
@@ -11,7 +10,7 @@ const Button: React.FC<{
   href: string;
   current: boolean;
   name: string;
-  json: object;
+  icon: LucideIcon;
   isCollapsed?: boolean;
   onCloseSideNav?: () => void;
   keyboardShortcut: KeyboardShortcut;
@@ -19,20 +18,13 @@ const Button: React.FC<{
   href,
   current,
   name,
-  json,
+  icon: Icon,
   isCollapsed = false,
   keyboardShortcut,
   onCloseSideNav,
 }) => {
-  const [isHovered, setIsHovered] = useState(false);
-  const [index, setIndex] = useState(0);
   const isMobile = useIsMobile();
   const { keys: shortcutKeys } = useKeyboardShortcut(keyboardShortcut);
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-    setIndex((index) => index + 1);
-  };
 
   const handleClick = () => {
     if (onCloseSideNav && isMobile) {
@@ -43,14 +35,13 @@ const Button: React.FC<{
   return (
     <Link
       href={href}
-      onMouseEnter={handleMouseEnter}
       onClick={handleClick}
       className={twMerge(
-        "group flex h-[34px] items-center rounded-md p-1.5 text-sm font-normal leading-6 hover:bg-light-200 hover:text-light-1000 dark:hover:bg-dark-200 dark:hover:text-dark-1000",
+        "group flex h-[34px] items-center rounded-[var(--radius-md)] p-1.5 text-sm leading-6 transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring",
         isCollapsed ? "md:justify-center" : "justify-between",
         current
-          ? "bg-light-200 text-light-1000 dark:bg-dark-200 dark:text-dark-1000"
-          : "text-neutral-600 dark:bg-dark-100 dark:text-dark-900",
+          ? "bg-surface-selected font-medium text-primary"
+          : "bg-transparent font-normal text-secondary",
       )}
       title={isCollapsed ? name : undefined}
     >
@@ -59,10 +50,10 @@ const Button: React.FC<{
           "flex items-center",
           isCollapsed
             ? "justify-start gap-x-3 md:justify-center md:gap-x-0"
-            : "gap-x-3",
+            : "gap-x-2.5",
         )}
       >
-        <LottieIcon index={index} json={json} isPlaying={isHovered} />
+        <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span className={twMerge(isCollapsed && "md:hidden")}>{name}</span>
       </div>
       {!isCollapsed && (

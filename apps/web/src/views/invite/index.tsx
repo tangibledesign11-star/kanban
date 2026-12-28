@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { authClient } from "@kan/auth/client";
 
+import { Alert } from "~/components/Alert";
 import Button from "~/components/Button";
 import LoadingSpinner from "~/components/LoadingSpinner";
 import { PageHead } from "~/components/PageHead";
@@ -110,15 +111,13 @@ export default function InvitePage() {
       <PageWrapper>
         <div className="relative flex min-h-screen items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
           <PatternedBackground />
-          <div className="z-10 w-full max-w-md space-y-8">
-            <div>
-              <h2 className="mt-6 text-center text-3xl font-medium tracking-tight text-light-1000 dark:text-dark-1000">
-                {t`Invalid invitation`}
-              </h2>
-              <p className="mt-4 text-center text-sm text-light-900 dark:text-dark-800">
-                {t`This invitation link is invalid or has expired.`}
-              </p>
-            </div>
+          <div className="z-10 w-full max-w-md space-y-6 rounded-card border border-default bg-surface p-6 shadow-raised">
+            <h2 className="text-center text-xl font-semibold tracking-tight text-primary">
+              {t`Invalid invitation`}
+            </h2>
+            <Alert tone="danger" title={t`Invitation unavailable`}>
+              {t`This invitation link is invalid or has expired.`}
+            </Alert>
             <div className="text-center">
               <Button href="/" variant="primary">
                 {t`Go Home`}
@@ -134,21 +133,21 @@ export default function InvitePage() {
     <PageWrapper>
       <div className="relative flex min-h-screen items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
         <PatternedBackground />
-        <div className="z-10 w-full max-w-[400px] space-y-8">
-          <div>
-            <h2 className="mt-6 text-center text-3xl font-medium tracking-tight text-light-1000 dark:text-dark-1000">
-              {t`Join workspace`}
-            </h2>
-            {!error ? (
-              <p className="mt-4 text-center text-sm text-light-900 dark:text-dark-800">
-                {isCloudEnv
-                  ? t`You've been invited to join a workspace on kan.bn.`
-                  : t`You've been invited to join a workspace.`}
-              </p>
-            ) : (
-              <p className="mt-4 text-center text-sm text-red-500">{error}</p>
-            )}
-          </div>
+        <div className="z-10 w-full max-w-[400px] space-y-6 rounded-card border border-default bg-surface p-6 shadow-raised">
+          <h2 className="text-center text-xl font-semibold tracking-tight text-primary">
+            {t`Join workspace`}
+          </h2>
+          {!error ? (
+            <Alert tone="info" title={t`Pending invitation`}>
+              {isCloudEnv
+                ? t`You've been invited to join a workspace on kan.bn.`
+                : t`You've been invited to join a workspace.`}
+            </Alert>
+          ) : (
+            <Alert tone="danger" title={t`Unable to join workspace`}>
+              {error}
+            </Alert>
+          )}
           <div className="flex justify-center gap-2">
             {session?.user.id ? (
               <Button href={`/boards`} variant="primary" size="md">
@@ -159,7 +158,7 @@ export default function InvitePage() {
                 <Button
                   href={`/login?next=/invite/${inviteCode}`}
                   disabled={isProcessing}
-                  variant="primary"
+                  variant="secondary"
                   size="md"
                 >
                   {t`Sign In`}

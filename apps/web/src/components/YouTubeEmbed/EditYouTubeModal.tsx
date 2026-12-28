@@ -103,18 +103,21 @@ export function EditYouTubeModal() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <div className="px-5 pt-5">
-        <div className="flex w-full items-center justify-between pb-4 text-neutral-900 dark:text-dark-1000">
-          <h2 className="text-sm font-medium">{t`Edit YouTube Video`}</h2>
+      <div className="px-5 pb-5 pt-5">
+        <div className="flex w-full items-center justify-between pb-4">
+          <h2 className="text-md font-semibold text-primary">
+            {t`Edit YouTube Video`}
+          </h2>
           <button
             type="button"
-            className="rounded p-1 hover:bg-light-300 focus:outline-none dark:hover:bg-dark-300"
+            className="inline-flex h-control-sm w-control-sm items-center justify-center rounded-[var(--radius-sm)] text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent-ring"
             onClick={(e) => {
               e.preventDefault();
               closeModal();
             }}
+            aria-label={t`Close`}
           >
-            <X size={18} className="text-light-900 dark:text-dark-900" />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 
@@ -122,7 +125,7 @@ export function EditYouTubeModal() {
           <div>
             <label
               htmlFor="youtube-title"
-              className="mb-2 block text-xs font-medium text-light-900 dark:text-dark-900"
+              className="mb-1.5 block text-xs font-medium text-secondary"
             >
               {t`Title`}
             </label>
@@ -142,13 +145,14 @@ export function EditYouTubeModal() {
           <div>
             <label
               htmlFor="youtube-url"
-              className="mb-2 block text-xs font-medium text-light-900 dark:text-dark-900"
+              className="mb-1.5 block text-xs font-medium text-secondary"
             >
               {t`YouTube URL`}
             </label>
             <Input
               id="youtube-url"
               placeholder={t`https://www.youtube.com/watch?v=...`}
+              errorMessage={urlError ?? undefined}
               {...register("url", { required: true })}
               onKeyDown={async (e) => {
                 if (e.key === "Enter") {
@@ -157,32 +161,21 @@ export function EditYouTubeModal() {
                 }
               }}
             />
-            {urlError && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">
-                {urlError}
-              </p>
-            )}
           </div>
         </div>
       </div>
 
-      <div className="mt-12 flex items-center justify-end border-t border-light-600 px-5 pb-5 pt-5 dark:border-dark-600">
-        <div className="space-x-2">
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => closeModal()}
-          >
-            {t`Cancel`}
-          </Button>
-          <Button
-            type="submit"
-            isLoading={isValidating}
-            disabled={!watch("url") || !!urlError}
-          >
-            {t`Save`}
-          </Button>
-        </div>
+      <div className="flex items-center justify-end gap-2 rounded-b-[var(--radius-lg)] border-t border-default bg-surface-muted px-5 py-3">
+        <Button type="button" variant="secondary" onClick={() => closeModal()}>
+          {t`Cancel`}
+        </Button>
+        <Button
+          type="submit"
+          isLoading={isValidating}
+          disabled={!watch("url") || !!urlError}
+        >
+          {t`Save`}
+        </Button>
       </div>
     </form>
   );
