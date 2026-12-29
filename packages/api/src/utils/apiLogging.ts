@@ -4,6 +4,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { createLogger } from "@kan/logger";
 
 import { createNextApiContext } from "../trpc";
+import { redact } from "./redact";
 
 const log = createLogger("api");
 
@@ -59,7 +60,7 @@ export function withApiLogging(
       duration,
       userId,
       ...(isCloud && email && { email }),
-      ...(Object.keys(input).length > 0 && { input }),
+      ...(Object.keys(input).length > 0 && { input: redact(input) }),
       status: statusCode,
       ...(handlerError instanceof Error && {
         error: handlerError.message,

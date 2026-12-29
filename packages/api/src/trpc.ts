@@ -12,6 +12,8 @@ import { initAuth } from "@kan/auth/server";
 import { createDrizzleClient, ensureMigrations } from "@kan/db/client";
 import { createLogger } from "@kan/logger";
 
+import { redact } from "./utils/redact";
+
 const log = createLogger("api");
 
 const TRPC_STATUS_MAP: Partial<Record<TRPCError["code"], number>> = {
@@ -190,7 +192,7 @@ const loggingMiddleware = t.middleware(async ({ path, type, next, ctx, getRawInp
     duration,
     userId: user?.id,
     ...(isCloud && { email: user?.email }),
-    input,
+    input: redact(input),
   };
 
   const label = transport === "rest" ? "REST" : "tRPC";
