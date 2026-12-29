@@ -13,7 +13,7 @@ import { configuredProviders } from "./providers";
 export const initAuth = (db: dbClient) => {
   const isDev = process.env.NODE_ENV !== "production";
   const defaultBaseURL = isDev
-    ? `http://localhost:${process.env.PORT || "3000"}`
+    ? `http://localhost:${process.env.PORT || "3001"}`
     : undefined;
   const baseURL =
     env("NEXT_PUBLIC_BASE_URL") || env("BETTER_AUTH_URL") || defaultBaseURL;

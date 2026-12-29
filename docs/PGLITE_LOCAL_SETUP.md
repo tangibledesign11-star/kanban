@@ -20,7 +20,7 @@ Create a `.env` file in the root:
 ```bash
 # Minimum required configuration for zero-service local mode
 BETTER_AUTH_SECRET="any-random-secret-key-at-least-32-chars-long"
-NEXT_PUBLIC_BASE_URL="http://localhost:3000"
+NEXT_PUBLIC_BASE_URL="http://localhost:3001"
 NEXT_PUBLIC_ALLOW_CREDENTIALS="true"
 
 # LEAVE POSTGRES_URL UNSET OR EMPTY FOR EMBEDDED PGLITE:
@@ -30,13 +30,13 @@ NEXT_PUBLIC_ALLOW_CREDENTIALS="true"
 > **Note**:
 > - `NEXT_PUBLIC_ALLOW_CREDENTIALS="true"` enables username/email + password sign-up and login without requiring SMTP, OAuth, or external auth providers.
 > - Do not provide a `POSTGRES_URL`. Leaving it absent or empty tells Kan to initialize embedded PGlite.
-> - `NEXT_PUBLIC_BASE_URL` must match the URL you open in your browser (default: `http://localhost:3000`).
+> - `NEXT_PUBLIC_BASE_URL` must match the URL you open in your browser (default: `http://localhost:3001`).
 
 ### 4. Start the Application
 ```bash
 pnpm dev
 ```
-1. Open [http://localhost:3000](http://localhost:3000) in your browser.
+1. Open [http://localhost:3001](http://localhost:3001) in your browser.
 2. Sign up at `/signup` with your name, email, and password.
 3. You will immediately be authenticated and prompted to create your first workspace.
 4. No SMTP, Redis, S3, or Docker required!
@@ -80,7 +80,7 @@ No code changes or schema adjustments are needed to switch. When `POSTGRES_URL` 
 You can verify the running database status at any time via the health endpoints:
 ```bash
 # REST API
-curl http://localhost:3000/api/v1/health
+curl http://localhost:3001/api/v1/health
 
 # Response:
 # {"status":"ok","database":"ok","storage":"not_configured"}

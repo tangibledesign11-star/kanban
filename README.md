@@ -86,7 +86,7 @@ The intended simple experience is:
 3. **Configure environment:**
    Create a `.env` file in the project root with the minimal configuration:
    ```bash
-   NEXT_PUBLIC_BASE_URL="http://localhost:3000"
+   NEXT_PUBLIC_BASE_URL="http://localhost:3001"
    BETTER_AUTH_SECRET="your-random-32-plus-character-secret-key"
    NEXT_PUBLIC_ALLOW_CREDENTIALS="true"
    # Leave POSTGRES_URL unset or empty for embedded PGlite
@@ -99,7 +99,7 @@ The intended simple experience is:
    *Database migrations are applied automatically to the embedded database on startup.*
 
 5. **Start using Kan:**
-   - Open [http://localhost:3000](http://localhost:3000) in your browser.
+   - Open [http://localhost:3001](http://localhost:3001) in your browser.
    - Click **Sign Up**, enter your name, email, and password.
    - Create your first workspace and start managing boards immediately.
 
@@ -240,6 +240,8 @@ pnpm db:migrate
 pnpm dev
 ```
 
+The app runs at [http://localhost:3001](http://localhost:3001). Set `NEXT_PUBLIC_BASE_URL` to the same address.
+
 ## Environment Variables 🔐
 
 | Variable                                  | Description                                               | Required                                    | Example                                                     |
@@ -254,7 +256,7 @@ pnpm dev
 | `SMTP_SECURE`                             | Use secure SMTP connection (defaults to true if not set)  | For Email                                   | `true`                                                      |
 | `SMTP_REJECT_UNAUTHORIZED`                | Reject invalid certificates (defaults to true if not set) | For Email                                   | `false`                                                     |
 | `NEXT_PUBLIC_DISABLE_EMAIL`               | To disable all email features                             | For Email                                   | `true`                                                      |
-| `NEXT_PUBLIC_BASE_URL`                    | Base URL of your installation                             | Yes                                         | `http://localhost:3000`                                     |
+| `NEXT_PUBLIC_BASE_URL`                    | Base URL of your installation                             | Yes                                         | `http://localhost:3001`                                     |
 | `NEXT_API_BODY_SIZE_LIMIT`                | Maximum API request body size (defaults to 1mb)           | No                                          | `50mb`                                                      |
 | `BETTER_AUTH_ALLOWED_DOMAINS`             | Comma-separated list of allowed domains for OIDC logins   | For OIDC/Social login                       | `example.com,subsidiary.com`                                |
 | `BETTER_AUTH_SECRET`                      | Auth encryption secret                                    | Yes                                         | Random 32+ char string                                      |
