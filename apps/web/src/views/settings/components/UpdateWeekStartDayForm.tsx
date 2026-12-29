@@ -43,7 +43,7 @@ export default function UpdateWeekStartDayForm({
 
   return (
     <div className="flex gap-2">
-      <div className="relative flex w-full max-w-[325px] items-center">
+      <div className="relative flex w-full max-w-[420px] items-center">
         <select
           value={value}
           onChange={handleChange}
